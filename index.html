@@ -1275,7 +1275,7 @@
 
     // --- Aether Bore: gatling look, two vial tubes, green glow ---
     function buildAetherBore(p) {
-      const cond = p.condition;
+      const cond = 'act1';   // single appearance for the game asset
       const glow = cond === 'repaired' ? glowMat : glowDimMat;
       cyl(assetGroup, 'motor_housing', 0.085, 0.36, primaryMat, [0, 0.08, 0.12], [Math.PI/2, 0, 0]);
       addPart(assetGroup, 'rear_grip', new THREE.BoxGeometry(0.045, 0.14, 0.06), accentDarkMat, [0, -0.02, -0.04], [-0.25, 0, 0]);
@@ -1541,7 +1541,7 @@
     // Registration of the new archetypes
     Object.assign(ASSET_CONFIGS, {
       aether_bore: { name: 'Aether Bore', category: 'quest_device', pivot: 'grip_primary', tags: ['quest_device', 'two_handed', 'glow_green', 'quick_slot_6'],
-        controls: [{ key: 'condition', label: 'Condition', options: [['act1','Act 1: cracked plates, leaking vial'], ['act2','Act 2: cracked plates, repaired vial'], ['repaired','Fully repaired']] }], defaults: { condition: 'act1' } },
+        controls: [], defaults: { condition: 'act1' } },  // one look only: the chosen Act 1 design
       bat: { name: 'Bat', category: 'melee_blunt', pivot: 'grip_primary', tags: ['weapon_melee', 'blunt', 'two_handed'],
         controls: [{ key: 'style', label: 'Style', options: [['wood','Wood'], ['metal','Metal'], ['short','Short wood']] }], defaults: { style: 'wood' } },
       vial: { name: 'Vials & Vial Parts', category: 'device_part', pivot: 'grip_primary', tags: ['material', 'vial'],
