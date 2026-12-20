@@ -195,6 +195,21 @@
             <option value="locker">Industrial Metal Locker</option>
             <option value="crate">Ammo Crate / Footlocker</option>
           </optgroup>
+          <optgroup label="GAME: OUTER WORLD ITEMS">
+            <option value="aether_bore">Aether Bore (mining device)</option>
+            <option value="bat">Bat</option>
+            <option value="vial">Vials and vial parts</option>
+            <option value="backpack">Backpack (small, medium, large)</option>
+            <option value="carried_storage">Carried storage unit</option>
+            <option value="fishing_rod">Fishing rod</option>
+            <option value="simple_tool">Simple tool</option>
+            <option value="patched_jacket">Patched jacket</option>
+            <option value="first_aid_kit">First aid kit</option>
+            <option value="food_item">Food and crops</option>
+            <option value="material_item">Materials (solid energy, rock, parts)</option>
+            <option value="radio">Radio</option>
+            <option value="quest_prop">Quest props (key, separator, tracker, paint)</option>
+          </optgroup>
         </select>
       </div>
 
@@ -884,7 +899,7 @@
     function applyEdit(m, e) {
       if (!e) return;
       if (e.p) m.position.add(new THREE.Vector3(...e.p));
-      if (e.s) m.scale.set(...e.s);
+      if (e.s) m.scale.multiply(new THREE.Vector3(...e.s));
       if (e.r) m.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...e.r)));
       if (e.hide) m.visible = false;
       if (e.color || e.finish) {
@@ -908,7 +923,7 @@
       m.rotation.set(rot[0], rot[1], rot[2]);
       m.castShadow = true;
       m.receiveShadow = true;
-      m.userData.base = { pos: m.position.clone(), quat: m.quaternion.clone() };
+      m.userData.base = { pos: m.position.clone(), quat: m.quaternion.clone(), scale: new THREE.Vector3(1, 1, 1) };
       applyEdit(m, getEdits()[name]);
       parent.add(m);
       state.currentParts.push(name);
@@ -935,6 +950,19 @@
       else if (id === 'sledge') buildSledge();
       else if (id === 'locker') buildLocker(p);
       else if (id === 'crate') buildCrate(p);
+      else if (id === 'aether_bore') buildAetherBore(p);
+      else if (id === 'bat') buildBat(p);
+      else if (id === 'vial') buildVial(p);
+      else if (id === 'backpack') buildBackpack(p);
+      else if (id === 'carried_storage') buildCarriedStorage();
+      else if (id === 'fishing_rod') buildFishingRod(p);
+      else if (id === 'radio') buildRadio(p);
+      else if (id === 'patched_jacket') buildPatchedJacket();
+      else if (id === 'simple_tool') buildSimpleTool(p);
+      else if (id === 'first_aid_kit') buildFirstAidKit();
+      else if (id === 'quest_prop') buildQuestProp(p);
+      else if (id === 'food_item') buildFoodItem(p);
+      else if (id === 'material_item') buildMaterialItem(p);
 
       renderSocketGizmos();
       updateHUD();
@@ -1164,6 +1192,380 @@
       };
     }
 
+
+    // ------------------------------------------------------------------
+    // 5B. OUTER WORLD: SECOND EARTH GAME ITEMS
+    // ------------------------------------------------------------------
+    const glowMat   = new THREE.MeshStandardMaterial({ color: 0x12a64a, emissive: 0x19e65c, emissiveIntensity: 0.9, roughness: 0.3, metalness: 0 });
+    const glowDimMat = new THREE.MeshStandardMaterial({ color: 0x3a6b3f, emissive: 0x7fc24a, emissiveIntensity: 0.5, roughness: 0.4, metalness: 0 });
+    const glassMat  = new THREE.MeshPhysicalMaterial({ color: 0xd8f0ee, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.38, envMapIntensity: 1.2 });
+    const plateMat  = new THREE.MeshStandardMaterial({ color: 0xe9e7df, roughness: 0.55, metalness: 0.05, envMapIntensity: 0.7 });
+    const crackMat  = new THREE.MeshStandardMaterial({ color: 0x25221e, roughness: 0.9, metalness: 0 });
+    const clothMat  = new THREE.MeshStandardMaterial({ color: 0x5a6350, roughness: 0.95, metalness: 0 });
+    const leatherMat = new THREE.MeshStandardMaterial({ color: 0x5b3b22, roughness: 0.85, metalness: 0.02 });
+    const redMat    = new THREE.MeshStandardMaterial({ color: 0xb02a2a, roughness: 0.6, metalness: 0.1 });
+    const whiteMat  = new THREE.MeshStandardMaterial({ color: 0xf2f2ee, roughness: 0.6, metalness: 0 });
+    const tomatoMat = new THREE.MeshStandardMaterial({ color: 0xc8302b, roughness: 0.45, metalness: 0 });
+    const potatoMat = new THREE.MeshStandardMaterial({ color: 0xa88a58, roughness: 0.9, metalness: 0 });
+    const leafMat   = new THREE.MeshStandardMaterial({ color: 0x3f7d3a, roughness: 0.8, metalness: 0 });
+    const fishMat   = new THREE.MeshStandardMaterial({ color: 0x8a9fae, roughness: 0.3, metalness: 0.5 });
+    const rockMat   = new THREE.MeshStandardMaterial({ color: 0x77716a, roughness: 0.95, metalness: 0 });
+    const milkMat   = new THREE.MeshStandardMaterial({ color: 0xf6f2e8, roughness: 0.4, metalness: 0 });
+
+    // Game data (from the Item Database). status says if the number was confirmed or suggested; null = not set yet.
+    const GAME_ITEMS = {
+      aether_bore:  { id: 'device_aether_bore', weight_lb: 0, slots: 0, stack: 1, price_gpc: null, status: 'Confirmed: no weight, quick slot 6' },
+      bat:          { id: 'weapon_bat', weight_lb: 3, slots: 2, stack: 1, price_gpc: 20, status: 'Price confirmed, weight suggested' },
+      backpack:     { byVariant: { small: { id: 'bag_small', slots: 6, capacity_lb: 30 }, medium: { id: 'bag_medium', slots: 9, capacity_lb: 45 }, large: { id: 'bag_large', slots: 12, capacity_lb: 60 } }, stack: 1, status: 'Confirmed slots and capacity' },
+      carried_storage: { id: 'storage_unit_carried', weight_lb: 0, slots: 2, stack: 1, price_gpc: null, status: 'Confirmed' },
+      fishing_rod:  { id: 'tool_fishing_rod', weight_lb: null, slots: null, stack: 1, price_gpc: null, status: 'Suggested item' },
+      radio:        { id: 'quest_radio', weight_lb: null, slots: null, stack: 1, price_gpc: null, status: 'Quest item' },
+      patched_jacket: { id: 'armor_patched_jacket', weight_lb: null, slots: null, stack: 1, price_gpc: null, status: 'Not set' },
+      simple_tool:  { id: 'tool_simple', weight_lb: null, slots: null, stack: 1, price_gpc: null, status: 'Not set' },
+      first_aid_kit:{ id: 'med_first_aid_kit', weight_lb: 1, slots: 1, stack: null, price_gpc: 12, status: 'Suggested' },
+      vial: { byVariant: {
+        full:   { id: 'vial_device_full', weight_lb: 1.25, slots: 1, status: 'Confirmed 20 oz (1.25 lb)' },
+        empty:  { id: 'vial_device_empty', weight_lb: 0.25, slots: 1, status: 'Confirmed 4 oz (0.25 lb)' },
+        standard: { id: 'vial_standard', weight_lb: 1.25, slots: 1, price_gpc: 40, status: 'Suggested' },
+        glass_collar: { id: 'part_glass_collar', slots: null, status: 'Quest part' },
+        mech_release: { id: 'part_mechanical_release', slots: null, status: 'Quest part' } } },
+      quest_prop: { byVariant: {
+        shop_key: { id: 'quest_repair_shop_key' }, gas_separator: { id: 'quest_gas_separator' },
+        tracker: { id: 'quest_tracker_unit' }, paint: { id: 'quest_paint', price_gpc: 30 },
+        ship_parts: { id: 'quest_ship_parts' } }, stack: 1, status: 'Quest items are safe on defeat' },
+      food_item: { byVariant: {
+        ration: { id: 'food_basic', weight_lb: 0.5, slots: 1, price_gpc: 3 }, fish: { id: 'food_fish', slots: 1 },
+        goat_milk: { id: 'food_goat_milk', slots: 1 }, tomato: { id: 'crop_tomato', slots: 1 },
+        potato: { id: 'crop_potato', slots: 1 }, bean: { id: 'crop_bean', slots: 1 },
+        seed_packet: { id: 'seed_tomato', slots: 1 } }, status: 'Food only restores health' },
+      material_item: { byVariant: {
+        solid_energy: { id: 'material_solid_energy', weight_lb: 1, slots: 1, price_gpc: 15, status: 'Confirmed 1 lb' },
+        rock: { id: 'material_rock', weight_lb: 2, slots: 1, status: 'Confirmed 2 lbs' },
+        machine_parts: { id: 'material_machine_parts', slots: null, status: 'Not set' } } },
+    };
+    // Items that already exist in the Forge under their game IDs.
+    Object.assign(GAME_ITEMS, {
+      knife:   { id: 'weapon_knife', weight_lb: 1, slots: 1, stack: 1, price_gpc: 25, status: 'Price confirmed, weight suggested' },
+      crowbar: { id: 'weapon_crowbar', weight_lb: 3, slots: 2, stack: 1, price_gpc: 30, status: 'Price confirmed, weight suggested' },
+      sidearm: { id: 'weapon_pistol', weight_lb: null, slots: null, stack: 1, price_gpc: null, level: 10, status: 'Pistol needs level 10' },
+      locker:  { id: 'storage_chest_locker', weight_lb: null, slots: 12, stack: 99, price_gpc: null, status: 'Confirmed 6, 9 or 12 slots' },
+      crate:   { id: 'storage_chest_locker', weight_lb: null, slots: 9, stack: 99, price_gpc: null, status: 'Confirmed 6, 9 or 12 slots' },
+    });
+    function gameInfo() {
+      const g = GAME_ITEMS[state.assetId];
+      if (!g) return null;
+      const v = g.byVariant ? (g.byVariant[state.partValues.variant || state.partValues.size] || {}) : {};
+      return { ...g, ...v, byVariant: undefined };
+    }
+
+    // Stretch a part (egg, fish and so on) while keeping the edit system's base size in step.
+    function stretch(mesh, x, y, z) {
+      mesh.scale.set(x, y, z);
+      mesh.userData.base.scale.set(x, y, z);
+      const e = getEdits()[mesh.name];
+      if (e && e.s) mesh.scale.multiply(new THREE.Vector3(...e.s));
+      return mesh;
+    }
+    function cyl(parent, name, r, h, mat, pos, rot, seg = 20) {
+      return addPart(parent, name, new THREE.CylinderGeometry(r, r, h, seg), mat, pos, rot);
+    }
+    function crackLine(name, pos, rot, len = 0.07) {
+      return addPart(assetGroup, name, new THREE.BoxGeometry(0.004, 0.003, len), crackMat, pos, rot);
+    }
+
+    // --- Aether Bore: gatling look, two vial tubes, green glow ---
+    function buildAetherBore(p) {
+      const cond = p.condition;
+      const glow = cond === 'repaired' ? glowMat : glowDimMat;
+      cyl(assetGroup, 'motor_housing', 0.085, 0.36, primaryMat, [0, 0.08, 0.12], [Math.PI/2, 0, 0]);
+      addPart(assetGroup, 'rear_grip', new THREE.BoxGeometry(0.045, 0.14, 0.06), accentDarkMat, [0, -0.02, -0.04], [-0.25, 0, 0]);
+      addPart(assetGroup, 'top_carry_handle', new THREE.BoxGeometry(0.04, 0.03, 0.22), accentDarkMat, [0, 0.215, 0.12]);
+      addPart(assetGroup, 'handle_post_f', new THREE.BoxGeometry(0.03, 0.05, 0.03), steelMat, [0, 0.185, 0.21]);
+      addPart(assetGroup, 'handle_post_r', new THREE.BoxGeometry(0.03, 0.05, 0.03), steelMat, [0, 0.185, 0.03]);
+      // three short emitter barrels
+      for (let i = 0; i < 3; i++) {
+        const a = (i / 3) * Math.PI * 2 + Math.PI / 2;
+        cyl(assetGroup, `emitter_barrel_${i}`, 0.016, 0.46, steelMat, [Math.cos(a) * 0.045, 0.08 + Math.sin(a) * 0.045, 0.52], [Math.PI/2, 0, 0], 14);
+      }
+      cyl(assetGroup, 'barrel_clamp', 0.07, 0.03, accentDarkMat, [0, 0.08, 0.5], [Math.PI/2, 0, 0]);
+      cyl(assetGroup, 'emitter_ring', 0.072, 0.025, glow, [0, 0.08, 0.745], [Math.PI/2, 0, 0]);
+      cyl(assetGroup, 'core_glow', 0.03, 0.02, glow, [0, 0.08, 0.31], [Math.PI/2, 0, 0]);
+      // white insulating plates on both sides
+      addPart(assetGroup, 'plate_left', new THREE.BoxGeometry(0.014, 0.1, 0.26), plateMat, [-0.098, 0.08, 0.14]);
+      addPart(assetGroup, 'plate_right', new THREE.BoxGeometry(0.014, 0.1, 0.26), plateMat, [0.098, 0.08, 0.14]);
+      // two vial tubes along the top
+      [['l', -0.06], ['r', 0.06]].forEach(([side, x]) => {
+        addPart(assetGroup, `vial_tube_${side}`, new THREE.CylinderGeometry(0.02, 0.02, 0.24, 20), glassMat, [x, 0.17, 0.2], [Math.PI/2, 0, 0]);
+        const fillLen = cond === 'act1' && side === 'l' ? 0.07 : 0.2;
+        addPart(assetGroup, `vial_fill_${side}`, new THREE.CylinderGeometry(0.015, 0.015, fillLen, 16), glow, [x, 0.17 - 0.002, 0.2 - (0.2 - fillLen) / 2 + (cond === 'act1' && side === 'l' ? 0 : 0)], [Math.PI/2, 0, 0]);
+        cyl(assetGroup, `vial_cap_${side}_front`, 0.023, 0.02, steelMat, [x, 0.17, 0.32], [Math.PI/2, 0, 0]);
+        cyl(assetGroup, `vial_cap_${side}_rear`, 0.023, 0.02, steelMat, [x, 0.17, 0.08], [Math.PI/2, 0, 0]);
+      });
+      if (cond === 'act1') {
+        // leaking left vial
+        addPart(assetGroup, 'leak_drop_1', new THREE.SphereGeometry(0.009, 12, 10), glowDimMat, [-0.066, 0.115, 0.22]);
+        addPart(assetGroup, 'leak_drop_2', new THREE.SphereGeometry(0.006, 12, 10), glowDimMat, [-0.07, 0.04, 0.22]);
+        addPart(assetGroup, 'leak_stain', new THREE.BoxGeometry(0.01, 0.07, 0.025), glowDimMat, [-0.108, 0.07, 0.21]);
+      }
+      if (cond !== 'repaired') {
+        crackLine('plate_crack_l1', [-0.106, 0.09, 0.11], [0.5, 0, 0.0], 0.09);
+        crackLine('plate_crack_l2', [-0.106, 0.07, 0.18], [-0.8, 0, 0], 0.06);
+        crackLine('plate_crack_r1', [0.106, 0.1, 0.16], [-0.4, 0, 0], 0.08);
+      }
+      if (cond === 'act2') {
+        crackLine('barrel_crack', [0.0, 0.1, 0.58], [0, 0, 0], 0.09);
+      }
+      // strap
+      addPart(assetGroup, 'strap_ring_l', new THREE.TorusGeometry(0.018, 0.005, 8, 16), steelMat, [-0.04, 0.215, 0.02], [0, Math.PI/2, 0]);
+      addPart(assetGroup, 'strap_ring_r', new THREE.TorusGeometry(0.018, 0.005, 8, 16), steelMat, [0.04, 0.215, 0.22], [0, Math.PI/2, 0]);
+      state.currentSockets = {
+        grip_primary: [0, 0, 0], carry_handle: [0, 0.24, 0.12],
+        vial_slot_l: [-0.06, 0.17, 0.2], vial_slot_r: [0.06, 0.17, 0.2],
+        muzzle_tip: [0, 0.08, 0.76], back_mount: [0, 0.08, 0.12],
+      };
+    }
+
+    function buildBat(p) {
+      const len = p.style === 'short' ? 0.7 : 0.86;
+      const mat = p.style === 'metal' ? steelMat : woodMat;
+      cyl(assetGroup, 'handle', 0.016, 0.26, p.style === 'metal' ? accentDarkMat : leatherMat, [0, 0, 0], [0, 0, 0], 16);
+      addPart(assetGroup, 'knob', new THREE.SphereGeometry(0.022, 14, 10), mat, [0, -0.135, 0]);
+      addPart(assetGroup, 'taper', new THREE.CylinderGeometry(0.03, 0.017, 0.2, 20), mat, [0, 0.19, 0]);
+      cyl(assetGroup, 'barrel', 0.032, len - 0.46, mat, [0, 0.29 + (len - 0.46) / 2, 0], [0, 0, 0], 24);
+      addPart(assetGroup, 'end_cap', new THREE.SphereGeometry(0.032, 16, 10), mat, [0, 0.29 + (len - 0.46), 0]);
+      state.currentSockets = { grip_primary: [0, 0, 0], hit_tip: [0, len * 0.78, 0] };
+    }
+
+    function buildVial(p) {
+      const v = p.variant;
+      if (v === 'full' || v === 'empty' || v === 'standard') {
+        const h = v === 'standard' ? 0.15 : 0.12, r = v === 'standard' ? 0.03 : 0.024;
+        addPart(assetGroup, 'glass', new THREE.CylinderGeometry(r, r, h, 24), glassMat, [0, h / 2, 0]);
+        if (v !== 'empty') addPart(assetGroup, 'liquid', new THREE.CylinderGeometry(r * 0.8, r * 0.8, h * 0.82, 20), v === 'full' ? glowMat : milkMat, [0, h * 0.45, 0]);
+        cyl(assetGroup, 'cap_top', r * 1.08, 0.02, steelMat, [0, h + 0.008, 0], [0, 0, 0], 20);
+        cyl(assetGroup, 'cap_bottom', r * 1.08, 0.016, steelMat, [0, -0.006, 0], [0, 0, 0], 20);
+        if (v === 'standard') addPart(assetGroup, 'label', new THREE.BoxGeometry(0.062, 0.04, 0.062), whiteMat, [0, h * 0.5, 0]);
+        state.currentSockets = { grip_primary: [0, h / 2, 0], vial_slot: [0, h, 0] };
+      } else if (v === 'glass_collar') {
+        addPart(assetGroup, 'collar_ring', new THREE.TorusGeometry(0.026, 0.008, 12, 24), glassMat, [0, 0, 0], [Math.PI/2, 0, 0]);
+        cyl(assetGroup, 'collar_lip', 0.032, 0.012, glassMat, [0, 0.014, 0], [0, 0, 0], 24);
+        state.currentSockets = { grip_primary: [0, 0, 0] };
+      } else {
+        addPart(assetGroup, 'release_body', new THREE.BoxGeometry(0.05, 0.02, 0.03), steelMat, [0, 0, 0]);
+        addPart(assetGroup, 'release_lever', new THREE.BoxGeometry(0.012, 0.012, 0.05), brassMat, [0.018, 0.016, 0.02], [0.3, 0, 0]);
+        cyl(assetGroup, 'release_pin', 0.006, 0.05, brassMat, [-0.012, 0, 0], [0, 0, Math.PI/2], 12);
+        state.currentSockets = { grip_primary: [0, 0, 0] };
+      }
+    }
+
+    function buildBackpack(p) {
+      const s = { small: [0.28, 0.40, 0.16], medium: [0.32, 0.48, 0.19], large: [0.36, 0.58, 0.22] }[p.size];
+      const [w, h, d] = s;
+      addPart(assetGroup, 'main_body', new THREE.BoxGeometry(w, h, d), clothMat, [0, h / 2, 0]);
+      addPart(assetGroup, 'top_flap', new THREE.BoxGeometry(w + 0.01, h * 0.28, d + 0.015), clothMat, [0, h * 0.86, 0.004]);
+      addPart(assetGroup, 'front_pocket', new THREE.BoxGeometry(w * 0.78, h * 0.32, 0.05), clothMat, [0, h * 0.28, d / 2 + 0.02]);
+      addPart(assetGroup, 'buckle', new THREE.BoxGeometry(0.04, 0.03, 0.012), brassMat, [0, h * 0.74, d / 2 + 0.012]);
+      addPart(assetGroup, 'strap_left', new THREE.BoxGeometry(0.04, h * 0.85, 0.02), leatherMat, [-w * 0.28, h * 0.5, -d / 2 - 0.012]);
+      addPart(assetGroup, 'strap_right', new THREE.BoxGeometry(0.04, h * 0.85, 0.02), leatherMat, [w * 0.28, h * 0.5, -d / 2 - 0.012]);
+      if (p.size !== 'small') {
+        addPart(assetGroup, 'side_pocket_l', new THREE.BoxGeometry(0.05, h * 0.4, d * 0.7), clothMat, [-w / 2 - 0.02, h * 0.3, 0]);
+        addPart(assetGroup, 'side_pocket_r', new THREE.BoxGeometry(0.05, h * 0.4, d * 0.7), clothMat, [w / 2 + 0.02, h * 0.3, 0]);
+      }
+      if (p.size === 'large') {
+        cyl(assetGroup, 'bedroll', 0.055, w + 0.04, leatherMat, [0, h + 0.05, -0.01], [0, 0, Math.PI/2], 20);
+      }
+      state.currentSockets = { grip_primary: [0, h + 0.02, -0.02], back_mount: [0, h * 0.5, -d / 2] };
+    }
+
+    function buildCarriedStorage() {
+      addPart(assetGroup, 'case_body', new THREE.BoxGeometry(0.34, 0.2, 0.22), primaryMat, [0, 0.1, 0]);
+      addPart(assetGroup, 'case_lid', new THREE.BoxGeometry(0.35, 0.04, 0.23), accentDarkMat, [0, 0.22, 0]);
+      addPart(assetGroup, 'carry_handle', new THREE.TorusGeometry(0.06, 0.009, 8, 20, Math.PI), steelMat, [0, 0.24, 0]);
+      addPart(assetGroup, 'latch_l', new THREE.BoxGeometry(0.035, 0.04, 0.012), brassMat, [-0.09, 0.2, 0.116]);
+      addPart(assetGroup, 'latch_r', new THREE.BoxGeometry(0.035, 0.04, 0.012), brassMat, [0.09, 0.2, 0.116]);
+      state.currentSockets = { grip_primary: [0, 0.3, 0] };
+    }
+
+    function buildFishingRod(p) {
+      const len = p.length === 'short' ? 1.5 : 2.1;
+      addPart(assetGroup, 'cork_grip', new THREE.CylinderGeometry(0.014, 0.014, 0.2, 16), woodMat, [0, 0, 0]);
+      addPart(assetGroup, 'rod_butt', new THREE.CylinderGeometry(0.011, 0.014, len * 0.45, 14), accentDarkMat, [0, len * 0.225 + 0.1, 0]);
+      addPart(assetGroup, 'rod_tip', new THREE.CylinderGeometry(0.003, 0.009, len * 0.5, 12), steelMat, [0, 0.1 + len * 0.7, 0]);
+      cyl(assetGroup, 'reel', 0.032, 0.03, steelMat, [0.03, 0.04, 0], [0, 0, Math.PI/2], 22);
+      addPart(assetGroup, 'reel_arm', new THREE.BoxGeometry(0.06, 0.012, 0.008), brassMat, [0.055, 0.04, 0.0]);
+      addPart(assetGroup, 'bobber', new THREE.SphereGeometry(0.018, 14, 12), redMat, [0.0, len * 0.55, 0.12]);
+      addPart(assetGroup, 'line', new THREE.CylinderGeometry(0.0008, 0.0008, 0.25, 6), whiteMat, [0, len * 0.62, 0.06], [0.9, 0, 0]);
+      state.currentSockets = { grip_primary: [0, 0, 0], hit_tip: [0, len * 0.95, 0] };
+    }
+
+    function buildRadio(p) {
+      addPart(assetGroup, 'radio_body', new THREE.BoxGeometry(0.26, 0.17, 0.1), primaryMat, [0, 0.085, 0]);
+      addPart(assetGroup, 'speaker_grille', new THREE.BoxGeometry(0.09, 0.11, 0.008), accentDarkMat, [-0.065, 0.085, 0.052]);
+      cyl(assetGroup, 'dial_main', 0.028, 0.02, brassMat, [0.06, 0.1, 0.055], [Math.PI/2, 0, 0], 20);
+      cyl(assetGroup, 'dial_small', 0.016, 0.02, steelMat, [0.06, 0.045, 0.055], [Math.PI/2, 0, 0], 16);
+      addPart(assetGroup, 'antenna', new THREE.CylinderGeometry(0.004, 0.004, p.state === 'broken' ? 0.1 : 0.32, 8), steelMat, [0.1, 0.17 + (p.state === 'broken' ? 0.05 : 0.16), -0.02], [0, 0, p.state === 'broken' ? 0.7 : 0]);
+      addPart(assetGroup, 'carry_handle', new THREE.TorusGeometry(0.05, 0.006, 8, 16, Math.PI), steelMat, [0, 0.17, 0]);
+      addPart(assetGroup, 'power_light', new THREE.SphereGeometry(0.008, 10, 8), p.state === 'broken' ? crackMat : glowMat, [0.1, 0.14, 0.052]);
+      if (p.state === 'broken') crackLine('body_crack', [0.03, 0.12, 0.053], [0, 0, 0], 0.11);
+      state.currentSockets = { grip_primary: [0, 0.2, 0] };
+    }
+
+    function buildPatchedJacket() {
+      addPart(assetGroup, 'torso', new THREE.BoxGeometry(0.42, 0.5, 0.2), clothMat, [0, 0.35, 0]);
+      addPart(assetGroup, 'collar', new THREE.BoxGeometry(0.26, 0.05, 0.22), leatherMat, [0, 0.61, 0]);
+      addPart(assetGroup, 'sleeve_l', new THREE.CylinderGeometry(0.06, 0.05, 0.5, 14), clothMat, [-0.27, 0.33, 0], [0, 0, 0.07]);
+      addPart(assetGroup, 'sleeve_r', new THREE.CylinderGeometry(0.06, 0.05, 0.5, 14), clothMat, [0.27, 0.33, 0], [0, 0, -0.07]);
+      addPart(assetGroup, 'patch_chest', new THREE.BoxGeometry(0.12, 0.12, 0.01), leatherMat, [-0.1, 0.45, 0.105]);
+      addPart(assetGroup, 'patch_elbow_l', new THREE.BoxGeometry(0.08, 0.1, 0.01), leatherMat, [-0.285, 0.25, 0.058], [0, 0.4, 0.07]);
+      addPart(assetGroup, 'patch_hem', new THREE.BoxGeometry(0.14, 0.09, 0.01), redMat, [0.1, 0.18, 0.105]);
+      addPart(assetGroup, 'zipper', new THREE.BoxGeometry(0.012, 0.48, 0.008), steelMat, [0, 0.35, 0.102]);
+      state.currentSockets = { grip_primary: [0, 0.62, 0] };
+    }
+
+    function buildSimpleTool(p) {
+      addPart(assetGroup, 'handle', new THREE.CylinderGeometry(0.016, 0.018, 0.22, 16), leatherMat, [0, 0, 0]);
+      if (p.head === 'wrench') {
+        addPart(assetGroup, 'wrench_shaft', new THREE.BoxGeometry(0.03, 0.2, 0.012), steelMat, [0, 0.2, 0]);
+        addPart(assetGroup, 'jaw_fixed', new THREE.BoxGeometry(0.014, 0.06, 0.012), steelMat, [-0.024, 0.34, 0]);
+        addPart(assetGroup, 'jaw_moving', new THREE.BoxGeometry(0.014, 0.05, 0.012), steelMat, [0.024, 0.335, 0]);
+      } else {
+        addPart(assetGroup, 'pick_shaft', new THREE.BoxGeometry(0.03, 0.2, 0.014), steelMat, [0, 0.2, 0]);
+        addPart(assetGroup, 'pick_head', new THREE.BoxGeometry(0.14, 0.03, 0.02), steelMat, [0, 0.31, 0]);
+        addPart(assetGroup, 'pick_point_l', new THREE.ConeGeometry(0.012, 0.05, 6), steelMat, [-0.095, 0.31, 0], [0, 0, Math.PI/2]);
+        addPart(assetGroup, 'pick_point_r', new THREE.ConeGeometry(0.012, 0.05, 6), steelMat, [0.095, 0.31, 0], [0, 0, -Math.PI/2]);
+      }
+      state.currentSockets = { grip_primary: [0, 0, 0], hit_tip: [0, 0.36, 0] };
+    }
+
+    function buildFirstAidKit() {
+      addPart(assetGroup, 'kit_body', new THREE.BoxGeometry(0.24, 0.16, 0.08), whiteMat, [0, 0.08, 0]);
+      addPart(assetGroup, 'cross_v', new THREE.BoxGeometry(0.032, 0.1, 0.008), redMat, [0, 0.09, 0.044]);
+      addPart(assetGroup, 'cross_h', new THREE.BoxGeometry(0.1, 0.032, 0.008), redMat, [0, 0.09, 0.044]);
+      addPart(assetGroup, 'handle', new THREE.TorusGeometry(0.05, 0.007, 8, 16, Math.PI), steelMat, [0, 0.16, 0]);
+      addPart(assetGroup, 'latch', new THREE.BoxGeometry(0.03, 0.025, 0.01), steelMat, [0, 0.14, 0.044]);
+      state.currentSockets = { grip_primary: [0, 0.21, 0] };
+    }
+
+    function buildQuestProp(p) {
+      const v = p.variant;
+      if (v === 'shop_key') {
+        addPart(assetGroup, 'key_bow', new THREE.TorusGeometry(0.025, 0.008, 10, 20), brassMat, [0, 0.07, 0]);
+        addPart(assetGroup, 'key_shaft', new THREE.BoxGeometry(0.01, 0.1, 0.008), brassMat, [0, 0.0, 0]);
+        addPart(assetGroup, 'key_tooth_1', new THREE.BoxGeometry(0.022, 0.014, 0.008), brassMat, [0.014, -0.035, 0]);
+        addPart(assetGroup, 'key_tooth_2', new THREE.BoxGeometry(0.016, 0.014, 0.008), brassMat, [0.011, -0.012, 0]);
+      } else if (v === 'gas_separator') {
+        cyl(assetGroup, 'tank', 0.06, 0.28, primaryMat, [0, 0.16, 0], [0, 0, 0], 28);
+        addPart(assetGroup, 'dome_top', new THREE.SphereGeometry(0.06, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), primaryMat, [0, 0.3, 0]);
+        cyl(assetGroup, 'valve_stem', 0.012, 0.05, brassMat, [0, 0.36, 0], [0, 0, 0], 14);
+        addPart(assetGroup, 'valve_wheel', new THREE.TorusGeometry(0.025, 0.005, 8, 16), redMat, [0, 0.385, 0], [Math.PI/2, 0, 0]);
+        cyl(assetGroup, 'pipe_side', 0.01, 0.1, steelMat, [0.09, 0.2, 0], [0, 0, Math.PI/2], 12);
+        cyl(assetGroup, 'band_1', 0.064, 0.02, steelMat, [0, 0.08, 0], [0, 0, 0], 28);
+        cyl(assetGroup, 'band_2', 0.064, 0.02, steelMat, [0, 0.24, 0], [0, 0, 0], 28);
+      } else if (v === 'tracker') {
+        addPart(assetGroup, 'unit_body', new THREE.BoxGeometry(0.11, 0.035, 0.07), accentDarkMat, [0, 0.0175, 0]);
+        addPart(assetGroup, 'antenna', new THREE.CylinderGeometry(0.003, 0.003, 0.06, 8), steelMat, [0.04, 0.065, 0]);
+        addPart(assetGroup, 'status_light', new THREE.SphereGeometry(0.008, 10, 8), redMat, [-0.035, 0.037, 0.0]);
+        addPart(assetGroup, 'serial_plate', new THREE.BoxGeometry(0.05, 0.002, 0.03), brassMat, [0.0, 0.036, 0.0]);
+      } else if (v === 'paint') {
+        cyl(assetGroup, 'can_body', 0.075, 0.18, steelMat, [0, 0.09, 0], [0, 0, 0], 28);
+        cyl(assetGroup, 'lid', 0.08, 0.012, steelMat, [0, 0.186, 0], [0, 0, 0], 28);
+        cyl(assetGroup, 'label', 0.0765, 0.08, redMat, [0, 0.09, 0], [0, 0, 0], 28);
+        addPart(assetGroup, 'bail_handle', new THREE.TorusGeometry(0.075, 0.004, 6, 20, Math.PI), steelMat, [0, 0.185, 0]);
+      } else {
+        const gear = (n, x, y, r) => {
+          cyl(assetGroup, n, r, 0.02, steelMat, [x, y, 0], [Math.PI/2, 0, 0], 24);
+          for (let i = 0; i < 8; i++) {
+            const a = (i / 8) * Math.PI * 2;
+            addPart(assetGroup, `${n}_tooth_${i}`, new THREE.BoxGeometry(0.014, 0.02, 0.014), steelMat, [x + Math.cos(a) * (r + 0.005), y + Math.sin(a) * (r + 0.005), 0], [0, 0, a]);
+          }
+        };
+        gear('gear_large', 0, 0.07, 0.05);
+        gear('gear_small', 0.085, 0.04, 0.03);
+        addPart(assetGroup, 'bracket', new THREE.BoxGeometry(0.2, 0.02, 0.05), accentDarkMat, [0.035, -0.002, 0]);
+      }
+      state.currentSockets = { grip_primary: [0, 0.05, 0] };
+    }
+
+    function buildFoodItem(p) {
+      const v = p.variant;
+      if (v === 'ration') {
+        addPart(assetGroup, 'ration_pack', new THREE.BoxGeometry(0.16, 0.05, 0.1), clothMat, [0, 0.025, 0]);
+        addPart(assetGroup, 'ration_label', new THREE.BoxGeometry(0.09, 0.052, 0.06), whiteMat, [0, 0.026, 0]);
+        addPart(assetGroup, 'ration_tie', new THREE.BoxGeometry(0.01, 0.054, 0.102), leatherMat, [0.06, 0.027, 0]);
+      } else if (v === 'fish') {
+        stretch(addPart(assetGroup, 'fish_body', new THREE.SphereGeometry(0.06, 24, 16), fishMat, [0, 0.04, 0]), 2.6, 0.9, 0.7);
+        addPart(assetGroup, 'fish_tail', new THREE.ConeGeometry(0.045, 0.08, 4), fishMat, [-0.19, 0.04, 0], [0, 0, Math.PI/2]);
+        addPart(assetGroup, 'fish_fin', new THREE.ConeGeometry(0.02, 0.05, 4), fishMat, [0, 0.1, 0]);
+        addPart(assetGroup, 'fish_eye', new THREE.SphereGeometry(0.008, 10, 8), crackMat, [0.12, 0.055, 0.032]);
+      } else if (v === 'goat_milk') {
+        addPart(assetGroup, 'bottle', new THREE.CylinderGeometry(0.035, 0.035, 0.16, 24), glassMat, [0, 0.08, 0]);
+        addPart(assetGroup, 'milk', new THREE.CylinderGeometry(0.03, 0.03, 0.12, 20), milkMat, [0, 0.07, 0]);
+        addPart(assetGroup, 'neck', new THREE.CylinderGeometry(0.014, 0.03, 0.05, 20), glassMat, [0, 0.185, 0]);
+        cyl(assetGroup, 'cork', 0.016, 0.02, woodMat, [0, 0.222, 0], [0, 0, 0], 14);
+      } else if (v === 'tomato') {
+        stretch(addPart(assetGroup, 'tomato_body', new THREE.SphereGeometry(0.045, 24, 16), tomatoMat, [0, 0.04, 0]), 1, 0.85, 1);
+        addPart(assetGroup, 'stem_leaves', new THREE.ConeGeometry(0.028, 0.012, 5), leafMat, [0, 0.078, 0]);
+      } else if (v === 'potato') {
+        stretch(addPart(assetGroup, 'potato_body', new THREE.SphereGeometry(0.05, 20, 14), potatoMat, [0, 0.035, 0]), 1.35, 0.8, 0.95);
+        addPart(assetGroup, 'bump_1', new THREE.SphereGeometry(0.014, 10, 8), potatoMat, [0.03, 0.06, 0.03]);
+        addPart(assetGroup, 'bump_2', new THREE.SphereGeometry(0.012, 10, 8), potatoMat, [-0.04, 0.05, -0.02]);
+      } else if (v === 'bean') {
+        for (let i = 0; i < 4; i++) {
+          stretch(addPart(assetGroup, `bean_pod_${i}`, new THREE.SphereGeometry(0.014, 14, 10), leafMat, [i * 0.035 - 0.05, 0.012 + Math.sin(i) * 0.004, 0]), 3.2, 0.75, 0.9);
+        }
+      } else {
+        addPart(assetGroup, 'packet', new THREE.BoxGeometry(0.09, 0.12, 0.012), whiteMat, [0, 0.06, 0]);
+        addPart(assetGroup, 'packet_band', new THREE.BoxGeometry(0.092, 0.04, 0.014), leafMat, [0, 0.07, 0]);
+        addPart(assetGroup, 'packet_seed', new THREE.SphereGeometry(0.012, 10, 8), tomatoMat, [0, 0.07, 0.009]);
+      }
+      state.currentSockets = { grip_primary: [0, 0.04, 0] };
+    }
+
+    function buildMaterialItem(p) {
+      if (p.variant === 'solid_energy') {
+        addPart(assetGroup, 'energy_core', new THREE.OctahedronGeometry(0.06, 1), glowMat, [0, 0.07, 0]);
+        addPart(assetGroup, 'energy_shard_1', new THREE.ConeGeometry(0.02, 0.07, 5), glowDimMat, [0.07, 0.04, 0.02], [0, 0, -0.9]);
+        addPart(assetGroup, 'energy_shard_2', new THREE.ConeGeometry(0.018, 0.06, 5), glowDimMat, [-0.065, 0.035, -0.02], [0, 0, 0.9]);
+      } else if (p.variant === 'rock') {
+        stretch(addPart(assetGroup, 'rock_main', new THREE.DodecahedronGeometry(0.09, 1), rockMat, [0, 0.07, 0]), 1.2, 0.85, 1);
+        addPart(assetGroup, 'rock_small', new THREE.DodecahedronGeometry(0.04, 1), rockMat, [0.12, 0.035, 0.04]);
+      } else {
+        addPart(assetGroup, 'plate', new THREE.BoxGeometry(0.16, 0.012, 0.1), steelMat, [0, 0.006, 0]);
+        cyl(assetGroup, 'gear', 0.045, 0.02, steelMat, [-0.03, 0.03, 0], [0, 0, 0], 22);
+        cyl(assetGroup, 'pipe', 0.014, 0.12, brassMat, [0.04, 0.04, 0.01], [0, 0, Math.PI/2], 14);
+        addPart(assetGroup, 'bolt', new THREE.BoxGeometry(0.03, 0.03, 0.03), accentDarkMat, [0.06, 0.03, -0.03]);
+      }
+      state.currentSockets = { grip_primary: [0, 0.06, 0] };
+    }
+
+    // Registration of the new archetypes
+    Object.assign(ASSET_CONFIGS, {
+      aether_bore: { name: 'Aether Bore', category: 'quest_device', pivot: 'grip_primary', tags: ['quest_device', 'two_handed', 'glow_green', 'quick_slot_6'],
+        controls: [{ key: 'condition', label: 'Condition', options: [['act1','Act 1: cracked plates, leaking vial'], ['act2','Act 2: cracked plates, repaired vial'], ['repaired','Fully repaired']] }], defaults: { condition: 'act1' } },
+      bat: { name: 'Bat', category: 'melee_blunt', pivot: 'grip_primary', tags: ['weapon_melee', 'blunt', 'two_handed'],
+        controls: [{ key: 'style', label: 'Style', options: [['wood','Wood'], ['metal','Metal'], ['short','Short wood']] }], defaults: { style: 'wood' } },
+      vial: { name: 'Vials & Vial Parts', category: 'device_part', pivot: 'grip_primary', tags: ['material', 'vial'],
+        controls: [{ key: 'variant', label: 'Type', options: [['full','Device vial, full'], ['empty','Device vial, empty'], ['standard','Standard vial'], ['glass_collar','Blown glass collar'], ['mech_release','Mechanical release']] }], defaults: { variant: 'full' } },
+      backpack: { name: 'Backpack', category: 'bag', pivot: 'grip_primary', tags: ['bag', 'wearable'],
+        controls: [{ key: 'size', label: 'Size', options: [['small','Small (6 slots, 30 lbs)'], ['medium','Medium (9 slots, 45 lbs)'], ['large','Large (12 slots, 60 lbs)']] }], defaults: { size: 'small' } },
+      carried_storage: { name: 'Carried Storage Unit', category: 'bag', pivot: 'grip_primary', tags: ['storage', 'carried'], controls: [], defaults: {} },
+      fishing_rod: { name: 'Fishing Rod', category: 'tool', pivot: 'grip_primary', tags: ['tool', 'two_handed', 'fishing'],
+        controls: [{ key: 'length', label: 'Length', options: [['short','Short (5 ft)'], ['long','Long (7 ft)']] }], defaults: { length: 'long' } },
+      radio: { name: 'Radio', category: 'quest_item', pivot: 'grip_primary', tags: ['quest_item', 'radio'],
+        controls: [{ key: 'state', label: 'Condition', options: [['broken','Broken (wreck)'], ['repaired','Repaired']] }], defaults: { state: 'broken' } },
+      patched_jacket: { name: 'Patched Jacket', category: 'armor', pivot: 'grip_primary', tags: ['armor', 'wearable'], controls: [], defaults: {} },
+      simple_tool: { name: 'Simple Tool', category: 'tool', pivot: 'grip_primary', tags: ['tool', 'craftable'],
+        controls: [{ key: 'head', label: 'Tool head', options: [['wrench','Wrench'], ['pick','Pick']] }], defaults: { head: 'wrench' } },
+      first_aid_kit: { name: 'First Aid Kit', category: 'medical', pivot: 'grip_primary', tags: ['medical', 'heals_health'], controls: [], defaults: {} },
+      quest_prop: { name: 'Quest Props', category: 'quest_item', pivot: 'grip_primary', tags: ['quest_item'],
+        controls: [{ key: 'variant', label: 'Item', options: [['shop_key','Repair shop key'], ['gas_separator','Natural gas separator'], ['tracker','Government tracking unit'], ['paint','Paint can'], ['ship_parts','Ship repair parts']] }], defaults: { variant: 'shop_key' } },
+      food_item: { name: 'Food & Crops', category: 'food', pivot: 'grip_primary', tags: ['food', 'heals_health'],
+        controls: [{ key: 'variant', label: 'Item', options: [['ration','Food ration'], ['fish','Fish'], ['goat_milk','Goat milk'], ['tomato','Tomato'], ['potato','Potato'], ['bean','Beans'], ['seed_packet','Seed packet']] }], defaults: { variant: 'ration' } },
+      material_item: { name: 'Materials', category: 'material', pivot: 'grip_primary', tags: ['material'],
+        controls: [{ key: 'variant', label: 'Material', options: [['solid_energy','Solid energy'], ['rock','Rock'], ['machine_parts','Parts from Hurley\'s machines']] }], defaults: { variant: 'solid_energy' } },
+    });
+    Object.assign(SOCKET_COLORS, { vial_slot_l: 0x22c55e, vial_slot_r: 0x22c55e, vial_slot: 0x22c55e, back_mount: 0x6366f1 });
+
     // ------------------------------------------------------------------
     // 6. SOCKET GIZMOS & HUD
     // ------------------------------------------------------------------
@@ -1240,6 +1642,7 @@
           dirt_level: state.material.dirt,
           rust_level: state.material.rust,
         },
+        game_item: gameInfo(),
         gameplay_tags: cfg.tags,
         mesh_parts: state.currentParts,
         sub_parts: { ...state.partValues },
@@ -1406,7 +1809,8 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `${state.assetId}_${state.material.preset}.glb`;
+          const gi = gameInfo();
+          a.download = gi && gi.id ? `${gi.id}.glb` : `${state.assetId}_${state.material.preset}.glb`;
           a.click();
           URL.revokeObjectURL(url);
           showToast('Exported .GLB model');
@@ -1530,7 +1934,8 @@
       const dq = base.quat.clone().invert().multiply(mesh.quaternion);
       const eul = new THREE.Euler().setFromQuaternion(dq);
       e.p = dp.length() > 1e-5 ? dp.toArray() : undefined;
-      e.s = (Math.abs(mesh.scale.x - 1) + Math.abs(mesh.scale.y - 1) + Math.abs(mesh.scale.z - 1)) > 1e-4 ? mesh.scale.toArray() : undefined;
+      const rs = mesh.scale.clone().divide(base.scale);
+      e.s = (Math.abs(rs.x - 1) + Math.abs(rs.y - 1) + Math.abs(rs.z - 1)) > 1e-4 ? rs.toArray() : undefined;
       e.r = (Math.abs(eul.x) + Math.abs(eul.y) + Math.abs(eul.z)) > 1e-4 ? [eul.x, eul.y, eul.z] : undefined;
       Object.keys(e).forEach(k => e[k] === undefined && delete e[k]);
       if (Object.keys(e).length) edits[mesh.name] = e; else delete edits[mesh.name];
@@ -1606,8 +2011,9 @@
       const mesh = state.selected ? findPart(state.selected) : null;
       if (!mesh) return;
       ['x', 'y', 'z'].forEach(a => {
-        document.getElementById('size-' + a).value = mesh.scale[a];
-        document.getElementById('val-s' + a).textContent = mesh.scale[a].toFixed(2);
+        const r = mesh.scale[a] / mesh.userData.base.scale[a];
+        document.getElementById('size-' + a).value = r;
+        document.getElementById('val-s' + a).textContent = r.toFixed(2);
       });
     }
 
@@ -1670,7 +2076,7 @@
       input.addEventListener('input', () => {
         const mesh = findPart(state.selected);
         if (!mesh) return;
-        mesh.scale[a] = Number(input.value);
+        mesh.scale[a] = Number(input.value) * mesh.userData.base.scale[a];
         document.getElementById('val-s' + a).textContent = Number(input.value).toFixed(2);
         storeEdit(mesh); updateHUD();
       });
