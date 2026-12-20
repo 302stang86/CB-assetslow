@@ -81,6 +81,16 @@
       cursor: pointer;
     }
 
+    /* Simple mode hides the expert controls. */
+    body.simple .adv-only { display: none !important; }
+    .seg { display: inline-flex; border: 1px solid #263042; border-radius: 6px; overflow: hidden; }
+    .seg button { padding: 5px 10px; font: 600 11px 'JetBrains Mono', monospace; color: #94a3b8; background: #181f2b; }
+    .seg button.on { background: #d4a64a; color: #0b0e13; }
+    .tip-btn { padding: 6px 8px; border-radius: 6px; border: 1px solid #263042; background: #181f2b; font: 500 11px 'JetBrains Mono', monospace; color: #e2e8f0; }
+    .tip-btn:hover:not(:disabled) { background: #263042; }
+    .tip-btn:disabled { opacity: .35; cursor: default; }
+    .tip-btn.on { border-color: #d4a64a; color: #d4a64a; background: rgba(212,166,74,.15); }
+    #viewport canvas { display: block; }
     .corner-accent {
       position: relative;
     }
@@ -115,7 +125,7 @@
     }
   </script>
 </head>
-<body class="flex flex-col h-screen w-screen bg-obsidian text-slate-200 select-none">
+<body class="simple flex flex-col h-screen w-screen bg-obsidian text-slate-200 select-none">
 
   <!-- TOP HEADER BAR -->
   <header class="h-12 shrink-0 bg-slatepanel border-b border-slateborder flex items-center justify-between px-4 z-20">
@@ -138,17 +148,24 @@
 
     <!-- Header Quick Actions -->
     <div class="flex items-center gap-2">
+      <div class="seg mr-2" title="Simple shows the basics. Advanced shows every control.">
+        <button id="mode-simple" class="on">Simple</button>
+        <button id="mode-advanced">Advanced</button>
+      </div>
+      <button id="btn-undo" class="tip-btn" title="Undo (Ctrl+Z)">&#8630; Undo</button>
+      <button id="btn-redo" class="tip-btn" title="Redo (Ctrl+Y)">Redo &#8631;</button>
+      <button id="btn-reset-asset" class="tip-btn mr-2" title="Put this asset back to how it started">Reset</button>
       <button id="btn-export-png" class="px-2.5 py-1.5 rounded bg-slatecard hover:bg-slate-700 border border-slateborder text-xs font-mono text-slate-200 transition flex items-center gap-1.5" title="Export transparent PNG icon">
         <svg class="w-3.5 h-3.5 text-brass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
         PNG
       </button>
-      <button id="btn-export-json" class="px-2.5 py-1.5 rounded bg-slatecard hover:bg-slate-700 border border-slateborder text-xs font-mono text-slate-200 transition flex items-center gap-1.5" title="View & export unified JSON schema">
+      <button id="btn-export-json" class="adv-only px-2.5 py-1.5 rounded bg-slatecard hover:bg-slate-700 border border-slateborder text-xs font-mono text-slate-200 transition flex items-center gap-1.5" title="View & export unified JSON schema">
         <svg class="w-3.5 h-3.5 text-brass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         JSON
       </button>
       <button id="btn-export-glb" class="px-3 py-1.5 rounded bg-crimson hover:bg-crimsonhover border border-crimson/80 text-xs font-mono font-semibold text-white transition flex items-center gap-1.5 shadow-lg shadow-crimson/20" title="Export 3D .glb file">
         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        EXPORT .GLB
+        EXPORT 3D MODEL (.GLB)
       </button>
     </div>
   </header>
@@ -186,8 +203,41 @@
         <!-- Populated dynamically by JS -->
       </div>
 
+      <!-- Detail, background and saved designs -->
+      <div class="p-3 border-t border-slateborder bg-obsidian/50 space-y-3">
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Model Detail</div>
+            <div id="tri-count" class="text-[10px] font-mono text-brass"></div>
+          </div>
+          <div class="seg w-full" id="detail-seg">
+            <button data-detail="low" class="flex-1">Low</button>
+            <button data-detail="medium" class="flex-1">Medium</button>
+            <button data-detail="high" class="flex-1 on">High</button>
+          </div>
+          <p class="text-[10px] font-mono text-slate-500 mt-1">Higher detail rounds the edges and smooths curves.</p>
+        </div>
+        <div class="flex items-center justify-between">
+          <label for="bg-color" class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Background</label>
+          <input id="bg-color" type="color" value="#dfe3e8" class="w-10 h-6 bg-transparent border border-slateborder rounded cursor-pointer" />
+        </div>
+        <div>
+          <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-1.5">My Designs</div>
+          <div class="flex gap-1.5">
+            <input id="design-name" type="text" maxlength="40" placeholder="Name this design" class="flex-1 min-w-0 bg-obsidian border border-slateborder rounded px-2 py-1 text-xs font-mono text-slate-100 focus:outline-none focus:border-brass" />
+            <button id="btn-save-design" class="tip-btn">Save</button>
+          </div>
+          <div id="design-list" class="mt-1.5 space-y-1 max-h-24 overflow-y-auto"></div>
+          <div class="flex gap-1.5 mt-1.5">
+            <button id="btn-design-download" class="tip-btn flex-1" title="Save this design as a file you can keep or share">Save file</button>
+            <button id="btn-design-open" class="tip-btn flex-1" title="Open a design file">Open file</button>
+            <input id="design-file" type="file" accept=".json,application/json" class="hidden" />
+          </div>
+        </div>
+      </div>
+
       <!-- Viewport Helpers -->
-      <div class="p-3 border-t border-slateborder bg-obsidian/50 space-y-2">
+      <div class="adv-only p-3 border-t border-slateborder bg-obsidian/50 space-y-2">
         <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Viewport Helpers</div>
         <div class="grid grid-cols-2 gap-1.5">
           <button id="toggle-grid" class="px-2 py-1.5 rounded text-[11px] font-mono border border-brass/50 bg-brass/15 text-brass transition">
@@ -207,22 +257,28 @@
     </aside>
 
     <!-- CENTER 3D VIEWPORT -->
-    <main class="flex-1 relative bg-obsidian overflow-hidden min-h-[260px]">
+    <main class="flex-1 relative bg-slate-300 overflow-hidden min-h-[260px]">
       <div id="viewport" class="w-full h-full"></div>
 
       <!-- Top-Left Viewport HUD -->
       <div class="absolute top-3 left-3 pointer-events-none space-y-1">
-        <div class="px-2.5 py-1.5 rounded bg-slatepanel/80 backdrop-blur border border-slateborder/80 corner-accent">
+        <div class="px-2.5 py-1.5 rounded bg-slatepanel/90 backdrop-blur border border-slateborder/80 corner-accent">
           <div id="hud-asset-name" class="text-xs font-mono font-semibold text-slate-100 uppercase">TACTICAL CARBINE</div>
           <div id="hud-asset-dims" class="text-[10px] font-mono text-brass">DIM: 0.00 × 0.00 × 0.00 m</div>
-          <div id="hud-asset-pivot" class="text-[10px] font-mono text-slate-400">PIVOT: grip_primary (0,0,0)</div>
+          <div id="hud-asset-pivot" class="adv-only text-[10px] font-mono text-slate-400">PIVOT: grip_primary (0,0,0)</div>
         </div>
       </div>
 
       <!-- Bottom-Left Socket Legend -->
-      <div id="socket-legend" class="absolute bottom-3 left-3 px-2.5 py-1.5 rounded bg-slatepanel/80 backdrop-blur border border-slateborder/80 pointer-events-none">
+      <div id="socket-legend" class="adv-only absolute bottom-3 left-3 px-2.5 py-1.5 rounded bg-slatepanel/90 backdrop-blur border border-slateborder/80 pointer-events-none">
         <div class="text-[9px] font-mono uppercase tracking-wider text-slate-400 mb-1">Socket Gizmos</div>
         <div id="socket-legend-list" class="flex flex-wrap gap-x-3 gap-y-1 text-[10px] font-mono"></div>
+      </div>
+
+      <!-- First-time tip -->
+      <div id="tip" class="absolute bottom-4 left-1/2 -translate-x-1/2 px-3 py-2 rounded bg-slatepanel/90 border border-brass/60 text-xs font-mono text-brass shadow-lg flex items-center gap-3">
+        <span>Click any part of the model to edit it. Drag empty space to turn the view. Scroll to zoom.</span>
+        <button id="tip-close" class="text-slate-300 hover:text-white text-base leading-none">&times;</button>
       </div>
 
       <!-- Toast Notification -->
@@ -238,9 +294,60 @@
       </div>
 
       <div class="flex-1 overflow-y-auto p-3 space-y-4">
+        <!-- Edit the selected part -->
+        <div id="edit-part" class="space-y-2.5">
+          <div class="text-[10px] font-mono uppercase tracking-widest text-brass">Edit Part</div>
+          <div id="edit-empty" class="p-3 rounded bg-obsidian/60 border border-slateborder text-[11px] font-mono text-slate-400 leading-relaxed">
+            Nothing selected. Click a part on the model, or pick one from the list below.
+          </div>
+          <div id="edit-body" class="hidden space-y-3">
+            <div id="edit-name" class="text-xs font-mono font-semibold text-slate-100"></div>
+            <div class="seg w-full" id="tool-seg">
+              <button data-tool="translate" class="flex-1 on" title="Move (W)">Move</button>
+              <button data-tool="scale" class="flex-1" title="Resize (E)">Resize</button>
+              <button data-tool="rotate" class="flex-1" title="Rotate (R)">Rotate</button>
+            </div>
+            <label class="flex items-center gap-2 text-[11px] font-mono text-slate-300"><input id="snap-toggle" type="checkbox" /> Snap to small steps</label>
+            <div class="space-y-2">
+              <div>
+                <div class="flex justify-between text-[11px] font-mono mb-1"><span class="text-slate-300">Width</span><span id="val-sx" class="text-brass">1.00</span></div>
+                <input id="size-x" type="range" min="0.25" max="3" step="0.01" value="1" />
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] font-mono mb-1"><span class="text-slate-300">Height</span><span id="val-sy" class="text-brass">1.00</span></div>
+                <input id="size-y" type="range" min="0.25" max="3" step="0.01" value="1" />
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] font-mono mb-1"><span class="text-slate-300">Length</span><span id="val-sz" class="text-brass">1.00</span></div>
+                <input id="size-z" type="range" min="0.25" max="3" step="0.01" value="1" />
+              </div>
+              <div class="flex gap-1.5">
+                <button id="btn-bigger" class="tip-btn flex-1">Bigger</button>
+                <button id="btn-smaller" class="tip-btn flex-1">Smaller</button>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-mono text-slate-300">Part color</span>
+                <input id="part-color" type="color" value="#808080" class="w-10 h-6 bg-transparent border border-slateborder rounded cursor-pointer" />
+              </div>
+              <div id="part-swatches" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button id="btn-hide-part" class="tip-btn">Hide</button>
+              <button id="btn-reset-part" class="tip-btn">Reset part</button>
+              <button id="btn-deselect" class="tip-btn">Done</button>
+            </div>
+          </div>
+          <div>
+            <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">All Parts</div>
+            <div id="part-list" class="space-y-1 max-h-44 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
         <!-- Color Swatches -->
         <div>
-          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">Finish Swatches</div>
+          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">Finish (whole asset)</div>
           <div id="swatch-grid" class="grid grid-cols-2 gap-1.5">
             <!-- Populated dynamically -->
           </div>
@@ -248,7 +355,7 @@
 
         <!-- Sliders -->
         <div class="space-y-3 pt-2 border-t border-slateborder">
-          <div>
+          <div class="adv-only">
             <div class="flex justify-between text-[11px] font-mono mb-1">
               <span class="text-slate-300">Metalness</span>
               <span id="val-metalness" class="text-brass">0.80</span>
@@ -256,7 +363,7 @@
             <input id="slider-metalness" type="range" min="0" max="1" step="0.01" value="0.80" />
           </div>
 
-          <div>
+          <div class="adv-only">
             <div class="flex justify-between text-[11px] font-mono mb-1">
               <span class="text-slate-300">Roughness</span>
               <span id="val-roughness" class="text-brass">0.42</span>
@@ -282,7 +389,7 @@
         </div>
 
         <!-- Procedural Texture Preview -->
-        <div class="pt-2 border-t border-slateborder">
+        <div class="adv-only pt-2 border-t border-slateborder">
           <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">Procedural Wear Map</div>
           <div class="flex items-center gap-2">
             <canvas id="wear-preview-canvas" width="96" height="96" class="w-16 h-16 rounded border border-slateborder bg-black"></canvas>
@@ -293,7 +400,7 @@
         </div>
 
         <!-- Gameplay Tags -->
-        <div class="pt-2 border-t border-slateborder">
+        <div class="adv-only pt-2 border-t border-slateborder">
           <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">Gameplay Tags</div>
           <div id="gameplay-tags" class="flex flex-wrap gap-1"></div>
         </div>
@@ -326,6 +433,9 @@
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+    import { TransformControls } from 'three/addons/controls/TransformControls.js';
+    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
     // ------------------------------------------------------------------
     // 1. PRESET & SWATCH DEFINITIONS
@@ -473,6 +583,10 @@
         dirt: 0.25,
         rust: 0.15,
       },
+      detail: 'high',
+      edits: {},        // per-asset, per-part changes: { assetId: { partName: { p, s, r, color, finish, hide } } }
+      selected: null,
+      bg: '#dfe3e8',
       showGrid: true,
       showSockets: true,
       showScaleRef: false,
@@ -485,19 +599,19 @@
     // ------------------------------------------------------------------
     const viewport = document.getElementById('viewport');
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b0e13);
-    scene.fog = new THREE.Fog(0x0b0e13, 6, 18);
+    scene.fog = new THREE.Fog(0xdfe3e8, 7, 22);
 
     const camera = new THREE.PerspectiveCamera(40, viewport.clientWidth / viewport.clientHeight, 0.02, 50);
     camera.position.set(1.1, 0.55, 1.35);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setClearColor(0x000000, 0);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(viewport.clientWidth, viewport.clientHeight);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.0;
     viewport.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -506,31 +620,56 @@
     controls.target.set(0, 0.12, 0.12);
     controls.update();
 
-    // Studio Three-Point Lighting + Hemisphere Fill
-    const hemiLight = new THREE.HemisphereLight(0xd8e6ff, 0x1a1f29, 0.9);
+    // Bright studio: soft image-based light (so metals reflect something), a key light for shadows and a fill.
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xb4bac3, 0.55);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff4e0, 2.2);
+    const keyLight = new THREE.DirectionalLight(0xfff6e8, 2.0);
     keyLight.position.set(3, 5, 4);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.mapSize.set(2048, 2048);
+    Object.assign(keyLight.shadow.camera, { left: -2.5, right: 2.5, top: 2.5, bottom: -2.5, near: 0.5, far: 14 });
+    keyLight.shadow.bias = -0.0004;
+    keyLight.shadow.radius = 4;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0x7aa2f7, 0.85);
+    const fillLight = new THREE.DirectionalLight(0xe6efff, 0.7);
     fillLight.position.set(-4, 2, 2);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight(0xd4a64a, 1.1);
+    const rimLight = new THREE.DirectionalLight(0xffffff, 0.5);
     rimLight.position.set(0, 3, -4);
     scene.add(rimLight);
 
-    // Reference Floor Grid (1m major + 10cm minor)
+    // Studio floor (follows the bottom of the asset) and reference grid (1m major + 10cm minor)
+    const floorMesh = new THREE.Mesh(
+      new THREE.CircleGeometry(14, 72),
+      new THREE.MeshStandardMaterial({ color: 0xd2d6dc, roughness: 0.95, metalness: 0, envMapIntensity: 0.25 })
+    );
+    floorMesh.rotation.x = -Math.PI / 2;
+    floorMesh.receiveShadow = true;
+    scene.add(floorMesh);
+
     const gridGroup = new THREE.Group();
-    const gridMajor = new THREE.GridHelper(6, 6, 0x475569, 0x263042);
-    const gridMinor = new THREE.GridHelper(6, 60, 0x1e293b, 0x141a24);
-    gridMinor.position.y = -0.001;
+    const gridMajor = new THREE.GridHelper(6, 6, 0x8b95a1, 0xaab2bc);
+    const gridMinor = new THREE.GridHelper(6, 60, 0xb9c0c9, 0xc3c9d1);
+    gridMinor.position.y = 0.0005;
+    gridMajor.position.y = 0.001;
     gridGroup.add(gridMinor, gridMajor);
     scene.add(gridGroup);
+
+    function setBackground(hex) {
+      state.bg = hex;
+      const c = new THREE.Color(hex);
+      const light = c.clone().lerp(new THREE.Color(0xffffff), 0.55);
+      viewport.style.background = `radial-gradient(ellipse at 50% 35%, #${light.getHexString()} 0%, #${c.getHexString()} 70%)`;
+      scene.fog.color.copy(c);
+      floorMesh.material.color.copy(c).multiplyScalar(0.96);
+      document.getElementById('bg-color').value = hex;
+    }
 
     // Subtle 1.8m Human-Scale Silhouette Reference
     const scaleRefGroup = new THREE.Group();
@@ -654,12 +793,14 @@
       bumpScale: 0.008,
       metalness: state.material.metalness,
       roughness: state.material.roughness,
+      envMapIntensity: 0.9,
     });
 
     const accentDarkMat = new THREE.MeshStandardMaterial({
-      color: 0x1e2228,
+      color: 0x2a2f36,
       roughness: 0.72,
       metalness: 0.35,
+      envMapIntensity: 0.8,
     });
 
     const brassMat = new THREE.MeshStandardMaterial({
@@ -693,18 +834,82 @@
     function clearGroup(grp) {
       while (grp.children.length > 0) {
         const obj = grp.children[0];
-        if (obj.geometry) obj.geometry.dispose();
         grp.remove(obj);
+        obj.traverse(o => {
+          if (o.geometry) o.geometry.dispose();
+          if (o.userData && o.userData.ownMaterial) o.material.dispose();
+        });
+      }
+    }
+
+    // ---- Detail levels: rounded edges and smoother curves ----
+    const DETAIL = {
+      low:    null,
+      medium: { box: 2, round: 0.18, radialMin: 24, radialMul: 2, bevelSeg: 2, tube: 2 },
+      high:   { box: 4, round: 0.22, radialMin: 48, radialMul: 3, bevelSeg: 4, tube: 3 },
+    };
+
+    function bevelledCylinder(rt, rb, h, seg, D) {
+      const bev = Math.min(Math.min(rt, rb) * 0.2, h * 0.18), n = D.bevelSeg, pts = [];
+      pts.push(new THREE.Vector2(0, -h / 2));
+      for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI / 2; pts.push(new THREE.Vector2(rb - bev + Math.sin(a) * bev, -h / 2 + bev - Math.cos(a) * bev)); }
+      for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI / 2; pts.push(new THREE.Vector2(rt - bev + Math.cos(a) * bev, h / 2 - bev + Math.sin(a) * bev)); }
+      pts.push(new THREE.Vector2(0, h / 2));
+      return new THREE.LatheGeometry(pts, seg);
+    }
+
+    // Boxes get rounded edges, round parts get more sides and softened ends.
+    // Pyramids and hex shafts stay as designed, because their sharp shape is intentional.
+    function upgradeGeometry(geo) {
+      const D = DETAIL[state.detail];
+      if (!D) return geo;
+      const P = geo.parameters || {};
+      let out = geo;
+      if (geo.type === 'BoxGeometry') {
+        out = new RoundedBoxGeometry(P.width, P.height, P.depth, D.box, Math.min(P.width, P.height, P.depth) * D.round);
+      } else if (geo.type === 'CylinderGeometry' && P.radialSegments >= 10 && !P.openEnded) {
+        out = bevelledCylinder(P.radiusTop, P.radiusBottom, P.height, Math.max(D.radialMin, P.radialSegments * D.radialMul), D);
+      } else if (geo.type === 'TorusGeometry') {
+        out = new THREE.TorusGeometry(P.radius, P.tube, P.radialSegments * D.tube, P.tubularSegments * D.tube, P.arc);
+      } else if (geo.type === 'SphereGeometry') {
+        out = new THREE.SphereGeometry(P.radius, P.widthSegments * D.tube, P.heightSegments * D.tube);
+      }
+      if (out !== geo) geo.dispose();
+      return out;
+    }
+
+    // ---- Per-part edits (move, resize, rotate, color, hide) ----
+    const getEdits = () => (state.edits[state.assetId] = state.edits[state.assetId] || {});
+
+    function applyEdit(m, e) {
+      if (!e) return;
+      if (e.p) m.position.add(new THREE.Vector3(...e.p));
+      if (e.s) m.scale.set(...e.s);
+      if (e.r) m.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...e.r)));
+      if (e.hide) m.visible = false;
+      if (e.color || e.finish) {
+        const sw = SWATCHES.find(x => x.id === e.finish);
+        const base = m.material;
+        const mat = new THREE.MeshStandardMaterial({
+          color: e.color || (sw ? sw.color : '#888888'),
+          metalness: sw ? sw.metalness : base.metalness,
+          roughness: sw ? sw.roughness : base.roughness,
+          bumpMap: base.bumpMap, bumpScale: base.bumpScale, envMapIntensity: base.envMapIntensity,
+        });
+        m.material = mat;
+        m.userData.ownMaterial = true;
       }
     }
 
     function addPart(parent, name, geo, mat, pos = [0,0,0], rot = [0,0,0]) {
-      const m = new THREE.Mesh(geo, mat);
+      const m = new THREE.Mesh(upgradeGeometry(geo), mat);
       m.name = name;
       m.position.set(pos[0], pos[1], pos[2]);
       m.rotation.set(rot[0], rot[1], rot[2]);
       m.castShadow = true;
       m.receiveShadow = true;
+      m.userData.base = { pos: m.position.clone(), quat: m.quaternion.clone() };
+      applyEdit(m, getEdits()[name]);
       parent.add(m);
       state.currentParts.push(name);
       return m;
@@ -733,6 +938,9 @@
 
       renderSocketGizmos();
       updateHUD();
+      placeFloor();
+      renderPartList();
+      reselectAfterBuild();
     }
 
     function buildCarbine(p) {
@@ -1002,6 +1210,11 @@
       const dims = getAssetDimensions();
       document.getElementById('hud-asset-name').textContent = cfg.name;
       document.getElementById('hud-asset-dims').textContent = `DIM: ${dims.length.toFixed(2)}m (L) × ${dims.width.toFixed(2)}m (W) × ${dims.height.toFixed(2)}m (H)`;
+      let tris = 0;
+      assetGroup.traverse(o => {
+        if (o.isMesh && o.visible) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+      });
+      document.getElementById('tri-count').textContent = Math.round(tris).toLocaleString() + ' triangles';
       document.getElementById('hud-asset-pivot').textContent = `PIVOT: ${cfg.pivot} (0,0,0)`;
 
       const tagsEl = document.getElementById('gameplay-tags');
@@ -1074,6 +1287,7 @@
             document.getElementById(`lbl-${ctrl.key}`).textContent = `${e.target.value}°`;
             buildAsset();
           });
+          wrap.querySelector('input').addEventListener('change', () => commit());
         } else {
           wrap.innerHTML = `
             <label class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">${ctrl.label}</label>
@@ -1084,6 +1298,7 @@
           wrap.querySelector('select').addEventListener('change', (e) => {
             state.partValues[ctrl.key] = e.target.value;
             buildAsset();
+            commit();
           });
         }
         panel.appendChild(wrap);
@@ -1111,6 +1326,7 @@
           document.getElementById('val-roughness').textContent = sw.roughness.toFixed(2);
           syncMaterialProps();
           renderSwatches();
+          commit();
         });
         grid.appendChild(btn);
       });
@@ -1128,9 +1344,11 @@
     document.getElementById('asset-select').addEventListener('change', (e) => {
       state.assetId = e.target.value;
       state.partValues = { ...ASSET_CONFIGS[state.assetId].defaults };
+      state.selected = null;
       renderPartsPanel();
       buildAsset();
       frameCameraForAsset();
+      commit();
     });
 
     const bindSlider = (id, key, lblId) => {
@@ -1140,6 +1358,7 @@
         document.getElementById(lblId).textContent = v.toFixed(2);
         syncMaterialProps();
       });
+      document.getElementById(id).addEventListener('change', () => commit());
     };
     bindSlider('slider-metalness', 'metalness', 'val-metalness');
     bindSlider('slider-roughness', 'roughness', 'val-roughness');
@@ -1201,13 +1420,16 @@
     });
 
     document.getElementById('btn-export-png').addEventListener('click', () => {
-      const prevBg = scene.background;
       const prevFog = scene.fog;
+      const prevFloor = floorMesh.visible;
+      const prevSelection = selectionOutline.visible, prevGizmo = transform.visible;
+      floorMesh.visible = false;
+      selectionOutline.visible = false;
+      transform.visible = false;
       const prevGrid = gridGroup.visible;
       const prevSockets = socketGroup.visible;
       const prevScale = scaleRefGroup.visible;
 
-      scene.background = null;
       scene.fog = null;
       gridGroup.visible = false;
       socketGroup.visible = false;
@@ -1218,12 +1440,14 @@
       const dataUrl = renderer.domElement.toDataURL('image/png');
 
       // Restore viewport state
-      scene.background = prevBg;
       scene.fog = prevFog;
+      floorMesh.visible = prevFloor;
+      selectionOutline.visible = prevSelection;
+      transform.visible = prevGizmo;
       gridGroup.visible = prevGrid;
       socketGroup.visible = prevSockets;
       scaleRefGroup.visible = prevScale;
-      renderer.setClearAlpha(1);
+      renderer.setClearAlpha(0);
 
       const a = document.createElement('a');
       a.href = dataUrl;
@@ -1263,6 +1487,399 @@
       showToast('Downloaded .json schema');
     });
 
+
+    // ------------------------------------------------------------------
+    // 9. CLICK-TO-EDIT: SELECTION, HANDLES, PART PANEL
+    // ------------------------------------------------------------------
+    const transform = new TransformControls(camera, renderer.domElement);
+    transform.setSize(0.8);
+    transform.addEventListener('dragging-changed', (e) => { controls.enabled = !e.value; });
+    scene.add(transform);
+
+    const selectionOutline = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)),
+      new THREE.LineBasicMaterial({ color: 0xf59e0b, depthTest: false, transparent: true, opacity: 0.95 })
+    );
+    selectionOutline.matrixAutoUpdate = false;
+    selectionOutline.renderOrder = 999;
+    selectionOutline.visible = false;
+    scene.add(selectionOutline);
+
+    const prettyName = (n) => {
+      const t = n.replace(/_/g, ' ').replace(/\b[lr]\b/g, m => (m === 'l' ? 'left' : 'right')).trim();
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    };
+
+    function findPart(name) {
+      let found = null;
+      assetGroup.traverse(o => { if (o.isMesh && o.name === name) found = o; });
+      return found;
+    }
+
+    function partIsShown(o) {
+      for (let n = o; n && n !== assetGroup.parent; n = n.parent) if (!n.visible) return false;
+      return true;
+    }
+
+    // Keeps this part's changes as small offsets from how the asset builds it, so option changes still work.
+    function storeEdit(mesh) {
+      const base = mesh.userData.base;
+      const edits = getEdits(), prev = edits[mesh.name] || {};
+      const e = { ...prev };
+      const dp = mesh.position.clone().sub(base.pos);
+      const dq = base.quat.clone().invert().multiply(mesh.quaternion);
+      const eul = new THREE.Euler().setFromQuaternion(dq);
+      e.p = dp.length() > 1e-5 ? dp.toArray() : undefined;
+      e.s = (Math.abs(mesh.scale.x - 1) + Math.abs(mesh.scale.y - 1) + Math.abs(mesh.scale.z - 1)) > 1e-4 ? mesh.scale.toArray() : undefined;
+      e.r = (Math.abs(eul.x) + Math.abs(eul.y) + Math.abs(eul.z)) > 1e-4 ? [eul.x, eul.y, eul.z] : undefined;
+      Object.keys(e).forEach(k => e[k] === undefined && delete e[k]);
+      if (Object.keys(e).length) edits[mesh.name] = e; else delete edits[mesh.name];
+    }
+
+    function setEditField(name, patch) {
+      const edits = getEdits();
+      const e = { ...(edits[name] || {}), ...patch };
+      Object.keys(e).forEach(k => (e[k] === undefined || e[k] === false) && delete e[k]);
+      if (Object.keys(e).length) edits[name] = e; else delete edits[name];
+    }
+
+    function select(name) {
+      state.selected = name;
+      const mesh = name ? findPart(name) : null;
+      if (!mesh || !partIsShown(mesh)) {
+        transform.detach();
+        selectionOutline.visible = false;
+      } else {
+        transform.attach(mesh);
+        selectionOutline.visible = true;
+      }
+      renderEditPanel();
+      renderPartList();
+    }
+
+    function reselectAfterBuild() {
+      if (state.selected && !findPart(state.selected)) state.selected = null;
+      select(state.selected);
+    }
+
+    // Outline follows the selected part every frame (it lives outside the asset, so exports stay clean).
+    const _m = new THREE.Matrix4(), _c = new THREE.Vector3(), _s = new THREE.Vector3();
+    function updateOutline() {
+      const mesh = state.selected ? findPart(state.selected) : null;
+      if (!mesh || !partIsShown(mesh)) { selectionOutline.visible = false; return; }
+      if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+      const bb = mesh.geometry.boundingBox;
+      bb.getCenter(_c); bb.getSize(_s);
+      mesh.updateWorldMatrix(true, false);
+      _m.compose(_c, new THREE.Quaternion(), _s.addScalar(0.002));
+      selectionOutline.matrix.copy(mesh.matrixWorld).multiply(_m);
+      selectionOutline.visible = true;
+    }
+
+    // Click (not drag) a part to select it. Dragging empty space still turns the camera.
+    const raycaster = new THREE.Raycaster();
+    let downAt = null;
+    renderer.domElement.addEventListener('pointerdown', (e) => { downAt = { x: e.clientX, y: e.clientY, t: performance.now(), axis: transform.axis }; });
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if (!downAt) return;
+      const moved = Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y), quick = performance.now() - downAt.t < 600;
+      const onHandle = downAt.axis || transform.dragging;
+      downAt = null;
+      if (moved > 5 || !quick || onHandle || e.button !== 0) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      const ndc = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
+      raycaster.setFromCamera(ndc, camera);
+      const hit = raycaster.intersectObjects(assetGroup.children, true).find(h => h.object.isMesh && partIsShown(h.object));
+      select(hit ? hit.object.name : null);
+    });
+
+    transform.addEventListener('objectChange', () => {
+      const mesh = transform.object;
+      if (!mesh) return;
+      storeEdit(mesh);
+      syncSizeSliders();
+      updateHUD();
+    });
+    transform.addEventListener('mouseUp', () => { commit(); renderEditPanel(); });
+
+    function syncSizeSliders() {
+      const mesh = state.selected ? findPart(state.selected) : null;
+      if (!mesh) return;
+      ['x', 'y', 'z'].forEach(a => {
+        document.getElementById('size-' + a).value = mesh.scale[a];
+        document.getElementById('val-s' + a).textContent = mesh.scale[a].toFixed(2);
+      });
+    }
+
+    function renderEditPanel() {
+      const mesh = state.selected ? findPart(state.selected) : null;
+      document.getElementById('edit-empty').classList.toggle('hidden', !!mesh);
+      document.getElementById('edit-body').classList.toggle('hidden', !mesh);
+      if (!mesh) return;
+      const e = getEdits()[mesh.name] || {};
+      document.getElementById('edit-name').textContent = prettyName(mesh.name);
+      syncSizeSliders();
+      const swatchRow = document.getElementById('part-swatches');
+      swatchRow.innerHTML = '';
+      SWATCHES.forEach(sw => {
+        const b = document.createElement('button');
+        b.title = sw.name;
+        b.className = 'w-6 h-6 rounded border ' + (e.finish === sw.id ? 'border-brass ring-2 ring-brass/50' : 'border-white/25');
+        b.style.background = sw.color;
+        b.addEventListener('click', () => {
+          setEditField(mesh.name, { finish: sw.id, color: sw.color });
+          buildAsset(); commit();
+        });
+        swatchRow.appendChild(b);
+      });
+      const cur = mesh.material.color ? '#' + mesh.material.color.getHexString() : '#808080';
+      document.getElementById('part-color').value = e.color || cur;
+      document.getElementById('btn-hide-part').textContent = e.hide ? 'Show' : 'Hide';
+    }
+
+    function renderPartList() {
+      const list = document.getElementById('part-list');
+      list.innerHTML = '';
+      const edits = getEdits();
+      state.currentParts.forEach(name => {
+        const row = document.createElement('button');
+        const on = state.selected === name, hidden = edits[name] && edits[name].hide;
+        row.className = 'w-full flex items-center justify-between px-2 py-1 rounded border text-left text-[11px] font-mono transition ' +
+          (on ? 'border-brass bg-brass/15 text-brass' : 'border-slateborder bg-obsidian/60 text-slate-300 hover:border-slate-500');
+        row.innerHTML = `<span class="truncate ${hidden ? 'line-through opacity-50' : ''}">${prettyName(name)}</span>` +
+          (edits[name] ? '<span class="text-[9px] text-brass">edited</span>' : '');
+        row.addEventListener('click', () => select(name));
+        list.appendChild(row);
+      });
+    }
+
+    // Panel controls
+    document.querySelectorAll('#tool-seg button').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
+    function setTool(mode) {
+      transform.setMode(mode);
+      document.querySelectorAll('#tool-seg button').forEach(x => x.classList.toggle('on', x.dataset.tool === mode));
+    }
+    document.getElementById('snap-toggle').addEventListener('change', (e) => {
+      transform.setTranslationSnap(e.target.checked ? 0.005 : null);
+      transform.setRotationSnap(e.target.checked ? THREE.MathUtils.degToRad(15) : null);
+      transform.setScaleSnap(e.target.checked ? 0.05 : null);
+    });
+
+    ['x', 'y', 'z'].forEach(a => {
+      const input = document.getElementById('size-' + a);
+      input.addEventListener('input', () => {
+        const mesh = findPart(state.selected);
+        if (!mesh) return;
+        mesh.scale[a] = Number(input.value);
+        document.getElementById('val-s' + a).textContent = Number(input.value).toFixed(2);
+        storeEdit(mesh); updateHUD();
+      });
+      input.addEventListener('change', () => { commit(); renderPartList(); });
+    });
+    const nudgeSize = (f) => {
+      const mesh = findPart(state.selected);
+      if (!mesh) return;
+      mesh.scale.multiplyScalar(f);
+      storeEdit(mesh); syncSizeSliders(); updateHUD(); commit(); renderPartList();
+    };
+    document.getElementById('btn-bigger').addEventListener('click', () => nudgeSize(1.1));
+    document.getElementById('btn-smaller').addEventListener('click', () => nudgeSize(1 / 1.1));
+
+    const partColor = document.getElementById('part-color');
+    partColor.addEventListener('input', () => {
+      if (!state.selected) return;
+      setEditField(state.selected, { color: partColor.value, finish: undefined });
+      const mesh = findPart(state.selected);
+      if (mesh) {
+        if (!mesh.userData.ownMaterial) { mesh.material = new THREE.MeshStandardMaterial({ metalness: mesh.material.metalness, roughness: mesh.material.roughness, bumpMap: mesh.material.bumpMap, bumpScale: mesh.material.bumpScale, envMapIntensity: mesh.material.envMapIntensity }); mesh.userData.ownMaterial = true; }
+        mesh.material.color.set(partColor.value);
+      }
+    });
+    partColor.addEventListener('change', () => { buildAsset(); commit(); });
+
+    document.getElementById('btn-hide-part').addEventListener('click', () => {
+      if (!state.selected) return;
+      const e = getEdits()[state.selected] || {};
+      setEditField(state.selected, { hide: !e.hide });
+      buildAsset(); commit();
+    });
+    document.getElementById('btn-reset-part').addEventListener('click', () => {
+      if (!state.selected) return;
+      delete getEdits()[state.selected];
+      buildAsset(); commit();
+    });
+    document.getElementById('btn-deselect').addEventListener('click', () => select(null));
+
+    // Keep the floor under the asset so weapons don't sink into it.
+    function placeFloor() {
+      const box = new THREE.Box3().setFromObject(assetGroup);
+      const y = Number.isFinite(box.min.y) ? box.min.y - 0.002 : 0;
+      floorMesh.position.y = y;
+      gridGroup.position.y = y;
+    }
+
+    // ------------------------------------------------------------------
+    // 10. UNDO / REDO, SAVED DESIGNS, SIMPLE / ADVANCED
+    // ------------------------------------------------------------------
+    const history = { stack: [], index: -1 };
+    const snapshot = () => JSON.stringify({
+      assetId: state.assetId, partValues: state.partValues, material: state.material,
+      detail: state.detail, edits: state.edits, bg: state.bg,
+    });
+
+    function updateHistoryButtons() {
+      document.getElementById('btn-undo').disabled = history.index <= 0;
+      document.getElementById('btn-redo').disabled = history.index >= history.stack.length - 1;
+    }
+    function commit() {
+      const snap = snapshot();
+      if (history.stack[history.index] === snap) { updateHistoryButtons(); return; }
+      history.stack = history.stack.slice(0, history.index + 1);
+      history.stack.push(snap);
+      if (history.stack.length > 100) history.stack.shift();
+      history.index = history.stack.length - 1;
+      updateHistoryButtons();
+    }
+
+    function syncAllUI() {
+      document.getElementById('asset-select').value = state.assetId;
+      renderPartsPanel();
+      renderSwatches();
+      const m = state.material;
+      [['metalness', 'metalness'], ['roughness', 'roughness'], ['dirt', 'dirt'], ['rust', 'rust']].forEach(([id, key]) => {
+        document.getElementById('slider-' + id).value = m[key];
+        document.getElementById('val-' + id).textContent = Number(m[key]).toFixed(2);
+      });
+      document.querySelectorAll('#detail-seg button').forEach(b => b.classList.toggle('on', b.dataset.detail === state.detail));
+      setBackground(state.bg);
+      syncMaterialProps();
+      buildAsset();
+    }
+
+    function restore(snap) {
+      const d = JSON.parse(snap);
+      state.assetId = d.assetId;
+      state.partValues = d.partValues;
+      state.material = d.material;
+      state.detail = d.detail || 'high';
+      state.edits = d.edits || {};
+      state.bg = d.bg || state.bg;
+      syncAllUI();
+    }
+    function undo() { if (history.index > 0) { history.index--; restore(history.stack[history.index]); updateHistoryButtons(); } }
+    function redo() { if (history.index < history.stack.length - 1) { history.index++; restore(history.stack[history.index]); updateHistoryButtons(); } }
+    document.getElementById('btn-undo').addEventListener('click', undo);
+    document.getElementById('btn-redo').addEventListener('click', redo);
+
+    document.getElementById('btn-reset-asset').addEventListener('click', () => {
+      const cfg = ASSET_CONFIGS[state.assetId];
+      state.partValues = { ...cfg.defaults };
+      delete state.edits[state.assetId];
+      state.selected = null;
+      syncAllUI();
+      commit();
+      showToast('Asset reset');
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && document.activeElement.type !== 'range' && document.activeElement.type !== 'checkbox';
+      if (typing) return;
+      const k = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+      else if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); redo(); }
+      else if (k === 'escape') select(null);
+      else if (state.selected && k === 'w') setTool('translate');
+      else if (state.selected && k === 'e') setTool('scale');
+      else if (state.selected && k === 'r') setTool('rotate');
+    });
+
+    // Detail buttons
+    document.querySelectorAll('#detail-seg button').forEach(b => b.addEventListener('click', () => {
+      state.detail = b.dataset.detail;
+      document.querySelectorAll('#detail-seg button').forEach(x => x.classList.toggle('on', x === b));
+      buildAsset(); commit();
+    }));
+
+    document.getElementById('bg-color').addEventListener('input', (e) => setBackground(e.target.value));
+    document.getElementById('bg-color').addEventListener('change', () => commit());
+
+    // Simple / Advanced
+    function setMode(mode) {
+      document.body.classList.toggle('simple', mode === 'simple');
+      document.getElementById('mode-simple').classList.toggle('on', mode === 'simple');
+      document.getElementById('mode-advanced').classList.toggle('on', mode === 'advanced');
+      try { localStorage.setItem('assetforge.mode', mode); } catch {}
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 0);
+    }
+    document.getElementById('mode-simple').addEventListener('click', () => setMode('simple'));
+    document.getElementById('mode-advanced').addEventListener('click', () => setMode('advanced'));
+    document.getElementById('tip-close').addEventListener('click', () => {
+      document.getElementById('tip').classList.add('hidden');
+      try { localStorage.setItem('assetforge.tipSeen', '1'); } catch {}
+    });
+
+    // Saved designs (kept in this browser) plus design files
+    const DESIGN_KEY = 'assetforge.designs.v1';
+    const loadDesigns = () => { try { return JSON.parse(localStorage.getItem(DESIGN_KEY) || '{}'); } catch { return {}; } };
+    const saveDesigns = (d) => { try { localStorage.setItem(DESIGN_KEY, JSON.stringify(d)); } catch { showToast('Could not save in this browser'); } };
+
+    function renderDesignList() {
+      const list = document.getElementById('design-list');
+      list.innerHTML = '';
+      const designs = loadDesigns();
+      const names = Object.keys(designs);
+      if (!names.length) { list.innerHTML = '<div class="text-[10px] font-mono text-slate-500">No saved designs yet.</div>'; return; }
+      names.forEach(name => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-1';
+        const open = document.createElement('button');
+        open.className = 'tip-btn flex-1 text-left truncate';
+        open.textContent = name;
+        open.title = 'Open this design';
+        open.addEventListener('click', () => { state.selected = null; restore(designs[name]); commit(); showToast('Opened "' + name + '"'); });
+        const del = document.createElement('button');
+        del.className = 'tip-btn';
+        del.textContent = '\u00d7';
+        del.title = 'Delete this saved design';
+        del.addEventListener('click', () => { const d = loadDesigns(); delete d[name]; saveDesigns(d); renderDesignList(); });
+        row.append(open, del);
+        list.appendChild(row);
+      });
+    }
+    document.getElementById('btn-save-design').addEventListener('click', () => {
+      const input = document.getElementById('design-name');
+      const name = input.value.trim() || (ASSET_CONFIGS[state.assetId].name + ' ' + new Date().toLocaleDateString());
+      const d = loadDesigns();
+      d[name] = snapshot();
+      saveDesigns(d);
+      input.value = '';
+      renderDesignList();
+      showToast('Saved "' + name + '"');
+    });
+    document.getElementById('btn-design-download').addEventListener('click', () => {
+      const blob = new Blob([snapshot()], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${state.assetId}_design.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+    document.getElementById('btn-design-open').addEventListener('click', () => document.getElementById('design-file').click());
+    document.getElementById('design-file').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const d = JSON.parse(text);
+        if (!ASSET_CONFIGS[d.assetId]) throw new Error('Not a design file');
+        state.selected = null;
+        restore(text);
+        commit();
+        showToast('Design opened');
+      } catch { showToast('That file is not a design file'); }
+    });
+
     // Resize & Render Loop
     window.addEventListener('resize', () => {
       const w = viewport.clientWidth;
@@ -1276,15 +1893,22 @@
     function animate() {
       requestAnimationFrame(animate);
       controls.update();
+      updateOutline();
       renderer.render(scene, camera);
     }
 
     // Boot
+    let savedMode = 'simple';
+    try { savedMode = localStorage.getItem('assetforge.mode') || 'simple'; if (localStorage.getItem('assetforge.tipSeen')) document.getElementById('tip').classList.add('hidden'); } catch {}
+    setMode(savedMode);
+    setBackground(state.bg);
     renderSwatches();
     renderPartsPanel();
     syncMaterialProps();
     buildAsset();
     frameCameraForAsset();
+    renderDesignList();
+    commit();
     animate();
   </script>
 </body>
