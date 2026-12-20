@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tactical Asset Forge — 3D Weapon, Tool & Prop Builder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0b0e13',
+            slatepanel: '#121720',
+            slatecard: '#181f2b',
+            slateborder: '#263042',
+            crimson: '#c9333a',
+            crimsonhover: '#e0424a',
+            brass: '#d4a64a',
+            brassdim: '#9c7831',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0b0e13;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Tactical custom scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f141c; }
+    ::-webkit-scrollbar-thumb { background: #2c374b; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #c9333a; }
+
+    /* Custom range sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: #263042;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      background: #d4a64a;
+      border: 1px solid #0b0e13;
+      cursor: pointer;
+      box-shadow: 0 0 6px rgba(212, 166, 74, 0.45);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      background: #d4a64a;
+      border: 1px solid #0b0e13;
+      cursor: pointer;
+    }
+
+    .corner-accent {
+      position: relative;
+    }
+    .corner-accent::before,
+    .corner-accent::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-color: #d4a64a;
+      pointer-events: none;
+    }
+    .corner-accent::before {
+      top: 0; left: 0;
+      border-top: 2px solid #d4a64a;
+      border-left: 2px solid #d4a64a;
+    }
+    .corner-accent::after {
+      bottom: 0; right: 0;
+      border-bottom: 2px solid #d4a64a;
+      border-right: 2px solid #d4a64a;
+    }
+  </style>
+
+  <!-- Three.js ES Modules Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="flex flex-col h-screen w-screen bg-obsidian text-slate-200 select-none">
+
+  <!-- TOP HEADER BAR -->
+  <header class="h-12 shrink-0 bg-slatepanel border-b border-slateborder flex items-center justify-between px-4 z-20">
+    <div class="flex items-center gap-3">
+      <div class="w-7 h-7 rounded bg-crimson/20 border border-crimson flex items-center justify-center text-crimson">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-sm font-bold tracking-wider uppercase text-slate-100 leading-none">
+          Tactical Asset Forge
+          <span class="text-[10px] font-mono text-brass ml-1.5 px-1.5 py-0.5 rounded bg-brass/10 border border-brass/30">v0.1</span>
+        </h1>
+        <p class="text-[10px] font-mono text-slate-400 tracking-wide">MODULAR WEAPON, TOOL &amp; PROP BUILDER</p>
+      </div>
+    </div>
+
+    <!-- Header Quick Actions -->
+    <div class="flex items-center gap-2">
+      <button id="btn-export-png" class="px-2.5 py-1.5 rounded bg-slatecard hover:bg-slate-700 border border-slateborder text-xs font-mono text-slate-200 transition flex items-center gap-1.5" title="Export transparent PNG icon">
+        <svg class="w-3.5 h-3.5 text-brass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        PNG
+      </button>
+      <button id="btn-export-json" class="px-2.5 py-1.5 rounded bg-slatecard hover:bg-slate-700 border border-slateborder text-xs font-mono text-slate-200 transition flex items-center gap-1.5" title="View & export unified JSON schema">
+        <svg class="w-3.5 h-3.5 text-brass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        JSON
+      </button>
+      <button id="btn-export-glb" class="px-3 py-1.5 rounded bg-crimson hover:bg-crimsonhover border border-crimson/80 text-xs font-mono font-semibold text-white transition flex items-center gap-1.5 shadow-lg shadow-crimson/20" title="Export 3D .glb file">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        EXPORT .GLB
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+
+    <!-- LEFT SIDEBAR: ASSET PRESETS & MODULAR PARTS -->
+    <aside class="w-full lg:w-72 shrink-0 bg-slatepanel border-b lg:border-b-0 lg:border-r border-slateborder flex flex-col overflow-hidden max-h-[34vh] lg:max-h-full">
+      <div class="p-3 border-b border-slateborder bg-slatecard/60">
+        <label class="block text-[10px] font-mono uppercase tracking-widest text-brass mb-1.5">Asset Archetype</label>
+        <select id="asset-select" class="w-full bg-obsidian border border-slateborder rounded px-2.5 py-2 text-xs font-mono text-slate-100 focus:outline-none focus:border-crimson">
+          <optgroup label="FIREARMS">
+            <option value="carbine">Tactical Carbine (Rifle)</option>
+            <option value="sidearm">Handgun / Sidearm</option>
+            <option value="gatling">Heavy Gatling / Minigun</option>
+          </optgroup>
+          <optgroup label="MELEE &amp; TOOLS">
+            <option value="knife">Combat Knife</option>
+            <option value="crowbar">Steel Crowbar</option>
+            <option value="hammer">Claw Hammer</option>
+            <option value="shovel">Field Shovel</option>
+            <option value="axe">Fire Axe</option>
+            <option value="sledge">Sledgehammer</option>
+          </optgroup>
+          <optgroup label="STORAGE &amp; PROPS">
+            <option value="locker">Industrial Metal Locker</option>
+            <option value="crate">Ammo Crate / Footlocker</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <!-- Dynamic Sub-Part Swappers -->
+      <div id="parts-panel" class="flex-1 overflow-y-auto p-3 space-y-3">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Viewport Helpers -->
+      <div class="p-3 border-t border-slateborder bg-obsidian/50 space-y-2">
+        <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Viewport Helpers</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="toggle-grid" class="px-2 py-1.5 rounded text-[11px] font-mono border border-brass/50 bg-brass/15 text-brass transition">
+            Grid: ON
+          </button>
+          <button id="toggle-sockets" class="px-2 py-1.5 rounded text-[11px] font-mono border border-crimson/50 bg-crimson/15 text-crimson transition">
+            Sockets: ON
+          </button>
+          <button id="toggle-scale" class="px-2 py-1.5 rounded text-[11px] font-mono border border-slateborder bg-slatecard text-slate-300 transition">
+            1.8m Ref: OFF
+          </button>
+          <button id="btn-reset-cam" class="px-2 py-1.5 rounded text-[11px] font-mono border border-slateborder bg-slatecard text-slate-300 hover:bg-slate-700 transition">
+            Reset View
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER 3D VIEWPORT -->
+    <main class="flex-1 relative bg-obsidian overflow-hidden min-h-[260px]">
+      <div id="viewport" class="w-full h-full"></div>
+
+      <!-- Top-Left Viewport HUD -->
+      <div class="absolute top-3 left-3 pointer-events-none space-y-1">
+        <div class="px-2.5 py-1.5 rounded bg-slatepanel/80 backdrop-blur border border-slateborder/80 corner-accent">
+          <div id="hud-asset-name" class="text-xs font-mono font-semibold text-slate-100 uppercase">TACTICAL CARBINE</div>
+          <div id="hud-asset-dims" class="text-[10px] font-mono text-brass">DIM: 0.00 × 0.00 × 0.00 m</div>
+          <div id="hud-asset-pivot" class="text-[10px] font-mono text-slate-400">PIVOT: grip_primary (0,0,0)</div>
+        </div>
+      </div>
+
+      <!-- Bottom-Left Socket Legend -->
+      <div id="socket-legend" class="absolute bottom-3 left-3 px-2.5 py-1.5 rounded bg-slatepanel/80 backdrop-blur border border-slateborder/80 pointer-events-none">
+        <div class="text-[9px] font-mono uppercase tracking-wider text-slate-400 mb-1">Socket Gizmos</div>
+        <div id="socket-legend-list" class="flex flex-wrap gap-x-3 gap-y-1 text-[10px] font-mono"></div>
+      </div>
+
+      <!-- Toast Notification -->
+      <div id="toast" class="hidden absolute bottom-3 right-3 px-3 py-2 rounded bg-slatepanel border border-brass text-xs font-mono text-brass shadow-lg">
+        Action completed
+      </div>
+    </main>
+
+    <!-- RIGHT SIDEBAR: PBR MATERIALS & WEAR CONTROLS -->
+    <aside class="w-full lg:w-72 shrink-0 bg-slatepanel border-t lg:border-t-0 lg:border-l border-slateborder flex flex-col overflow-hidden max-h-[30vh] lg:max-h-full">
+      <div class="p-3 border-b border-slateborder bg-slatecard/60">
+        <div class="text-[10px] font-mono uppercase tracking-widest text-brass">PBR Material &amp; Surface Wear</div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-3 space-y-4">
+        <!-- Color Swatches -->
+        <div>
+          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">Finish Swatches</div>
+          <div id="swatch-grid" class="grid grid-cols-2 gap-1.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Sliders -->
+        <div class="space-y-3 pt-2 border-t border-slateborder">
+          <div>
+            <div class="flex justify-between text-[11px] font-mono mb-1">
+              <span class="text-slate-300">Metalness</span>
+              <span id="val-metalness" class="text-brass">0.80</span>
+            </div>
+            <input id="slider-metalness" type="range" min="0" max="1" step="0.01" value="0.80" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] font-mono mb-1">
+              <span class="text-slate-300">Roughness</span>
+              <span id="val-roughness" class="text-brass">0.42</span>
+            </div>
+            <input id="slider-roughness" type="range" min="0.05" max="1" step="0.01" value="0.42" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] font-mono mb-1">
+              <span class="text-slate-300">Dirt / Grime</span>
+              <span id="val-dirt" class="text-brass">0.25</span>
+            </div>
+            <input id="slider-dirt" type="range" min="0" max="1" step="0.01" value="0.25" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] font-mono mb-1">
+              <span class="text-slate-300">Rust / Edge Wear</span>
+              <span id="val-rust" class="text-brass">0.15</span>
+            </div>
+            <input id="slider-rust" type="range" min="0" max="1" step="0.01" value="0.15" />
+          </div>
+        </div>
+
+        <!-- Procedural Texture Preview -->
+        <div class="pt-2 border-t border-slateborder">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">Procedural Wear Map</div>
+          <div class="flex items-center gap-2">
+            <canvas id="wear-preview-canvas" width="96" height="96" class="w-16 h-16 rounded border border-slateborder bg-black"></canvas>
+            <div class="text-[10px] font-mono text-slate-400 leading-relaxed">
+              Live canvas-generated albedo grime, rust flecks, and roughness/bump grain applied across PBR surfaces.
+            </div>
+          </div>
+        </div>
+
+        <!-- Gameplay Tags -->
+        <div class="pt-2 border-t border-slateborder">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">Gameplay Tags</div>
+          <div id="gameplay-tags" class="flex flex-wrap gap-1"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- JSON SCHEMA MODAL -->
+  <div id="json-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-slatepanel border border-slateborder rounded-lg shadow-2xl flex flex-col max-h-[85vh] overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slateborder bg-slatecard">
+        <div>
+          <h2 class="text-sm font-mono font-semibold text-brass uppercase">Unified Asset JSON Schema</h2>
+          <p class="text-[10px] font-mono text-slate-400">Ready for Godot, Three.js, or 2D Canvas pipelines</p>
+        </div>
+        <button id="btn-close-json" class="text-slate-400 hover:text-white text-lg leading-none px-2">&times;</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 bg-obsidian">
+        <pre id="json-preview-code" class="text-xs font-mono text-emerald-300 whitespace-pre-wrap break-all"></pre>
+      </div>
+      <div class="flex items-center justify-end gap-2 px-4 py-3 border-t border-slateborder bg-slatecard">
+        <button id="btn-copy-json" class="px-3 py-1.5 rounded bg-slatepanel hover:bg-slate-700 border border-slateborder text-xs font-mono text-slate-200 transition">Copy JSON</button>
+        <button id="btn-download-json" class="px-3 py-1.5 rounded bg-crimson hover:bg-crimsonhover text-xs font-mono font-semibold text-white transition">Download .json</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION SCRIPT -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+
+    // ------------------------------------------------------------------
+    // 1. PRESET & SWATCH DEFINITIONS
+    // ------------------------------------------------------------------
+    const SWATCHES = [
+      { id: 'parkerized', name: 'Parkerized Steel', color: '#454a50', metalness: 0.85, roughness: 0.45 },
+      { id: 'gunmetal',   name: 'Gunmetal',         color: '#2e3338', metalness: 0.90, roughness: 0.30 },
+      { id: 'od_green',   name: 'OD Green',         color: '#4e583b', metalness: 0.25, roughness: 0.65 },
+      { id: 'brass',      name: 'Brass',            color: '#c69a3f', metalness: 0.92, roughness: 0.28 },
+      { id: 'hazard_red', name: 'Hazard Red',       color: '#9e2629', metalness: 0.35, roughness: 0.50 },
+      { id: 'aged_wood',  name: 'Aged Wood',        color: '#6b472a', metalness: 0.05, roughness: 0.82 },
+      { id: 'coyote_tan', name: 'Coyote Tan',       color: '#8f7958', metalness: 0.15, roughness: 0.72 },
+      { id: 'matte_blk',  name: 'Matte Black',      color: '#1b1e23', metalness: 0.45, roughness: 0.60 },
+    ];
+
+    const SOCKET_COLORS = {
+      grip_primary: 0x38bdf8,
+      muzzle_tip:   0xef4444,
+      optic_rail:   0xf59e0b,
+      hit_tip:      0xf43f5e,
+      door_hinge:   0x10b981,
+      ammo_feed:    0xeab308,
+      carry_handle: 0xa855f7,
+    };
+
+    const ASSET_CONFIGS = {
+      carbine: {
+        name: 'Tactical Carbine',
+        category: 'rifle',
+        pivot: 'grip_primary',
+        tags: ['weapon_firearm', 'rifle', 'two_handed', 'modular_rail'],
+        controls: [
+          { key: 'barrel',   label: 'Barrel Length', options: [['short','Short CQB'], ['standard','Standard'], ['long','Long DMR']] },
+          { key: 'stock',    label: 'Stock',         options: [['fixed','Fixed'], ['collapsed','Collapsed'], ['skeleton','Skeleton']] },
+          { key: 'optic',    label: 'Optic',         options: [['none','Iron / None'], ['reddot','Red Dot'], ['scope','4x Scope']] },
+          { key: 'magazine', label: 'Magazine',      options: [['standard','Standard 30rd'], ['extended','Extended 45rd'], ['drum','Drum 60rd']] },
+          { key: 'muzzle',   label: 'Muzzle Device', options: [['none','Bare Thread'], ['suppressor','Suppressor'], ['brake','Muzzle Brake']] },
+        ],
+        defaults: { barrel: 'standard', stock: 'collapsed', optic: 'reddot', magazine: 'standard', muzzle: 'brake' }
+      },
+      sidearm: {
+        name: 'Handgun / Sidearm',
+        category: 'handgun',
+        pivot: 'grip_primary',
+        tags: ['weapon_firearm', 'sidearm', 'one_handed', 'concealable'],
+        controls: [
+          { key: 'variant', label: 'Variant', options: [['pistol','Standard Pistol'], ['revolver','Heavy Revolver'], ['suppressed','Suppressed Tactical']] },
+        ],
+        defaults: { variant: 'pistol' }
+      },
+      gatling: {
+        name: 'Heavy Gatling / Minigun',
+        category: 'heavy_weapon',
+        pivot: 'grip_primary',
+        tags: ['weapon_firearm', 'heavy', 'two_handed', 'rotary_barrel'],
+        controls: [
+          { key: 'barrels', label: 'Barrel Cluster', options: [['6','6-Barrel Standard'], ['3','3-Barrel Compact']] },
+          { key: 'chute',   label: 'Ammo Chute',     options: [['on','Attached'], ['off','Detached']] },
+        ],
+        defaults: { barrels: '6', chute: 'on' }
+      },
+      knife: {
+        name: 'Combat Knife',
+        category: 'melee_blade',
+        pivot: 'grip_primary',
+        tags: ['weapon_melee', 'blade', 'one_handed', 'tool_cut'],
+        controls: [],
+        defaults: {}
+      },
+      crowbar: {
+        name: 'Steel Crowbar',
+        category: 'melee_blunt',
+        pivot: 'grip_primary',
+        tags: ['tool_pry', 'weapon_blunt', 'one_handed'],
+        controls: [],
+        defaults: {}
+      },
+      hammer: {
+        name: 'Claw Hammer',
+        category: 'melee_tool',
+        pivot: 'grip_primary',
+        tags: ['tool_build', 'weapon_blunt', 'one_handed'],
+        controls: [],
+        defaults: {}
+      },
+      shovel: {
+        name: 'Field Shovel',
+        category: 'melee_tool',
+        pivot: 'grip_primary',
+        tags: ['tool_dig', 'weapon_blunt', 'two_handed'],
+        controls: [],
+        defaults: {}
+      },
+      axe: {
+        name: 'Fire Axe',
+        category: 'melee_blade',
+        pivot: 'grip_primary',
+        tags: ['tool_breach', 'weapon_blade', 'two_handed'],
+        controls: [],
+        defaults: {}
+      },
+      sledge: {
+        name: 'Sledgehammer',
+        category: 'melee_blunt',
+        pivot: 'grip_primary',
+        tags: ['tool_breach', 'weapon_heavy', 'two_handed'],
+        controls: [],
+        defaults: {}
+      },
+      locker: {
+        name: 'Industrial Metal Locker',
+        category: 'storage_prop',
+        pivot: 'floor_center',
+        tags: ['prop_storage', 'container', 'interactable', 'static'],
+        controls: [
+          { key: 'doors',   label: 'Door Layout', options: [['single','Single Door'], ['double','Double Door']] },
+          { key: 'padlock', label: 'Padlock',     options: [['on','Hasped + Lock'], ['off','Handle Only']] },
+          { key: 'openAmt', label: 'Door Open Angle', type: 'range', min: 0, max: 110, step: 1 }
+        ],
+        defaults: { doors: 'single', padlock: 'on', openAmt: 22 }
+      },
+      crate: {
+        name: 'Ammo Crate / Footlocker',
+        category: 'storage_prop',
+        pivot: 'floor_center',
+        tags: ['prop_storage', 'military', 'container', 'portable'],
+        controls: [
+          { key: 'lidAmt', label: 'Lid Open Angle', type: 'range', min: 0, max: 85, step: 1 }
+        ],
+        defaults: { lidAmt: 0 }
+      }
+    };
+
+    // ------------------------------------------------------------------
+    // 2. APPLICATION STATE
+    // ------------------------------------------------------------------
+    const state = {
+      assetId: 'carbine',
+      partValues: { ...ASSET_CONFIGS.carbine.defaults },
+      material: {
+        preset: 'parkerized',
+        base_color: '#454a50',
+        metalness: 0.80,
+        roughness: 0.42,
+        dirt: 0.25,
+        rust: 0.15,
+      },
+      showGrid: true,
+      showSockets: true,
+      showScaleRef: false,
+      currentSockets: {},
+      currentParts: [],
+    };
+
+    // ------------------------------------------------------------------
+    // 3. THREE.JS SCENE SETUP
+    // ------------------------------------------------------------------
+    const viewport = document.getElementById('viewport');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b0e13);
+    scene.fog = new THREE.Fog(0x0b0e13, 6, 18);
+
+    const camera = new THREE.PerspectiveCamera(40, viewport.clientWidth / viewport.clientHeight, 0.02, 50);
+    camera.position.set(1.1, 0.55, 1.35);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    viewport.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.target.set(0, 0.12, 0.12);
+    controls.update();
+
+    // Studio Three-Point Lighting + Hemisphere Fill
+    const hemiLight = new THREE.HemisphereLight(0xd8e6ff, 0x1a1f29, 0.9);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff4e0, 2.2);
+    keyLight.position.set(3, 5, 4);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0x7aa2f7, 0.85);
+    fillLight.position.set(-4, 2, 2);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xd4a64a, 1.1);
+    rimLight.position.set(0, 3, -4);
+    scene.add(rimLight);
+
+    // Reference Floor Grid (1m major + 10cm minor)
+    const gridGroup = new THREE.Group();
+    const gridMajor = new THREE.GridHelper(6, 6, 0x475569, 0x263042);
+    const gridMinor = new THREE.GridHelper(6, 60, 0x1e293b, 0x141a24);
+    gridMinor.position.y = -0.001;
+    gridGroup.add(gridMinor, gridMajor);
+    scene.add(gridGroup);
+
+    // Subtle 1.8m Human-Scale Silhouette Reference
+    const scaleRefGroup = new THREE.Group();
+    scaleRefGroup.visible = false;
+    const refMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.18, wireframe: false });
+    const refBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.18, 1.1, 6, 12), refMat);
+    refBody.position.set(-0.9, 0.9, -0.4);
+    const refHead = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), refMat);
+    refHead.position.set(-0.9, 1.69, -0.4);
+    scaleRefGroup.add(refBody, refHead);
+    scene.add(scaleRefGroup);
+
+    // Asset Root & Socket Gizmo Group
+    const assetGroup = new THREE.Group();
+    assetGroup.name = 'asset_root';
+    scene.add(assetGroup);
+
+    const socketGroup = new THREE.Group();
+    socketGroup.name = 'socket_gizmos';
+    scene.add(socketGroup);
+
+    // ------------------------------------------------------------------
+    // 4. PROCEDURAL CANVAS PBR TEXTURE GENERATOR
+    // ------------------------------------------------------------------
+    const texSize = 256;
+    const albedoCanvas = document.createElement('canvas');
+    albedoCanvas.width = texSize; albedoCanvas.height = texSize;
+    const albedoCtx = albedoCanvas.getContext('2d');
+
+    const roughCanvas = document.createElement('canvas');
+    roughCanvas.width = texSize; roughCanvas.height = texSize;
+    const roughCtx = roughCanvas.getContext('2d');
+
+    const previewCanvas = document.getElementById('wear-preview-canvas');
+    const previewCtx = previewCanvas.getContext('2d');
+
+    // Seeded pseudo-random for deterministic surface grain
+    function hash(n) {
+      const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+      return s - Math.floor(s);
+    }
+
+    const albedoTex = new THREE.CanvasTexture(albedoCanvas);
+    albedoTex.wrapS = albedoTex.wrapT = THREE.RepeatWrapping;
+    albedoTex.colorSpace = THREE.SRGBColorSpace;
+
+    const roughTex = new THREE.CanvasTexture(roughCanvas);
+    roughTex.wrapS = roughTex.wrapT = THREE.RepeatWrapping;
+
+    function updateProceduralTextures() {
+      const { base_color, dirt, rust } = state.material;
+      albedoCtx.fillStyle = base_color;
+      albedoCtx.fillRect(0, 0, texSize, texSize);
+
+      roughCtx.fillStyle = '#808080';
+      roughCtx.fillRect(0, 0, texSize, texSize);
+
+      // Fine brushed/noise grain
+      for (let i = 0; i < 1200; i++) {
+        const x = hash(i) * texSize;
+        const y = hash(i + 500) * texSize;
+        const w = 1 + hash(i + 900) * 6;
+        const a = 0.04 + hash(i + 1200) * 0.08;
+        albedoCtx.fillStyle = hash(i + 1500) > 0.5 ? `rgba(255,255,255,${a})` : `rgba(0,0,0,${a})`;
+        albedoCtx.fillRect(x, y, w, 1.5);
+        roughCtx.fillStyle = `rgba(210,210,210,${a * 1.4})`;
+        roughCtx.fillRect(x, y, w, 2);
+      }
+
+      // Dirt / Grime blotches
+      if (dirt > 0.01) {
+        const count = Math.floor(dirt * 240);
+        for (let i = 0; i < count; i++) {
+          const x = hash(i * 3.1 + 10) * texSize;
+          const y = hash(i * 3.1 + 20) * texSize;
+          const r = 4 + hash(i * 3.1 + 30) * 18;
+          albedoCtx.fillStyle = `rgba(28, 24, 20, ${dirt * 0.22})`;
+          albedoCtx.beginPath();
+          albedoCtx.arc(x, y, r, 0, Math.PI * 2);
+          albedoCtx.fill();
+
+          roughCtx.fillStyle = `rgba(245, 245, 245, ${dirt * 0.3})`;
+          roughCtx.beginPath();
+          roughCtx.arc(x, y, r, 0, Math.PI * 2);
+          roughCtx.fill();
+        }
+      }
+
+      // Rust / Edge Wear flecks
+      if (rust > 0.01) {
+        const count = Math.floor(rust * 260);
+        for (let i = 0; i < count; i++) {
+          const x = hash(i * 7.3 + 100) * texSize;
+          const y = hash(i * 7.3 + 200) * texSize;
+          const r = 1.5 + hash(i * 7.3 + 300) * 8;
+          albedoCtx.fillStyle = hash(i + 400) > 0.35
+            ? `rgba(138, 62, 27, ${rust * 0.45})`
+            : `rgba(195, 195, 205, ${rust * 0.28})`;
+          albedoCtx.beginPath();
+          albedoCtx.arc(x, y, r, 0, Math.PI * 2);
+          albedoCtx.fill();
+
+          roughCtx.fillStyle = `rgba(255, 255, 255, ${rust * 0.35})`;
+          roughCtx.fillRect(x - r * 0.5, y - r * 0.5, r, r);
+        }
+      }
+
+      albedoTex.needsUpdate = true;
+      roughTex.needsUpdate = true;
+
+      // Mirror to UI preview canvas
+      previewCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+      previewCtx.drawImage(albedoCanvas, 0, 0, previewCanvas.width, previewCanvas.height);
+    }
+
+    // Reusable PBR Materials
+    const primaryMat = new THREE.MeshStandardMaterial({
+      map: albedoTex,
+      roughnessMap: roughTex,
+      bumpMap: roughTex,
+      bumpScale: 0.008,
+      metalness: state.material.metalness,
+      roughness: state.material.roughness,
+    });
+
+    const accentDarkMat = new THREE.MeshStandardMaterial({
+      color: 0x1e2228,
+      roughness: 0.72,
+      metalness: 0.35,
+    });
+
+    const brassMat = new THREE.MeshStandardMaterial({
+      color: 0xc9a047,
+      roughness: 0.30,
+      metalness: 0.90,
+    });
+
+    const woodMat = new THREE.MeshStandardMaterial({
+      color: 0x6b472a,
+      roughness: 0.85,
+      metalness: 0.05,
+    });
+
+    const steelMat = new THREE.MeshStandardMaterial({
+      color: 0x9aa3ad,
+      roughness: 0.28,
+      metalness: 0.92,
+    });
+
+    function syncMaterialProps() {
+      primaryMat.metalness = state.material.metalness;
+      primaryMat.roughness = state.material.roughness;
+      primaryMat.bumpScale = 0.003 + (state.material.dirt + state.material.rust) * 0.012;
+      updateProceduralTextures();
+    }
+
+    // ------------------------------------------------------------------
+    // 5. MODULAR GEOMETRY BUILDERS
+    // ------------------------------------------------------------------
+    function clearGroup(grp) {
+      while (grp.children.length > 0) {
+        const obj = grp.children[0];
+        if (obj.geometry) obj.geometry.dispose();
+        grp.remove(obj);
+      }
+    }
+
+    function addPart(parent, name, geo, mat, pos = [0,0,0], rot = [0,0,0]) {
+      const m = new THREE.Mesh(geo, mat);
+      m.name = name;
+      m.position.set(pos[0], pos[1], pos[2]);
+      m.rotation.set(rot[0], rot[1], rot[2]);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      parent.add(m);
+      state.currentParts.push(name);
+      return m;
+    }
+
+    function buildAsset() {
+      clearGroup(assetGroup);
+      clearGroup(socketGroup);
+      state.currentSockets = {};
+      state.currentParts = [];
+
+      const id = state.assetId;
+      const p = state.partValues;
+
+      if (id === 'carbine') buildCarbine(p);
+      else if (id === 'sidearm') buildSidearm(p);
+      else if (id === 'gatling') buildGatling(p);
+      else if (id === 'knife') buildKnife();
+      else if (id === 'crowbar') buildCrowbar();
+      else if (id === 'hammer') buildHammer();
+      else if (id === 'shovel') buildShovel();
+      else if (id === 'axe') buildAxe();
+      else if (id === 'sledge') buildSledge();
+      else if (id === 'locker') buildLocker(p);
+      else if (id === 'crate') buildCrate(p);
+
+      renderSocketGizmos();
+      updateHUD();
+    }
+
+    function buildCarbine(p) {
+      // Grip at origin (0,0,0)
+      addPart(assetGroup, 'pistol_grip', new THREE.BoxGeometry(0.036, 0.12, 0.052), accentDarkMat, [0, -0.02, 0], [-0.22, 0, 0]);
+      // Receiver
+      addPart(assetGroup, 'receiver_lower', new THREE.BoxGeometry(0.044, 0.068, 0.23), primaryMat, [0, 0.065, 0.08]);
+      addPart(assetGroup, 'receiver_upper', new THREE.BoxGeometry(0.042, 0.055, 0.24), primaryMat, [0, 0.115, 0.08]);
+      addPart(assetGroup, 'top_rail', new THREE.BoxGeometry(0.026, 0.012, 0.36), accentDarkMat, [0, 0.148, 0.14]);
+
+      // Barrel
+      const bLen = p.barrel === 'short' ? 0.18 : p.barrel === 'long' ? 0.42 : 0.29;
+      addPart(assetGroup, 'handguard', new THREE.BoxGeometry(0.048, 0.058, bLen * 0.72), accentDarkMat, [0, 0.105, 0.20 + bLen * 0.36]);
+      addPart(assetGroup, 'barrel_tube', new THREE.CylinderGeometry(0.011, 0.012, bLen, 16), steelMat, [0, 0.112, 0.20 + bLen * 0.5], [Math.PI/2, 0, 0]);
+
+      let muzzleZ = 0.20 + bLen;
+      if (p.muzzle === 'suppressor') {
+        addPart(assetGroup, 'suppressor', new THREE.CylinderGeometry(0.021, 0.021, 0.18, 16), accentDarkMat, [0, 0.112, muzzleZ + 0.09], [Math.PI/2, 0, 0]);
+        muzzleZ += 0.18;
+      } else if (p.muzzle === 'brake') {
+        addPart(assetGroup, 'muzzle_brake', new THREE.BoxGeometry(0.028, 0.026, 0.06), steelMat, [0, 0.112, muzzleZ + 0.03]);
+        muzzleZ += 0.06;
+      }
+
+      // Stock
+      if (p.stock === 'fixed') {
+        addPart(assetGroup, 'stock_fixed', new THREE.BoxGeometry(0.04, 0.11, 0.26), accentDarkMat, [0, 0.075, -0.16]);
+      } else if (p.stock === 'collapsed') {
+        addPart(assetGroup, 'buffer_tube', new THREE.CylinderGeometry(0.017, 0.017, 0.18, 12), steelMat, [0, 0.105, -0.12], [Math.PI/2, 0, 0]);
+        addPart(assetGroup, 'stock_butt', new THREE.BoxGeometry(0.038, 0.12, 0.06), accentDarkMat, [0, 0.08, -0.22]);
+      } else {
+        addPart(assetGroup, 'stock_top_bar', new THREE.BoxGeometry(0.02, 0.02, 0.23), primaryMat, [0, 0.11, -0.14]);
+        addPart(assetGroup, 'stock_low_bar', new THREE.BoxGeometry(0.02, 0.02, 0.23), primaryMat, [0, 0.05, -0.14], [-0.15, 0, 0]);
+        addPart(assetGroup, 'stock_pad', new THREE.BoxGeometry(0.032, 0.11, 0.03), accentDarkMat, [0, 0.08, -0.25]);
+      }
+
+      // Magazine
+      if (p.magazine === 'drum') {
+        addPart(assetGroup, 'mag_drum', new THREE.CylinderGeometry(0.065, 0.065, 0.085, 20), accentDarkMat, [0, -0.025, 0.15], [0, 0, Math.PI/2]);
+      } else {
+        const mH = p.magazine === 'extended' ? 0.21 : 0.15;
+        addPart(assetGroup, 'magazine', new THREE.BoxGeometry(0.03, mH, 0.06), accentDarkMat, [0, 0.03 - mH * 0.45, 0.15], [0.16, 0, 0]);
+      }
+
+      // Optic
+      if (p.optic === 'reddot') {
+        addPart(assetGroup, 'optic_reddot', new THREE.BoxGeometry(0.034, 0.042, 0.065), accentDarkMat, [0, 0.175, 0.09]);
+      } else if (p.optic === 'scope') {
+        addPart(assetGroup, 'optic_scope_tube', new THREE.CylinderGeometry(0.022, 0.025, 0.24, 16), accentDarkMat, [0, 0.19, 0.09], [Math.PI/2, 0, 0]);
+      }
+
+      state.currentSockets = {
+        grip_primary: [0, 0, 0],
+        optic_rail:   [0, 0.155, 0.09],
+        muzzle_tip:   [0, 0.112, Number(muzzleZ.toFixed(3))]
+      };
+    }
+
+    function buildSidearm(p) {
+      addPart(assetGroup, 'grip', new THREE.BoxGeometry(0.032, 0.11, 0.048), accentDarkMat, [0, -0.01, 0], [-0.2, 0, 0]);
+      if (p.variant === 'revolver') {
+        addPart(assetGroup, 'frame', new THREE.BoxGeometry(0.034, 0.055, 0.14), primaryMat, [0, 0.06, 0.06]);
+        addPart(assetGroup, 'cylinder', new THREE.CylinderGeometry(0.026, 0.026, 0.05, 16), steelMat, [0, 0.065, 0.055], [Math.PI/2, 0, 0]);
+        addPart(assetGroup, 'barrel', new THREE.CylinderGeometry(0.013, 0.015, 0.16, 12), primaryMat, [0, 0.08, 0.19], [Math.PI/2, 0, 0]);
+        state.currentSockets = { grip_primary: [0,0,0], muzzle_tip: [0, 0.08, 0.27] };
+      } else {
+        addPart(assetGroup, 'frame', new THREE.BoxGeometry(0.032, 0.035, 0.17), accentDarkMat, [0, 0.048, 0.06]);
+        addPart(assetGroup, 'slide', new THREE.BoxGeometry(0.034, 0.038, 0.18), primaryMat, [0, 0.082, 0.065]);
+        let mz = 0.155;
+        if (p.variant === 'suppressed') {
+          addPart(assetGroup, 'suppressor', new THREE.CylinderGeometry(0.018, 0.018, 0.16, 16), accentDarkMat, [0, 0.082, 0.235], [Math.PI/2, 0, 0]);
+          mz = 0.315;
+        }
+        state.currentSockets = { grip_primary: [0,0,0], optic_rail: [0, 0.105, 0.02], muzzle_tip: [0, 0.082, mz] };
+      }
+    }
+
+    function buildGatling(p) {
+      // Main drum motor body
+      addPart(assetGroup, 'motor_housing', new THREE.CylinderGeometry(0.095, 0.095, 0.34, 20), primaryMat, [0, 0.08, 0.12], [Math.PI/2, 0, 0]);
+      addPart(assetGroup, 'rear_grip', new THREE.BoxGeometry(0.045, 0.14, 0.06), accentDarkMat, [0, -0.02, -0.04], [-0.25, 0, 0]);
+      addPart(assetGroup, 'top_carry_handle', new THREE.BoxGeometry(0.04, 0.03, 0.22), accentDarkMat, [0, 0.21, 0.12]);
+      addPart(assetGroup, 'handle_post_f', new THREE.BoxGeometry(0.03, 0.06, 0.03), steelMat, [0, 0.175, 0.21]);
+      addPart(assetGroup, 'handle_post_r', new THREE.BoxGeometry(0.03, 0.06, 0.03), steelMat, [0, 0.175, 0.03]);
+
+      const count = parseInt(p.barrels, 10);
+      const radius = count === 6 ? 0.056 : 0.042;
+      for (let i = 0; i < count; i++) {
+        const ang = (i / count) * Math.PI * 2;
+        addPart(
+          assetGroup, `barrel_${i}`,
+          new THREE.CylinderGeometry(0.014, 0.014, 0.62, 12),
+          steelMat,
+          [Math.cos(ang) * radius, 0.08 + Math.sin(ang) * radius, 0.56],
+          [Math.PI/2, 0, 0]
+        );
+      }
+      addPart(assetGroup, 'barrel_clamp_mid', new THREE.CylinderGeometry(0.078, 0.078, 0.03, 20), accentDarkMat, [0, 0.08, 0.55], [Math.PI/2, 0, 0]);
+      addPart(assetGroup, 'barrel_clamp_end', new THREE.CylinderGeometry(0.078, 0.078, 0.03, 20), accentDarkMat, [0, 0.08, 0.80], [Math.PI/2, 0, 0]);
+
+      if (p.chute === 'on') {
+        addPart(assetGroup, 'ammo_chute', new THREE.BoxGeometry(0.14, 0.065, 0.11), brassMat, [-0.14, 0.07, 0.14], [0, 0, 0.2]);
+      }
+
+      state.currentSockets = {
+        grip_primary: [0, 0, 0],
+        carry_handle: [0, 0.225, 0.12],
+        ammo_feed:    [-0.18, 0.07, 0.14],
+        muzzle_tip:   [0, 0.08, 0.87]
+      };
+    }
+
+    function buildKnife() {
+      addPart(assetGroup, 'handle', new THREE.CylinderGeometry(0.018, 0.02, 0.13, 12), accentDarkMat, [0, 0, 0]);
+      addPart(assetGroup, 'guard', new THREE.BoxGeometry(0.022, 0.012, 0.072), brassMat, [0, 0.068, 0]);
+      addPart(assetGroup, 'blade', new THREE.BoxGeometry(0.008, 0.22, 0.036), steelMat, [0, 0.18, 0.004]);
+      addPart(assetGroup, 'blade_tip', new THREE.ConeGeometry(0.02, 0.06, 4), steelMat, [0, 0.315, 0.004], [0, Math.PI/4, 0]);
+      state.currentSockets = { grip_primary: [0,0,0], hit_tip: [0, 0.34, 0] };
+    }
+
+    function buildCrowbar() {
+      addPart(assetGroup, 'shaft', new THREE.CylinderGeometry(0.014, 0.014, 0.62, 6), primaryMat, [0, 0.22, 0]);
+      addPart(assetGroup, 'hook_bend', new THREE.TorusGeometry(0.045, 0.014, 8, 16, Math.PI), primaryMat, [0, 0.53, 0.045], [0, Math.PI/2, 0]);
+      addPart(assetGroup, 'chisel_end', new THREE.BoxGeometry(0.026, 0.08, 0.012), steelMat, [0, -0.11, -0.015], [0.4, 0, 0]);
+      state.currentSockets = { grip_primary: [0,0,0], hit_tip: [0, 0.57, 0.08] };
+    }
+
+    function buildHammer() {
+      addPart(assetGroup, 'handle', new THREE.BoxGeometry(0.028, 0.34, 0.038), woodMat, [0, 0.10, 0]);
+      addPart(assetGroup, 'head_core', new THREE.BoxGeometry(0.04, 0.04, 0.09), primaryMat, [0, 0.27, 0]);
+      addPart(assetGroup, 'striker', new THREE.CylinderGeometry(0.02, 0.02, 0.045, 16), steelMat, [0, 0.27, 0.06], [Math.PI/2, 0, 0]);
+      addPart(assetGroup, 'claw', new THREE.BoxGeometry(0.036, 0.02, 0.06), primaryMat, [0, 0.255, -0.065], [0.55, 0, 0]);
+      state.currentSockets = { grip_primary: [0,0,0], hit_tip: [0, 0.27, 0.085] };
+    }
+
+    function buildShovel() {
+      addPart(assetGroup, 'shaft', new THREE.CylinderGeometry(0.018, 0.018, 0.88, 12), woodMat, [0, 0.20, 0]);
+      addPart(assetGroup, 'd_grip', new THREE.TorusGeometry(0.055, 0.013, 8, 16), accentDarkMat, [0, -0.27, 0]);
+      addPart(assetGroup, 'blade', new THREE.BoxGeometry(0.21, 0.26, 0.012), primaryMat, [0, 0.72, 0.012], [-0.1, 0, 0]);
+      state.currentSockets = { grip_primary: [0,0,0], hit_tip: [0, 0.85, 0.025] };
+    }
+
+    function buildAxe() {
+      addPart(assetGroup, 'handle', new THREE.BoxGeometry(0.032, 0.72, 0.048), woodMat, [0, 0.22, 0]);
+      addPart(assetGroup, 'head', new THREE.BoxGeometry(0.042, 0.14, 0.22), primaryMat, [0, 0.54, 0.05]);
+      addPart(assetGroup, 'edge', new THREE.BoxGeometry(0.014, 0.16, 0.05), steelMat, [0, 0.54, 0.17]);
+      addPart(assetGroup, 'pick', new THREE.ConeGeometry(0.022, 0.12, 4), primaryMat, [0, 0.54, -0.10], [-Math.PI/2, 0, 0]);
+      state.currentSockets = { grip_primary: [0,0,0], hit_tip: [0, 0.54, 0.195] };
+    }
+
+    function buildSledge() {
+      addPart(assetGroup, 'handle', new THREE.CylinderGeometry(0.02, 0.022, 0.82, 12), woodMat, [0, 0.26, 0]);
+      addPart(assetGroup, 'head', new THREE.BoxGeometry(0.095, 0.095, 0.22), primaryMat, [0, 0.67, 0]);
+      state.currentSockets = { grip_primary: [0,0,0], hit_tip: [0, 0.67, 0.11] };
+    }
+
+    function buildLocker(p) {
+      const w = p.doors === 'double' ? 0.90 : 0.48;
+      const h = 1.80;
+      const d = 0.50;
+      const openRad = THREE.MathUtils.degToRad(Number(p.openAmt || 0));
+
+      // Body shell resting flush on Y = 0
+      addPart(assetGroup, 'locker_back',   new THREE.BoxGeometry(w, h, 0.025), primaryMat, [0, h/2, -d/2]);
+      addPart(assetGroup, 'locker_left',   new THREE.BoxGeometry(0.025, h, d), primaryMat, [-w/2, h/2, 0]);
+      addPart(assetGroup, 'locker_right',  new THREE.BoxGeometry(0.025, h, d), primaryMat, [w/2, h/2, 0]);
+      addPart(assetGroup, 'locker_top',    new THREE.BoxGeometry(w + 0.025, 0.025, d + 0.025), primaryMat, [0, h, 0]);
+      addPart(assetGroup, 'locker_bottom', new THREE.BoxGeometry(w + 0.025, 0.03, d + 0.025), accentDarkMat, [0, 0.015, 0]);
+      addPart(assetGroup, 'shelf_upper',   new THREE.BoxGeometry(w - 0.02, 0.02, d - 0.04), accentDarkMat, [0, 1.38, -0.01]);
+
+      // Door hinge pivot
+      const doorW = p.doors === 'double' ? (w / 2) - 0.02 : w - 0.03;
+      const hingeL = new THREE.Group();
+      hingeL.position.set(-w/2 + 0.015, h/2, d/2);
+      hingeL.rotation.y = -openRad;
+      assetGroup.add(hingeL);
+      addPart(hingeL, 'door_left', new THREE.BoxGeometry(doorW, h - 0.06, 0.022), primaryMat, [doorW/2, 0, 0]);
+      // Vent louvers
+      for (let i = 0; i < 4; i++) {
+        addPart(hingeL, `vent_l_${i}`, new THREE.BoxGeometry(doorW * 0.55, 0.016, 0.012), accentDarkMat, [doorW/2, 0.62 - i * 0.04, 0.015]);
+      }
+      addPart(hingeL, 'handle_left', new THREE.BoxGeometry(0.022, 0.14, 0.03), steelMat, [doorW - 0.055, 0, 0.02]);
+      if (p.padlock === 'on') {
+        addPart(hingeL, 'padlock', new THREE.BoxGeometry(0.042, 0.05, 0.022), brassMat, [doorW - 0.055, -0.06, 0.04]);
+      }
+
+      if (p.doors === 'double') {
+        const hingeR = new THREE.Group();
+        hingeR.position.set(w/2 - 0.015, h/2, d/2);
+        hingeR.rotation.y = openRad;
+        assetGroup.add(hingeR);
+        addPart(hingeR, 'door_right', new THREE.BoxGeometry(doorW, h - 0.06, 0.022), primaryMat, [-doorW/2, 0, 0]);
+        for (let i = 0; i < 4; i++) {
+          addPart(hingeR, `vent_r_${i}`, new THREE.BoxGeometry(doorW * 0.55, 0.016, 0.012), accentDarkMat, [-doorW/2, 0.62 - i * 0.04, 0.015]);
+        }
+        addPart(hingeR, 'handle_right', new THREE.BoxGeometry(0.022, 0.14, 0.03), steelMat, [-doorW + 0.055, 0, 0.02]);
+      }
+
+      state.currentSockets = {
+        door_hinge: [-w/2 + 0.015, h/2, d/2],
+      };
+    }
+
+    function buildCrate(p) {
+      const w = 0.72, h = 0.34, d = 0.40;
+      addPart(assetGroup, 'crate_body', new THREE.BoxGeometry(w, h, d), primaryMat, [0, h/2, 0]);
+      addPart(assetGroup, 'handle_left', new THREE.BoxGeometry(0.03, 0.03, 0.16), steelMat, [-w/2 - 0.015, h * 0.65, 0]);
+      addPart(assetGroup, 'handle_right', new THREE.BoxGeometry(0.03, 0.03, 0.16), steelMat, [w/2 + 0.015, h * 0.65, 0]);
+      addPart(assetGroup, 'latch_l', new THREE.BoxGeometry(0.04, 0.09, 0.025), brassMat, [-0.18, h * 0.85, d/2 + 0.012]);
+      addPart(assetGroup, 'latch_r', new THREE.BoxGeometry(0.04, 0.09, 0.025), brassMat, [0.18, h * 0.85, d/2 + 0.012]);
+
+      const lidPivot = new THREE.Group();
+      lidPivot.position.set(0, h, -d/2);
+      lidPivot.rotation.x = -THREE.MathUtils.degToRad(Number(p.lidAmt || 0));
+      assetGroup.add(lidPivot);
+      addPart(lidPivot, 'crate_lid', new THREE.BoxGeometry(w + 0.02, 0.05, d + 0.02), primaryMat, [0, 0.025, d/2]);
+
+      state.currentSockets = {
+        door_hinge: [0, h, -d/2],
+        carry_handle: [-w/2 - 0.02, h * 0.65, 0],
+      };
+    }
+
+    // ------------------------------------------------------------------
+    // 6. SOCKET GIZMOS & HUD
+    // ------------------------------------------------------------------
+    function renderSocketGizmos() {
+      const legendList = document.getElementById('socket-legend-list');
+      legendList.innerHTML = '';
+
+      Object.entries(state.currentSockets).forEach(([key, pos]) => {
+        const col = SOCKET_COLORS[key] || 0xffffff;
+        const sphere = new THREE.Mesh(
+          new THREE.SphereGeometry(0.018, 12, 12),
+          new THREE.MeshBasicMaterial({ color: col, depthTest: false, transparent: true, opacity: 0.9 })
+        );
+        sphere.position.set(pos[0], pos[1], pos[2]);
+        socketGroup.add(sphere);
+
+        const axes = new THREE.AxesHelper(0.08);
+        axes.position.set(pos[0], pos[1], pos[2]);
+        socketGroup.add(axes);
+
+        const hex = '#' + col.toString(16).padStart(6, '0');
+        const item = document.createElement('span');
+        item.className = 'inline-flex items-center gap-1 text-slate-200';
+        item.innerHTML = `<span class="w-2 h-2 rounded-full inline-block" style="background:${hex}"></span>${key}`;
+        legendList.appendChild(item);
+      });
+
+      socketGroup.visible = state.showSockets;
+    }
+
+    function getAssetDimensions() {
+      const box = new THREE.Box3().setFromObject(assetGroup);
+      const size = new THREE.Vector3();
+      box.getSize(size);
+      return {
+        length: Number(size.z.toFixed(3)),
+        width:  Number(size.x.toFixed(3)),
+        height: Number(size.y.toFixed(3)),
+      };
+    }
+
+    function updateHUD() {
+      const cfg = ASSET_CONFIGS[state.assetId];
+      const dims = getAssetDimensions();
+      document.getElementById('hud-asset-name').textContent = cfg.name;
+      document.getElementById('hud-asset-dims').textContent = `DIM: ${dims.length.toFixed(2)}m (L) × ${dims.width.toFixed(2)}m (W) × ${dims.height.toFixed(2)}m (H)`;
+      document.getElementById('hud-asset-pivot').textContent = `PIVOT: ${cfg.pivot} (0,0,0)`;
+
+      const tagsEl = document.getElementById('gameplay-tags');
+      tagsEl.innerHTML = cfg.tags
+        .map(t => `<span class="px-1.5 py-0.5 rounded bg-obsidian border border-slateborder text-[10px] font-mono text-slate-300">${t}</span>`)
+        .join('');
+    }
+
+    function buildUnifiedSchema() {
+      const cfg = ASSET_CONFIGS[state.assetId];
+      return {
+        id: `${state.assetId}_${state.material.preset}`,
+        category: cfg.category,
+        name: cfg.name,
+        dimensions_m: getAssetDimensions(),
+        pivot: cfg.pivot,
+        sockets: state.currentSockets,
+        material: {
+          preset: state.material.preset,
+          base_color: state.material.base_color,
+          metalness: state.material.metalness,
+          roughness: state.material.roughness,
+          dirt_level: state.material.dirt,
+          rust_level: state.material.rust,
+        },
+        gameplay_tags: cfg.tags,
+        mesh_parts: state.currentParts,
+        sub_parts: { ...state.partValues },
+      };
+    }
+
+    function frameCameraForAsset() {
+      const box = new THREE.Box3().setFromObject(assetGroup);
+      const center = new THREE.Vector3();
+      const size = new THREE.Vector3();
+      box.getCenter(center);
+      box.getSize(size);
+      const maxDim = Math.max(size.x, size.y, size.z, 0.4);
+      const dist = maxDim * 1.9;
+      controls.target.copy(center);
+      camera.position.set(center.x + dist * 0.85, center.y + dist * 0.4, center.z + dist * 0.85);
+      controls.update();
+    }
+
+    // ------------------------------------------------------------------
+    // 7. UI BUILDERS & EVENT HANDLERS
+    // ------------------------------------------------------------------
+    function renderPartsPanel() {
+      const panel = document.getElementById('parts-panel');
+      const cfg = ASSET_CONFIGS[state.assetId];
+      panel.innerHTML = '';
+
+      if (cfg.controls.length === 0) {
+        panel.innerHTML = `<div class="p-3 rounded bg-obsidian/60 border border-slateborder text-[11px] font-mono text-slate-400">Fixed monolithic mesh. Use the PBR Material panel on the right to customize finish and wear.</div>`;
+        return;
+      }
+
+      cfg.controls.forEach(ctrl => {
+        const wrap = document.createElement('div');
+        if (ctrl.type === 'range') {
+          wrap.innerHTML = `
+            <div class="flex justify-between text-[11px] font-mono mb-1">
+              <span class="text-slate-300 uppercase">${ctrl.label}</span>
+              <span class="text-brass" id="lbl-${ctrl.key}">${state.partValues[ctrl.key]}°</span>
+            </div>
+            <input type="range" min="${ctrl.min}" max="${ctrl.max}" step="${ctrl.step}" value="${state.partValues[ctrl.key]}" />
+          `;
+          wrap.querySelector('input').addEventListener('input', (e) => {
+            state.partValues[ctrl.key] = Number(e.target.value);
+            document.getElementById(`lbl-${ctrl.key}`).textContent = `${e.target.value}°`;
+            buildAsset();
+          });
+        } else {
+          wrap.innerHTML = `
+            <label class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1">${ctrl.label}</label>
+            <select class="w-full bg-obsidian border border-slateborder rounded px-2 py-1.5 text-xs font-mono text-slate-100 focus:outline-none focus:border-brass">
+              ${ctrl.options.map(([val, text]) => `<option value="${val}" ${state.partValues[ctrl.key] === val ? 'selected' : ''}>${text}</option>`).join('')}
+            </select>
+          `;
+          wrap.querySelector('select').addEventListener('change', (e) => {
+            state.partValues[ctrl.key] = e.target.value;
+            buildAsset();
+          });
+        }
+        panel.appendChild(wrap);
+      });
+    }
+
+    function renderSwatches() {
+      const grid = document.getElementById('swatch-grid');
+      grid.innerHTML = '';
+      SWATCHES.forEach(sw => {
+        const btn = document.createElement('button');
+        const active = state.material.preset === sw.id;
+        btn.className = `flex items-center gap-2 px-2 py-1.5 rounded border text-left text-[10px] font-mono transition ${
+          active ? 'border-brass bg-brass/15 text-brass' : 'border-slateborder bg-obsidian/70 text-slate-300 hover:border-slate-500'
+        }`;
+        btn.innerHTML = `<span class="w-3 h-3 rounded-sm shrink-0 border border-white/20" style="background:${sw.color}"></span><span class="truncate">${sw.name}</span>`;
+        btn.addEventListener('click', () => {
+          state.material.preset = sw.id;
+          state.material.base_color = sw.color;
+          state.material.metalness = sw.metalness;
+          state.material.roughness = sw.roughness;
+          document.getElementById('slider-metalness').value = sw.metalness;
+          document.getElementById('val-metalness').textContent = sw.metalness.toFixed(2);
+          document.getElementById('slider-roughness').value = sw.roughness;
+          document.getElementById('val-roughness').textContent = sw.roughness.toFixed(2);
+          syncMaterialProps();
+          renderSwatches();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    // Bind controls
+    document.getElementById('asset-select').addEventListener('change', (e) => {
+      state.assetId = e.target.value;
+      state.partValues = { ...ASSET_CONFIGS[state.assetId].defaults };
+      renderPartsPanel();
+      buildAsset();
+      frameCameraForAsset();
+    });
+
+    const bindSlider = (id, key, lblId) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        const v = Number(e.target.value);
+        state.material[key] = v;
+        document.getElementById(lblId).textContent = v.toFixed(2);
+        syncMaterialProps();
+      });
+    };
+    bindSlider('slider-metalness', 'metalness', 'val-metalness');
+    bindSlider('slider-roughness', 'roughness', 'val-roughness');
+    bindSlider('slider-dirt', 'dirt', 'val-dirt');
+    bindSlider('slider-rust', 'rust', 'val-rust');
+
+    document.getElementById('toggle-grid').addEventListener('click', (e) => {
+      state.showGrid = !state.showGrid;
+      gridGroup.visible = state.showGrid;
+      e.target.textContent = `Grid: ${state.showGrid ? 'ON' : 'OFF'}`;
+      e.target.classList.toggle('border-brass/50', state.showGrid);
+      e.target.classList.toggle('bg-brass/15', state.showGrid);
+      e.target.classList.toggle('text-brass', state.showGrid);
+    });
+
+    document.getElementById('toggle-sockets').addEventListener('click', (e) => {
+      state.showSockets = !state.showSockets;
+      socketGroup.visible = state.showSockets;
+      document.getElementById('socket-legend').classList.toggle('hidden', !state.showSockets);
+      e.target.textContent = `Sockets: ${state.showSockets ? 'ON' : 'OFF'}`;
+      e.target.classList.toggle('border-crimson/50', state.showSockets);
+      e.target.classList.toggle('bg-crimson/15', state.showSockets);
+      e.target.classList.toggle('text-crimson', state.showSockets);
+    });
+
+    document.getElementById('toggle-scale').addEventListener('click', (e) => {
+      state.showScaleRef = !state.showScaleRef;
+      scaleRefGroup.visible = state.showScaleRef;
+      e.target.textContent = `1.8m Ref: ${state.showScaleRef ? 'ON' : 'OFF'}`;
+      e.target.classList.toggle('border-sky-500/50', state.showScaleRef);
+      e.target.classList.toggle('text-sky-400', state.showScaleRef);
+    });
+
+    document.getElementById('btn-reset-cam').addEventListener('click', frameCameraForAsset);
+
+    // ------------------------------------------------------------------
+    // 8. EXPORT PIPELINE (GLB, TRANSPARENT PNG, JSON)
+    // ------------------------------------------------------------------
+    document.getElementById('btn-export-glb').addEventListener('click', () => {
+      const exporter = new GLTFExporter();
+      exporter.parse(
+        assetGroup,
+        (result) => {
+          const blob = new Blob([result], { type: 'model/gltf-binary' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${state.assetId}_${state.material.preset}.glb`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Exported .GLB model');
+        },
+        (err) => {
+          console.error(err);
+          showToast('GLB export failed');
+        },
+        { binary: true }
+      );
+    });
+
+    document.getElementById('btn-export-png').addEventListener('click', () => {
+      const prevBg = scene.background;
+      const prevFog = scene.fog;
+      const prevGrid = gridGroup.visible;
+      const prevSockets = socketGroup.visible;
+      const prevScale = scaleRefGroup.visible;
+
+      scene.background = null;
+      scene.fog = null;
+      gridGroup.visible = false;
+      socketGroup.visible = false;
+      scaleRefGroup.visible = false;
+
+      renderer.setClearAlpha(0);
+      renderer.render(scene, camera);
+      const dataUrl = renderer.domElement.toDataURL('image/png');
+
+      // Restore viewport state
+      scene.background = prevBg;
+      scene.fog = prevFog;
+      gridGroup.visible = prevGrid;
+      socketGroup.visible = prevSockets;
+      scaleRefGroup.visible = prevScale;
+      renderer.setClearAlpha(1);
+
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `${state.assetId}_icon.png`;
+      a.click();
+      showToast('Exported transparent PNG');
+    });
+
+    const jsonModal = document.getElementById('json-modal');
+    const jsonCodeEl = document.getElementById('json-preview-code');
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      jsonCodeEl.textContent = JSON.stringify(buildUnifiedSchema(), null, 2);
+      jsonModal.classList.remove('hidden');
+    });
+
+    document.getElementById('btn-close-json').addEventListener('click', () => jsonModal.classList.add('hidden'));
+
+    document.getElementById('btn-copy-json').addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = jsonCodeEl.textContent;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('JSON copied to clipboard');
+    });
+
+    document.getElementById('btn-download-json').addEventListener('click', () => {
+      const blob = new Blob([jsonCodeEl.textContent], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${state.assetId}_schema.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded .json schema');
+    });
+
+    // Resize & Render Loop
+    window.addEventListener('resize', () => {
+      const w = viewport.clientWidth;
+      const h = viewport.clientHeight;
+      if (w === 0 || h === 0) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    // Boot
+    renderSwatches();
+    renderPartsPanel();
+    syncMaterialProps();
+    buildAsset();
+    frameCameraForAsset();
+    animate();
+  </script>
+</body>
+</html>
