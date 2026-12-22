@@ -2184,6 +2184,175 @@
   ]
  },
  {
+  "id": "cars/car_01",
+  "name": "Car 01",
+  "group": "Cars",
+  "pack": "cars",
+  "file": "cars/car_01.glb",
+  "tris": 1792,
+  "size": [
+   1.71,
+   3.98,
+   1.63
+  ]
+ },
+ {
+  "id": "cars/car_01_interior",
+  "name": "Car 01 interior",
+  "group": "Cars",
+  "pack": "cars",
+  "file": "cars/car_01_interior.glb",
+  "tris": 4526,
+  "size": [
+   1.71,
+   3.98,
+   1.63
+  ]
+ },
+ {
+  "id": "cars/car_02",
+  "name": "Car 02",
+  "group": "Cars",
+  "pack": "cars",
+  "file": "cars/car_02.glb",
+  "tris": 1494,
+  "size": [
+   2.66,
+   5.26,
+   2.17
+  ]
+ },
+ {
+  "id": "cars/car_02_interior",
+  "name": "Car 02 interior",
+  "group": "Cars",
+  "pack": "cars",
+  "file": "cars/car_02_interior.glb",
+  "tris": 3832,
+  "size": [
+   2.66,
+   5.26,
+   2.17
+  ]
+ },
+ {
+  "id": "cars/car_03",
+  "name": "Car 03",
+  "group": "Cars",
+  "pack": "cars",
+  "file": "cars/car_03.glb",
+  "tris": 1366,
+  "size": [
+   2.04,
+   5.11,
+   1.6
+  ]
+ },
+ {
+  "id": "cars/car_03_interior",
+  "name": "Car 03 interior",
+  "group": "Cars",
+  "pack": "cars",
+  "file": "cars/car_03_interior.glb",
+  "tris": 3709,
+  "size": [
+   2.06,
+   5.11,
+   1.57
+  ]
+ },
+ {
+  "id": "cars/car_04",
+  "name": "Car 04",
+  "group": "Cars",
+  "pack": "cars",
+  "file": "cars/car_04.glb",
+  "tris": 838,
+  "size": [
+   2.22,
+   5.23,
+   1.53
+  ]
+ },
+ {
+  "id": "cars/car_04_interior",
+  "name": "Car 04 interior",
+  "group": "Cars",
+  "pack": "cars",
+  "file": "cars/car_04_interior.glb",
+  "tris": 2727,
+  "size": [
+   2.23,
+   5.23,
+   1.53
+  ]
+ },
+ {
+  "id": "cars/car_05",
+  "name": "Car 05",
+  "group": "Cars",
+  "pack": "cars",
+  "file": "cars/car_05.glb",
+  "tris": 1496,
+  "size": [
+   2.71,
+   5.05,
+   1.91
+  ]
+ },
+ {
+  "id": "cars/car_05_interior",
+  "name": "Car 05 interior",
+  "group": "Cars",
+  "pack": "cars",
+  "file": "cars/car_05_interior.glb",
+  "tris": 4102,
+  "size": [
+   2.68,
+   5.05,
+   1.91
+  ]
+ },
+ {
+  "id": "healing/medkit",
+  "name": "Med kit",
+  "group": "Healing items",
+  "pack": "healing",
+  "file": "healing/medkit.glb",
+  "tris": 1650,
+  "size": [
+   11.67,
+   10.28,
+   3.84
+  ]
+ },
+ {
+  "id": "healing/pillbottle",
+  "name": "Pill bottle",
+  "group": "Healing items",
+  "pack": "healing",
+  "file": "healing/pillbottle.glb",
+  "tris": 790,
+  "size": [
+   1.11,
+   0.99,
+   1.62
+  ]
+ },
+ {
+  "id": "healing/pill",
+  "name": "Pill",
+  "group": "Healing items",
+  "pack": "healing",
+  "file": "healing/pill.glb",
+  "tris": 92,
+  "size": [
+   0.19,
+   0.22,
+   0.65
+  ]
+ },
+ {
   "id": "mines/mine_cart_aa",
   "name": "Mine cart aa",
   "group": "Mines and caves",
@@ -4872,6 +5041,5856 @@
    2.52,
    1.47,
    0.26
+  ]
+ },
+ {
+  "id": "house/windowwood",
+  "name": "Window wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/windowwood.glb",
+  "tris": 58,
+  "size": [
+   1.44,
+   0.13,
+   1.75
+  ]
+ },
+ {
+  "id": "house/windowwood2",
+  "name": "Window wood 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/windowwood2.glb",
+  "tris": 180,
+  "size": [
+   1.44,
+   0.14,
+   1.75
+  ]
+ },
+ {
+  "id": "house/archbrick",
+  "name": "Arch brick",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/archbrick.glb",
+  "tris": 36,
+  "size": [
+   4.0,
+   0.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/archmarble",
+  "name": "Arch marble",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/archmarble.glb",
+  "tris": 36,
+  "size": [
+   4.0,
+   0.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/archplaster",
+  "name": "Arch plaster",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/archplaster.glb",
+  "tris": 36,
+  "size": [
+   4.0,
+   0.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/archplaster2",
+  "name": "Arch plaster 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/archplaster2.glb",
+  "tris": 36,
+  "size": [
+   4.0,
+   0.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/archplaster3",
+  "name": "Arch plaster 3",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/archplaster3.glb",
+  "tris": 36,
+  "size": [
+   4.0,
+   0.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/archtiles",
+  "name": "Arch tiles",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/archtiles.glb",
+  "tris": 36,
+  "size": [
+   4.0,
+   0.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/archwallpaper",
+  "name": "Arch wallpaper",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/archwallpaper.glb",
+  "tris": 36,
+  "size": [
+   4.0,
+   0.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/archwallpaper2",
+  "name": "Arch wallpaper 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/archwallpaper2.glb",
+  "tris": 36,
+  "size": [
+   4.0,
+   0.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/archwood",
+  "name": "Arch wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/archwood.glb",
+  "tris": 36,
+  "size": [
+   4.0,
+   0.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/caproofconcrete",
+  "name": "Cap roof concrete",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/caproofconcrete.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   0.0,
+   0.1
+  ]
+ },
+ {
+  "id": "house/caproofmetal",
+  "name": "Cap roof metal",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/caproofmetal.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   0.0,
+   0.1
+  ]
+ },
+ {
+  "id": "house/caproofwallconcrete",
+  "name": "Cap roof wall concrete",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/caproofwallconcrete.glb",
+  "tris": 4,
+  "size": [
+   4.0,
+   0.1,
+   0.1
+  ]
+ },
+ {
+  "id": "house/caproofwallmetal",
+  "name": "Cap roof wall metal",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/caproofwallmetal.glb",
+  "tris": 4,
+  "size": [
+   4.0,
+   0.1,
+   0.1
+  ]
+ },
+ {
+  "id": "house/caproofwallwood",
+  "name": "Cap roof wall wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/caproofwallwood.glb",
+  "tris": 4,
+  "size": [
+   4.0,
+   0.1,
+   0.1
+  ]
+ },
+ {
+  "id": "house/caproofwood",
+  "name": "Cap roof wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/caproofwood.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   0.0,
+   0.1
+  ]
+ },
+ {
+  "id": "house/ceilingconcrete",
+  "name": "Ceiling concrete",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/ceilingconcrete.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   4.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/ceilinghalfconcrete",
+  "name": "Ceiling half concrete",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/ceilinghalfconcrete.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   2.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/ceilinghalfplaster",
+  "name": "Ceiling half plaster",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/ceilinghalfplaster.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   2.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/ceilinghalfplaster2",
+  "name": "Ceiling half plaster 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/ceilinghalfplaster2.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   2.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/ceilinghalfplaster3",
+  "name": "Ceiling half plaster 3",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/ceilinghalfplaster3.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   2.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/ceilinghalftiles",
+  "name": "Ceiling half tiles",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/ceilinghalftiles.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   2.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/ceilinghalfwood",
+  "name": "Ceiling half wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/ceilinghalfwood.glb",
+  "tris": 32,
+  "size": [
+   4.0,
+   2.0,
+   0.08
+  ]
+ },
+ {
+  "id": "house/ceilingplaster",
+  "name": "Ceiling plaster",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/ceilingplaster.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   4.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/ceilingplaster2",
+  "name": "Ceiling plaster 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/ceilingplaster2.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   4.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/ceilingplaster3",
+  "name": "Ceiling plaster 3",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/ceilingplaster3.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   4.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/ceilingtiles",
+  "name": "Ceiling tiles",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/ceilingtiles.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   4.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/ceilingwood",
+  "name": "Ceiling wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/ceilingwood.glb",
+  "tris": 42,
+  "size": [
+   4.0,
+   4.0,
+   0.08
+  ]
+ },
+ {
+  "id": "house/cornerpillarmetal",
+  "name": "Corner pillar metal",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/cornerpillarmetal.glb",
+  "tris": 12,
+  "size": [
+   0.17,
+   0.17,
+   4.0
+  ]
+ },
+ {
+  "id": "house/cornerpillarplaster",
+  "name": "Corner pillar plaster",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/cornerpillarplaster.glb",
+  "tris": 12,
+  "size": [
+   0.17,
+   0.17,
+   4.0
+  ]
+ },
+ {
+  "id": "house/cornerpillarstone",
+  "name": "Corner pillar stone",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/cornerpillarstone.glb",
+  "tris": 12,
+  "size": [
+   0.17,
+   0.17,
+   4.0
+  ]
+ },
+ {
+  "id": "house/cornerpillarwood",
+  "name": "Corner pillar wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/cornerpillarwood.glb",
+  "tris": 12,
+  "size": [
+   0.17,
+   0.17,
+   4.0
+  ]
+ },
+ {
+  "id": "house/doorwood",
+  "name": "Door wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/doorwood.glb",
+  "tris": 518,
+  "size": [
+   1.83,
+   0.27,
+   2.68
+  ]
+ },
+ {
+  "id": "house/doorwood2",
+  "name": "Door wood 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/doorwood2.glb",
+  "tris": 250,
+  "size": [
+   1.83,
+   0.26,
+   2.68
+  ]
+ },
+ {
+  "id": "house/doorwood3",
+  "name": "Door wood 3",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/doorwood3.glb",
+  "tris": 326,
+  "size": [
+   1.83,
+   0.27,
+   2.68
+  ]
+ },
+ {
+  "id": "house/floorcarpet",
+  "name": "Floor carpet",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/floorcarpet.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   4.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/floorcarpet2",
+  "name": "Floor carpet 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/floorcarpet2.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   4.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/floorhalfcarpet",
+  "name": "Floor half carpet",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/floorhalfcarpet.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   2.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/floorhalfcarpet2",
+  "name": "Floor half carpet 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/floorhalfcarpet2.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   2.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/floorhalfmarble",
+  "name": "Floor half marble",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/floorhalfmarble.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   2.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/floorhalfstone",
+  "name": "Floor half stone",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/floorhalfstone.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   2.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/floorhalftiles",
+  "name": "Floor half tiles",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/floorhalftiles.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   2.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/floorhalfwood",
+  "name": "Floor half wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/floorhalfwood.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   2.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/floorhalfwood2",
+  "name": "Floor half wood 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/floorhalfwood2.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   2.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/floormarble",
+  "name": "Floor marble",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/floormarble.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   4.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/floorstone",
+  "name": "Floor stone",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/floorstone.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   4.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/floortiles",
+  "name": "Floor tiles",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/floortiles.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   4.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/floorwood",
+  "name": "Floor wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/floorwood.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   4.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/floorwood2",
+  "name": "Floor wood 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/floorwood2.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   4.0,
+   0.0
+  ]
+ },
+ {
+  "id": "house/pillarbrick",
+  "name": "Pillar brick",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/pillarbrick.glb",
+  "tris": 80,
+  "size": [
+   0.74,
+   0.74,
+   3.9
+  ]
+ },
+ {
+  "id": "house/stairsguardmetal",
+  "name": "Stairs guard metal",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/stairsguardmetal.glb",
+  "tris": 416,
+  "size": [
+   1.97,
+   7.96,
+   4.68
+  ]
+ },
+ {
+  "id": "house/stairsguardmetal2",
+  "name": "Stairs guard metal 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/stairsguardmetal2.glb",
+  "tris": 64,
+  "size": [
+   2.17,
+   8.0,
+   5.01
+  ]
+ },
+ {
+  "id": "house/stairsguardwood",
+  "name": "Stairs guard wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/stairsguardwood.glb",
+  "tris": 368,
+  "size": [
+   1.97,
+   7.96,
+   4.68
+  ]
+ },
+ {
+  "id": "house/stairsguardwood2",
+  "name": "Stairs guard wood 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/stairsguardwood2.glb",
+  "tris": 368,
+  "size": [
+   1.97,
+   7.96,
+   4.68
+  ]
+ },
+ {
+  "id": "house/stairsrailcornermetal",
+  "name": "Stairs rail corner metal",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/stairsrailcornermetal.glb",
+  "tris": 28,
+  "size": [
+   0.12,
+   0.12,
+   1.26
+  ]
+ },
+ {
+  "id": "house/stairsrailcornerwood",
+  "name": "Stairs rail corner wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/stairsrailcornerwood.glb",
+  "tris": 118,
+  "size": [
+   0.21,
+   0.24,
+   1.31
+  ]
+ },
+ {
+  "id": "house/stairsrailcornerwood2",
+  "name": "Stairs rail corner wood 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/stairsrailcornerwood2.glb",
+  "tris": 124,
+  "size": [
+   0.15,
+   0.14,
+   1.26
+  ]
+ },
+ {
+  "id": "house/stairsrailmetal",
+  "name": "Stairs rail metal",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/stairsrailmetal.glb",
+  "tris": 60,
+  "size": [
+   2.0,
+   0.12,
+   0.8
+  ]
+ },
+ {
+  "id": "house/stairsrailwood",
+  "name": "Stairs rail wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/stairsrailwood.glb",
+  "tris": 220,
+  "size": [
+   2.0,
+   0.12,
+   0.98
+  ]
+ },
+ {
+  "id": "house/stairsrailwood2",
+  "name": "Stairs rail wood 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/stairsrailwood2.glb",
+  "tris": 220,
+  "size": [
+   2.0,
+   0.12,
+   0.98
+  ]
+ },
+ {
+  "id": "house/stairsstone",
+  "name": "Stairs stone",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/stairsstone.glb",
+  "tris": 262,
+  "size": [
+   2.0,
+   8.03,
+   4.01
+  ]
+ },
+ {
+  "id": "house/stairswood",
+  "name": "Stairs wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/stairswood.glb",
+  "tris": 238,
+  "size": [
+   2.0,
+   8.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/stairswood2",
+  "name": "Stairs wood 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/stairswood2.glb",
+  "tris": 156,
+  "size": [
+   2.0,
+   8.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/stairswood3",
+  "name": "Stairs wood 3",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/stairswood3.glb",
+  "tris": 156,
+  "size": [
+   2.0,
+   8.0,
+   3.82
+  ]
+ },
+ {
+  "id": "house/stairswood4",
+  "name": "Stairs wood 4",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/stairswood4.glb",
+  "tris": 460,
+  "size": [
+   2.0,
+   8.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallbrick",
+  "name": "Wall brick",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallbrick.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/walldiagonalbrick",
+  "name": "Wall diagonal brick",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walldiagonalbrick.glb",
+  "tris": 2,
+  "size": [
+   4.1,
+   4.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/walldiagonalmarble",
+  "name": "Wall diagonal marble",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walldiagonalmarble.glb",
+  "tris": 2,
+  "size": [
+   4.1,
+   4.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/walldiagonalplaster",
+  "name": "Wall diagonal plaster",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walldiagonalplaster.glb",
+  "tris": 2,
+  "size": [
+   4.1,
+   4.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/walldiagonalplaster2",
+  "name": "Wall diagonal plaster 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walldiagonalplaster2.glb",
+  "tris": 2,
+  "size": [
+   4.1,
+   4.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/walldiagonalplaster3",
+  "name": "Wall diagonal plaster 3",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walldiagonalplaster3.glb",
+  "tris": 2,
+  "size": [
+   4.1,
+   4.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/walldiagonaltiles",
+  "name": "Wall diagonal tiles",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walldiagonaltiles.glb",
+  "tris": 2,
+  "size": [
+   4.1,
+   4.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/walldiagonalwallpaper",
+  "name": "Wall diagonal wallpaper",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walldiagonalwallpaper.glb",
+  "tris": 2,
+  "size": [
+   4.1,
+   4.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/walldiagonalwallpaper2",
+  "name": "Wall diagonal wallpaper 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walldiagonalwallpaper2.glb",
+  "tris": 2,
+  "size": [
+   4.1,
+   4.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/walldiagonalwood",
+  "name": "Wall diagonal wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walldiagonalwood.glb",
+  "tris": 2,
+  "size": [
+   4.1,
+   4.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/walldoorbrick",
+  "name": "Wall door brick",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walldoorbrick.glb",
+  "tris": 10,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/walldoormarble",
+  "name": "Wall door marble",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walldoormarble.glb",
+  "tris": 10,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/walldoorplaster",
+  "name": "Wall door plaster",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walldoorplaster.glb",
+  "tris": 10,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/walldoorplaster2",
+  "name": "Wall door plaster 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walldoorplaster2.glb",
+  "tris": 10,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/walldoorplaster3",
+  "name": "Wall door plaster 3",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walldoorplaster3.glb",
+  "tris": 10,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/walldoortiles",
+  "name": "Wall door tiles",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walldoortiles.glb",
+  "tris": 10,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/walldoorwallpaper",
+  "name": "Wall door wallpaper",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walldoorwallpaper.glb",
+  "tris": 10,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/walldoorwallpaper2",
+  "name": "Wall door wallpaper 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walldoorwallpaper2.glb",
+  "tris": 10,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/walldoorwood",
+  "name": "Wall door wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walldoorwood.glb",
+  "tris": 10,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallhalfbrick",
+  "name": "Wall half brick",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallhalfbrick.glb",
+  "tris": 2,
+  "size": [
+   2.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallhalfmarble",
+  "name": "Wall half marble",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallhalfmarble.glb",
+  "tris": 2,
+  "size": [
+   2.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallhalfplaster",
+  "name": "Wall half plaster",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallhalfplaster.glb",
+  "tris": 2,
+  "size": [
+   2.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallhalfplaster2",
+  "name": "Wall half plaster 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallhalfplaster2.glb",
+  "tris": 2,
+  "size": [
+   2.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallhalfplaster3",
+  "name": "Wall half plaster 3",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallhalfplaster3.glb",
+  "tris": 2,
+  "size": [
+   2.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallhalftiles",
+  "name": "Wall half tiles",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallhalftiles.glb",
+  "tris": 2,
+  "size": [
+   2.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallhalfwallpaper",
+  "name": "Wall half wallpaper",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallhalfwallpaper.glb",
+  "tris": 2,
+  "size": [
+   2.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallhalfwallpaper2",
+  "name": "Wall half wallpaper 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallhalfwallpaper2.glb",
+  "tris": 2,
+  "size": [
+   2.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallhalfwood",
+  "name": "Wall half wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallhalfwood.glb",
+  "tris": 2,
+  "size": [
+   2.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallmarble",
+  "name": "Wall marble",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallmarble.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallnibbrick",
+  "name": "Wall nib brick",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallnibbrick.glb",
+  "tris": 6,
+  "size": [
+   0.2,
+   2.08,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallnibmarble",
+  "name": "Wall nib marble",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallnibmarble.glb",
+  "tris": 6,
+  "size": [
+   0.2,
+   2.08,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallnibplaster",
+  "name": "Wall nib plaster",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallnibplaster.glb",
+  "tris": 6,
+  "size": [
+   0.2,
+   2.08,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallnibplaster2",
+  "name": "Wall nib plaster 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallnibplaster2.glb",
+  "tris": 6,
+  "size": [
+   0.2,
+   2.08,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallnibplaster3",
+  "name": "Wall nib plaster 3",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallnibplaster3.glb",
+  "tris": 6,
+  "size": [
+   0.2,
+   2.08,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallnibtiles",
+  "name": "Wall nib tiles",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallnibtiles.glb",
+  "tris": 6,
+  "size": [
+   0.2,
+   2.08,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallnibwallpaper",
+  "name": "Wall nib wallpaper",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallnibwallpaper.glb",
+  "tris": 6,
+  "size": [
+   0.2,
+   2.08,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallnibwallpaper2",
+  "name": "Wall nib wallpaper 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallnibwallpaper2.glb",
+  "tris": 6,
+  "size": [
+   0.2,
+   2.08,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallnibwood",
+  "name": "Wall nib wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallnibwood.glb",
+  "tris": 6,
+  "size": [
+   0.2,
+   2.08,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallplaster",
+  "name": "Wall plaster",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallplaster.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallplaster2",
+  "name": "Wall plaster 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallplaster2.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallplaster3",
+  "name": "Wall plaster 3",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallplaster3.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallstairsbrick",
+  "name": "Wall stairs brick",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallstairsbrick.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   4.1,
+   4.05
+  ]
+ },
+ {
+  "id": "house/walltiles",
+  "name": "Wall tiles",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/walltiles.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallturnbrick",
+  "name": "Wall turn brick",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallturnbrick.glb",
+  "tris": 6,
+  "size": [
+   2.1,
+   2.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallturnmarble",
+  "name": "Wall turn marble",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallturnmarble.glb",
+  "tris": 6,
+  "size": [
+   2.1,
+   2.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallturnplaster",
+  "name": "Wall turn plaster",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallturnplaster.glb",
+  "tris": 6,
+  "size": [
+   2.1,
+   2.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallturnplaster2",
+  "name": "Wall turn plaster 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallturnplaster2.glb",
+  "tris": 6,
+  "size": [
+   2.1,
+   2.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallturnplaster3",
+  "name": "Wall turn plaster 3",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallturnplaster3.glb",
+  "tris": 6,
+  "size": [
+   2.1,
+   2.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallturntiles",
+  "name": "Wall turn tiles",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallturntiles.glb",
+  "tris": 6,
+  "size": [
+   2.1,
+   2.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallturnwallpaper",
+  "name": "Wall turn wallpaper",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallturnwallpaper.glb",
+  "tris": 6,
+  "size": [
+   2.1,
+   2.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallturnwallpaper2",
+  "name": "Wall turn wallpaper 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallturnwallpaper2.glb",
+  "tris": 6,
+  "size": [
+   2.1,
+   2.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallturnwood",
+  "name": "Wall turn wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallturnwood.glb",
+  "tris": 6,
+  "size": [
+   2.1,
+   2.1,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallwallpaper",
+  "name": "Wall wallpaper",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallwallpaper.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallwallpaper2",
+  "name": "Wall wallpaper 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallwallpaper2.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallwindowbrick",
+  "name": "Wall window brick",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallwindowbrick.glb",
+  "tris": 8,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallwindowmarble",
+  "name": "Wall window marble",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallwindowmarble.glb",
+  "tris": 8,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallwindowplaster",
+  "name": "Wall window plaster",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallwindowplaster.glb",
+  "tris": 8,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallwindowplaster2",
+  "name": "Wall window plaster 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallwindowplaster2.glb",
+  "tris": 8,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallwindowplaster3",
+  "name": "Wall window plaster 3",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallwindowplaster3.glb",
+  "tris": 8,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallwindowtiles",
+  "name": "Wall window tiles",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallwindowtiles.glb",
+  "tris": 8,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallwindowwallpaper",
+  "name": "Wall window wallpaper",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallwindowwallpaper.glb",
+  "tris": 8,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallwindowwallpaper2",
+  "name": "Wall window wallpaper 2",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallwindowwallpaper2.glb",
+  "tris": 8,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallwindowwood",
+  "name": "Wall window wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallwindowwood.glb",
+  "tris": 8,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/wallwood",
+  "name": "Wall wood",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/wallwood.glb",
+  "tris": 2,
+  "size": [
+   4.0,
+   0.0,
+   4.0
+  ]
+ },
+ {
+  "id": "house/windowwood3",
+  "name": "Window wood 3",
+  "group": "House structure",
+  "pack": "house",
+  "file": "house/windowwood3.glb",
+  "tris": 118,
+  "size": [
+   1.44,
+   0.13,
+   1.75
+  ]
+ },
+ {
+  "id": "house/apple",
+  "name": "Apple",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/apple.glb",
+  "tris": 68,
+  "size": [
+   0.18,
+   0.18,
+   0.18
+  ]
+ },
+ {
+  "id": "house/basketball",
+  "name": "Basketball",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/basketball.glb",
+  "tris": 48,
+  "size": [
+   0.47,
+   0.47,
+   0.47
+  ]
+ },
+ {
+  "id": "house/basketballhoop",
+  "name": "Basketball hoop",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/basketballhoop.glb",
+  "tris": 148,
+  "size": [
+   1.27,
+   0.64,
+   1.14
+  ]
+ },
+ {
+  "id": "house/bathroomsink",
+  "name": "Bathroom sink",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/bathroomsink.glb",
+  "tris": 445,
+  "size": [
+   0.97,
+   2.08,
+   1.26
+  ]
+ },
+ {
+  "id": "house/bathroomsink2",
+  "name": "Bathroom sink 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/bathroomsink2.glb",
+  "tris": 291,
+  "size": [
+   0.66,
+   0.82,
+   1.21
+  ]
+ },
+ {
+  "id": "house/bathtub",
+  "name": "Bathtub",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/bathtub.glb",
+  "tris": 350,
+  "size": [
+   1.51,
+   2.81,
+   0.9
+  ]
+ },
+ {
+  "id": "house/bed",
+  "name": "Bed",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/bed.glb",
+  "tris": 284,
+  "size": [
+   3.11,
+   2.1,
+   1.18
+  ]
+ },
+ {
+  "id": "house/bed2",
+  "name": "Bed 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/bed2.glb",
+  "tris": 556,
+  "size": [
+   2.76,
+   1.67,
+   1.81
+  ]
+ },
+ {
+  "id": "house/bed3",
+  "name": "Bed 3",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/bed3.glb",
+  "tris": 252,
+  "size": [
+   2.46,
+   1.23,
+   1.02
+  ]
+ },
+ {
+  "id": "house/book",
+  "name": "Book",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/book.glb",
+  "tris": 60,
+  "size": [
+   0.22,
+   0.31,
+   0.04
+  ]
+ },
+ {
+  "id": "house/book2",
+  "name": "Book 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/book2.glb",
+  "tris": 76,
+  "size": [
+   0.26,
+   0.25,
+   0.03
+  ]
+ },
+ {
+  "id": "house/book3",
+  "name": "Book 3",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/book3.glb",
+  "tris": 62,
+  "size": [
+   0.17,
+   0.26,
+   0.04
+  ]
+ },
+ {
+  "id": "house/book4",
+  "name": "Book 4",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/book4.glb",
+  "tris": 60,
+  "size": [
+   0.15,
+   0.2,
+   0.03
+  ]
+ },
+ {
+  "id": "house/bookstack",
+  "name": "Book stack",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/bookstack.glb",
+  "tris": 192,
+  "size": [
+   0.34,
+   0.27,
+   0.28
+  ]
+ },
+ {
+  "id": "house/bookstack2",
+  "name": "Book stack 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/bookstack2.glb",
+  "tris": 192,
+  "size": [
+   0.34,
+   0.26,
+   0.29
+  ]
+ },
+ {
+  "id": "house/bookstack3",
+  "name": "Book stack 3",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/bookstack3.glb",
+  "tris": 128,
+  "size": [
+   0.3,
+   0.26,
+   0.29
+  ]
+ },
+ {
+  "id": "house/bookstack4",
+  "name": "Book stack 4",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/bookstack4.glb",
+  "tris": 240,
+  "size": [
+   0.28,
+   0.29,
+   0.22
+  ]
+ },
+ {
+  "id": "house/bookstack5",
+  "name": "Book stack 5",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/bookstack5.glb",
+  "tris": 180,
+  "size": [
+   0.22,
+   0.29,
+   0.12
+  ]
+ },
+ {
+  "id": "house/bookshelf",
+  "name": "Bookshelf",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/bookshelf.glb",
+  "tris": 132,
+  "size": [
+   1.69,
+   0.49,
+   2.51
+  ]
+ },
+ {
+  "id": "house/bottle",
+  "name": "Bottle",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/bottle.glb",
+  "tris": 60,
+  "size": [
+   0.14,
+   0.14,
+   0.38
+  ]
+ },
+ {
+  "id": "house/bottle1",
+  "name": "Bottle 1",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/bottle1.glb",
+  "tris": 114,
+  "size": [
+   0.13,
+   0.13,
+   0.34
+  ]
+ },
+ {
+  "id": "house/bottle2",
+  "name": "Bottle 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/bottle2.glb",
+  "tris": 92,
+  "size": [
+   0.1,
+   0.1,
+   0.29
+  ]
+ },
+ {
+  "id": "house/box",
+  "name": "Box",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/box.glb",
+  "tris": 20,
+  "size": [
+   0.42,
+   0.79,
+   0.38
+  ]
+ },
+ {
+  "id": "house/box2",
+  "name": "Box 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/box2.glb",
+  "tris": 68,
+  "size": [
+   0.69,
+   0.72,
+   0.31
+  ]
+ },
+ {
+  "id": "house/box3",
+  "name": "Box 3",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/box3.glb",
+  "tris": 120,
+  "size": [
+   0.36,
+   0.43,
+   0.24
+  ]
+ },
+ {
+  "id": "house/breakerbox",
+  "name": "Breaker box",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/breakerbox.glb",
+  "tris": 126,
+  "size": [
+   0.16,
+   0.48,
+   0.59
+  ]
+ },
+ {
+  "id": "house/broom",
+  "name": "Broom",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/broom.glb",
+  "tris": 104,
+  "size": [
+   0.16,
+   0.71,
+   1.96
+  ]
+ },
+ {
+  "id": "house/bucket",
+  "name": "Bucket",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/bucket.glb",
+  "tris": 128,
+  "size": [
+   0.43,
+   0.43,
+   0.5
+  ]
+ },
+ {
+  "id": "house/bucket2",
+  "name": "Bucket 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/bucket2.glb",
+  "tris": 128,
+  "size": [
+   0.38,
+   0.42,
+   0.34
+  ]
+ },
+ {
+  "id": "house/burger",
+  "name": "Burger",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/burger.glb",
+  "tris": 168,
+  "size": [
+   0.29,
+   0.3,
+   0.11
+  ]
+ },
+ {
+  "id": "house/cabinet",
+  "name": "Cabinet",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/cabinet.glb",
+  "tris": 344,
+  "size": [
+   1.56,
+   0.56,
+   2.03
+  ]
+ },
+ {
+  "id": "house/cabinetbig",
+  "name": "Cabinet big",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/cabinetbig.glb",
+  "tris": 168,
+  "size": [
+   1.66,
+   0.59,
+   2.51
+  ]
+ },
+ {
+  "id": "house/cabinethigh",
+  "name": "Cabinet high",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/cabinethigh.glb",
+  "tris": 228,
+  "size": [
+   0.66,
+   1.0,
+   1.41
+  ]
+ },
+ {
+  "id": "house/cabinethighcorner",
+  "name": "Cabinet high corner",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/cabinethighcorner.glb",
+  "tris": 28,
+  "size": [
+   0.9,
+   1.0,
+   1.41
+  ]
+ },
+ {
+  "id": "house/cabinetlow",
+  "name": "Cabinet low",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/cabinetlow.glb",
+  "tris": 244,
+  "size": [
+   0.86,
+   1.0,
+   1.03
+  ]
+ },
+ {
+  "id": "house/cabinetlowcorner",
+  "name": "Cabinet low corner",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/cabinetlowcorner.glb",
+  "tris": 80,
+  "size": [
+   0.9,
+   1.0,
+   1.03
+  ]
+ },
+ {
+  "id": "house/cabinetsink",
+  "name": "Cabinet sink",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/cabinetsink.glb",
+  "tris": 420,
+  "size": [
+   0.86,
+   1.0,
+   1.36
+  ]
+ },
+ {
+  "id": "house/carpet",
+  "name": "Carpet",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/carpet.glb",
+  "tris": 2,
+  "size": [
+   1.9,
+   2.82,
+   0.0
+  ]
+ },
+ {
+  "id": "house/carpet2",
+  "name": "Carpet 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/carpet2.glb",
+  "tris": 2,
+  "size": [
+   2.21,
+   2.42,
+   0.0
+  ]
+ },
+ {
+  "id": "house/carpet3",
+  "name": "Carpet 3",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/carpet3.glb",
+  "tris": 14,
+  "size": [
+   1.72,
+   2.42,
+   0.0
+  ]
+ },
+ {
+  "id": "house/carpet4",
+  "name": "Carpet 4",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/carpet4.glb",
+  "tris": 10,
+  "size": [
+   2.48,
+   2.48,
+   0.0
+  ]
+ },
+ {
+  "id": "house/ceilinglight",
+  "name": "Ceiling light",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/ceilinglight.glb",
+  "tris": 62,
+  "size": [
+   0.48,
+   0.48,
+   0.13
+  ]
+ },
+ {
+  "id": "house/ceilinglight2",
+  "name": "Ceiling light 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/ceilinglight2.glb",
+  "tris": 108,
+  "size": [
+   0.23,
+   0.26,
+   0.9
+  ]
+ },
+ {
+  "id": "house/ceilinglight3",
+  "name": "Ceiling light 3",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/ceilinglight3.glb",
+  "tris": 44,
+  "size": [
+   1.41,
+   0.1,
+   0.07
+  ]
+ },
+ {
+  "id": "house/chair",
+  "name": "Chair",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/chair.glb",
+  "tris": 180,
+  "size": [
+   0.62,
+   0.77,
+   1.2
+  ]
+ },
+ {
+  "id": "house/chair2",
+  "name": "Chair 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/chair2.glb",
+  "tris": 290,
+  "size": [
+   0.72,
+   0.73,
+   1.24
+  ]
+ },
+ {
+  "id": "house/chair3",
+  "name": "Chair 3",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/chair3.glb",
+  "tris": 208,
+  "size": [
+   0.6,
+   0.57,
+   1.21
+  ]
+ },
+ {
+  "id": "house/chair4",
+  "name": "Chair 4",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/chair4.glb",
+  "tris": 238,
+  "size": [
+   0.67,
+   0.72,
+   1.28
+  ]
+ },
+ {
+  "id": "house/chessboard",
+  "name": "Chessboard",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/chessboard.glb",
+  "tris": 12,
+  "size": [
+   0.49,
+   0.49,
+   0.02
+  ]
+ },
+ {
+  "id": "house/clock",
+  "name": "Clock",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/clock.glb",
+  "tris": 82,
+  "size": [
+   0.08,
+   0.73,
+   0.69
+  ]
+ },
+ {
+  "id": "house/couchbig",
+  "name": "Couch big",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/couchbig.glb",
+  "tris": 248,
+  "size": [
+   2.37,
+   1.15,
+   1.1
+  ]
+ },
+ {
+  "id": "house/couchbig2",
+  "name": "Couch big 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/couchbig2.glb",
+  "tris": 252,
+  "size": [
+   2.37,
+   1.15,
+   1.16
+  ]
+ },
+ {
+  "id": "house/couchsmall",
+  "name": "Couch small",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/couchsmall.glb",
+  "tris": 176,
+  "size": [
+   1.42,
+   1.15,
+   1.1
+  ]
+ },
+ {
+  "id": "house/couchsmall2",
+  "name": "Couch small 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/couchsmall2.glb",
+  "tris": 196,
+  "size": [
+   1.35,
+   1.15,
+   1.16
+  ]
+ },
+ {
+  "id": "house/cup",
+  "name": "Cup",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/cup.glb",
+  "tris": 104,
+  "size": [
+   0.12,
+   0.15,
+   0.12
+  ]
+ },
+ {
+  "id": "house/cup2",
+  "name": "Cup 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/cup2.glb",
+  "tris": 128,
+  "size": [
+   0.12,
+   0.14,
+   0.1
+  ]
+ },
+ {
+  "id": "house/cup3",
+  "name": "Cup 3",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/cup3.glb",
+  "tris": 60,
+  "size": [
+   0.12,
+   0.12,
+   0.12
+  ]
+ },
+ {
+  "id": "house/cup4",
+  "name": "Cup 4",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/cup4.glb",
+  "tris": 92,
+  "size": [
+   0.13,
+   0.13,
+   0.12
+  ]
+ },
+ {
+  "id": "house/cup5",
+  "name": "Cup 5",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/cup5.glb",
+  "tris": 92,
+  "size": [
+   0.13,
+   0.13,
+   0.15
+  ]
+ },
+ {
+  "id": "house/doormat",
+  "name": "Doormat",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/doormat.glb",
+  "tris": 2,
+  "size": [
+   1.06,
+   0.63,
+   0.0
+  ]
+ },
+ {
+  "id": "house/egg",
+  "name": "Egg",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/egg.glb",
+  "tris": 48,
+  "size": [
+   0.08,
+   0.08,
+   0.12
+  ]
+ },
+ {
+  "id": "house/flashlight",
+  "name": "Flashlight",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/flashlight.glb",
+  "tris": 134,
+  "size": [
+   0.09,
+   0.3,
+   0.09
+  ]
+ },
+ {
+  "id": "house/fridge",
+  "name": "Fridge",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/fridge.glb",
+  "tris": 274,
+  "size": [
+   1.48,
+   1.09,
+   2.52
+  ]
+ },
+ {
+  "id": "house/globe",
+  "name": "Globe",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/globe.glb",
+  "tris": 248,
+  "size": [
+   0.54,
+   0.57,
+   0.72
+  ]
+ },
+ {
+  "id": "house/hanger",
+  "name": "Hanger",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/hanger.glb",
+  "tris": 108,
+  "size": [
+   0.28,
+   1.2,
+   0.32
+  ]
+ },
+ {
+  "id": "house/hanger2",
+  "name": "Hanger 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/hanger2.glb",
+  "tris": 144,
+  "size": [
+   0.56,
+   0.55,
+   1.95
+  ]
+ },
+ {
+  "id": "house/knife",
+  "name": "Knife",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/knife.glb",
+  "tris": 56,
+  "size": [
+   0.34,
+   0.06,
+   0.02
+  ]
+ },
+ {
+  "id": "house/ladder",
+  "name": "Ladder",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/ladder.glb",
+  "tris": 284,
+  "size": [
+   0.9,
+   0.82,
+   0.77
+  ]
+ },
+ {
+  "id": "house/lamp",
+  "name": "Lamp",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/lamp.glb",
+  "tris": 282,
+  "size": [
+   0.4,
+   0.4,
+   1.44
+  ]
+ },
+ {
+  "id": "house/lightswitch",
+  "name": "Light switch",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/lightswitch.glb",
+  "tris": 48,
+  "size": [
+   0.05,
+   0.19,
+   0.19
+  ]
+ },
+ {
+  "id": "house/milkcarton",
+  "name": "Milk carton",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/milkcarton.glb",
+  "tris": 52,
+  "size": [
+   0.11,
+   0.11,
+   0.25
+  ]
+ },
+ {
+  "id": "house/mirror",
+  "name": "Mirror",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/mirror.glb",
+  "tris": 12,
+  "size": [
+   0.01,
+   0.67,
+   0.83
+  ]
+ },
+ {
+  "id": "house/mirror2",
+  "name": "Mirror 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/mirror2.glb",
+  "tris": 12,
+  "size": [
+   0.01,
+   1.82,
+   0.83
+  ]
+ },
+ {
+  "id": "house/mirror3",
+  "name": "Mirror 3",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/mirror3.glb",
+  "tris": 68,
+  "size": [
+   0.01,
+   0.82,
+   0.89
+  ]
+ },
+ {
+  "id": "house/oven",
+  "name": "Oven",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/oven.glb",
+  "tris": 748,
+  "size": [
+   0.81,
+   1.29,
+   1.22
+  ]
+ },
+ {
+  "id": "house/painting",
+  "name": "Painting",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/painting.glb",
+  "tris": 28,
+  "size": [
+   0.07,
+   1.18,
+   1.18
+  ]
+ },
+ {
+  "id": "house/painting2",
+  "name": "Painting 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/painting2.glb",
+  "tris": 36,
+  "size": [
+   0.07,
+   0.76,
+   0.87
+  ]
+ },
+ {
+  "id": "house/painting3",
+  "name": "Painting 3",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/painting3.glb",
+  "tris": 36,
+  "size": [
+   0.07,
+   0.93,
+   1.07
+  ]
+ },
+ {
+  "id": "house/painting4",
+  "name": "Painting 4",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/painting4.glb",
+  "tris": 28,
+  "size": [
+   0.07,
+   1.76,
+   1.09
+  ]
+ },
+ {
+  "id": "house/painting5",
+  "name": "Painting 5",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/painting5.glb",
+  "tris": 28,
+  "size": [
+   0.07,
+   1.03,
+   1.71
+  ]
+ },
+ {
+  "id": "house/pallet",
+  "name": "Pallet",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/pallet.glb",
+  "tris": 300,
+  "size": [
+   1.41,
+   1.41,
+   0.17
+  ]
+ },
+ {
+  "id": "house/pan",
+  "name": "Pan",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/pan.glb",
+  "tris": 120,
+  "size": [
+   0.57,
+   0.36,
+   0.12
+  ]
+ },
+ {
+  "id": "house/paperbag",
+  "name": "Paper bag",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/paperbag.glb",
+  "tris": 64,
+  "size": [
+   0.15,
+   0.25,
+   0.33
+  ]
+ },
+ {
+  "id": "house/pencilcup",
+  "name": "Pencil cup",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/pencilcup.glb",
+  "tris": 120,
+  "size": [
+   0.12,
+   0.12,
+   0.19
+  ]
+ },
+ {
+  "id": "house/phone",
+  "name": "Phone",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/phone.glb",
+  "tris": 92,
+  "size": [
+   0.3,
+   0.39,
+   0.08
+  ]
+ },
+ {
+  "id": "house/pizza",
+  "name": "Pizza",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/pizza.glb",
+  "tris": 92,
+  "size": [
+   0.64,
+   0.64,
+   0.03
+  ]
+ },
+ {
+  "id": "house/plant",
+  "name": "Plant",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/plant.glb",
+  "tris": 448,
+  "size": [
+   0.55,
+   0.72,
+   0.95
+  ]
+ },
+ {
+  "id": "house/plant2",
+  "name": "Plant 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/plant2.glb",
+  "tris": 496,
+  "size": [
+   0.9,
+   1.04,
+   0.8
+  ]
+ },
+ {
+  "id": "house/plant3",
+  "name": "Plant 3",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/plant3.glb",
+  "tris": 368,
+  "size": [
+   0.92,
+   0.9,
+   1.77
+  ]
+ },
+ {
+  "id": "house/plate",
+  "name": "Plate",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/plate.glb",
+  "tris": 60,
+  "size": [
+   0.29,
+   0.29,
+   0.03
+  ]
+ },
+ {
+  "id": "house/plate2",
+  "name": "Plate 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/plate2.glb",
+  "tris": 60,
+  "size": [
+   0.34,
+   0.34,
+   0.04
+  ]
+ },
+ {
+  "id": "house/plate3",
+  "name": "Plate 3",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/plate3.glb",
+  "tris": 60,
+  "size": [
+   0.32,
+   0.32,
+   0.04
+  ]
+ },
+ {
+  "id": "house/plate4",
+  "name": "Plate 4",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/plate4.glb",
+  "tris": 60,
+  "size": [
+   0.34,
+   0.34,
+   0.03
+  ]
+ },
+ {
+  "id": "house/pot",
+  "name": "Pot",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/pot.glb",
+  "tris": 330,
+  "size": [
+   0.43,
+   0.54,
+   0.26
+  ]
+ },
+ {
+  "id": "house/powersocket",
+  "name": "Power socket",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/powersocket.glb",
+  "tris": 56,
+  "size": [
+   0.03,
+   0.19,
+   0.19
+  ]
+ },
+ {
+  "id": "house/product",
+  "name": "Product",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/product.glb",
+  "tris": 76,
+  "size": [
+   0.1,
+   0.16,
+   0.24
+  ]
+ },
+ {
+  "id": "house/product2",
+  "name": "Product 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/product2.glb",
+  "tris": 20,
+  "size": [
+   0.14,
+   0.16,
+   0.06
+  ]
+ },
+ {
+  "id": "house/product3",
+  "name": "Product 3",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/product3.glb",
+  "tris": 56,
+  "size": [
+   0.14,
+   0.16,
+   0.24
+  ]
+ },
+ {
+  "id": "house/product4",
+  "name": "Product 4",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/product4.glb",
+  "tris": 72,
+  "size": [
+   0.08,
+   0.2,
+   0.3
+  ]
+ },
+ {
+  "id": "house/product5",
+  "name": "Product 5",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/product5.glb",
+  "tris": 25,
+  "size": [
+   0.1,
+   0.13,
+   0.21
+  ]
+ },
+ {
+  "id": "house/radiator",
+  "name": "Radiator",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/radiator.glb",
+  "tris": 712,
+  "size": [
+   0.14,
+   0.86,
+   0.76
+  ]
+ },
+ {
+  "id": "house/radio",
+  "name": "Radio",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/radio.glb",
+  "tris": 216,
+  "size": [
+   0.38,
+   0.23,
+   0.23
+  ]
+ },
+ {
+  "id": "house/remote",
+  "name": "Remote",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/remote.glb",
+  "tris": 28,
+  "size": [
+   0.1,
+   0.3,
+   0.02
+  ]
+ },
+ {
+  "id": "house/scotch",
+  "name": "Scotch",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/scotch.glb",
+  "tris": 83,
+  "size": [
+   0.15,
+   0.14,
+   0.06
+  ]
+ },
+ {
+  "id": "house/shelves",
+  "name": "Shelves",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/shelves.glb",
+  "tris": 108,
+  "size": [
+   2.23,
+   0.57,
+   1.92
+  ]
+ },
+ {
+  "id": "house/shelves2",
+  "name": "Shelves 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/shelves2.glb",
+  "tris": 108,
+  "size": [
+   2.81,
+   0.71,
+   2.42
+  ]
+ },
+ {
+  "id": "house/sideboard",
+  "name": "Sideboard",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/sideboard.glb",
+  "tris": 672,
+  "size": [
+   1.65,
+   0.63,
+   0.93
+  ]
+ },
+ {
+  "id": "house/sideboard2",
+  "name": "Sideboard 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/sideboard2.glb",
+  "tris": 340,
+  "size": [
+   1.39,
+   0.67,
+   0.78
+  ]
+ },
+ {
+  "id": "house/sideboard3",
+  "name": "Sideboard 3",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/sideboard3.glb",
+  "tris": 368,
+  "size": [
+   1.2,
+   0.63,
+   0.72
+  ]
+ },
+ {
+  "id": "house/sideboard4",
+  "name": "Sideboard 4",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/sideboard4.glb",
+  "tris": 152,
+  "size": [
+   0.79,
+   0.55,
+   0.63
+  ]
+ },
+ {
+  "id": "house/table",
+  "name": "Table",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/table.glb",
+  "tris": 124,
+  "size": [
+   1.67,
+   1.1,
+   0.72
+  ]
+ },
+ {
+  "id": "house/table2",
+  "name": "Table 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/table2.glb",
+  "tris": 176,
+  "size": [
+   1.93,
+   1.27,
+   0.83
+  ]
+ },
+ {
+  "id": "house/table3",
+  "name": "Table 3",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/table3.glb",
+  "tris": 212,
+  "size": [
+   1.26,
+   1.26,
+   0.72
+  ]
+ },
+ {
+  "id": "house/tablelamp",
+  "name": "Table lamp",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/tablelamp.glb",
+  "tris": 214,
+  "size": [
+   0.27,
+   0.27,
+   0.44
+  ]
+ },
+ {
+  "id": "house/tablesmall",
+  "name": "Table small",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/tablesmall.glb",
+  "tris": 76,
+  "size": [
+   0.88,
+   0.63,
+   0.64
+  ]
+ },
+ {
+  "id": "house/tablesmall2",
+  "name": "Table small 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/tablesmall2.glb",
+  "tris": 124,
+  "size": [
+   1.21,
+   0.63,
+   0.64
+  ]
+ },
+ {
+  "id": "house/tablesmall3",
+  "name": "Table small 3",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/tablesmall3.glb",
+  "tris": 60,
+  "size": [
+   0.64,
+   0.46,
+   0.35
+  ]
+ },
+ {
+  "id": "house/teddybear",
+  "name": "Teddybear",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/teddybear.glb",
+  "tris": 416,
+  "size": [
+   0.32,
+   0.24,
+   0.36
+  ]
+ },
+ {
+  "id": "house/toilet",
+  "name": "Toilet",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/toilet.glb",
+  "tris": 488,
+  "size": [
+   1.25,
+   0.72,
+   1.29
+  ]
+ },
+ {
+  "id": "house/toiletpaper",
+  "name": "Toilet paper",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/toiletpaper.glb",
+  "tris": 128,
+  "size": [
+   0.2,
+   0.3,
+   0.23
+  ]
+ },
+ {
+  "id": "house/trashbag",
+  "name": "Trash bag",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/trashbag.glb",
+  "tris": 80,
+  "size": [
+   0.98,
+   0.87,
+   0.68
+  ]
+ },
+ {
+  "id": "house/trashbag2",
+  "name": "Trash bag 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/trashbag2.glb",
+  "tris": 80,
+  "size": [
+   0.73,
+   0.74,
+   0.82
+  ]
+ },
+ {
+  "id": "house/trashbin",
+  "name": "Trash bin",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/trashbin.glb",
+  "tris": 64,
+  "size": [
+   0.42,
+   0.56,
+   0.84
+  ]
+ },
+ {
+  "id": "house/tv",
+  "name": "Tv",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/tv.glb",
+  "tris": 88,
+  "size": [
+   0.66,
+   0.59,
+   0.53
+  ]
+ },
+ {
+  "id": "house/umbrella",
+  "name": "Umbrella",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/umbrella.glb",
+  "tris": 216,
+  "size": [
+   0.18,
+   0.82,
+   0.08
+  ]
+ },
+ {
+  "id": "house/vhs",
+  "name": "Vhs",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/vhs.glb",
+  "tris": 12,
+  "size": [
+   0.21,
+   0.12,
+   0.02
+  ]
+ },
+ {
+  "id": "house/walllight",
+  "name": "Wall light",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/walllight.glb",
+  "tris": 108,
+  "size": [
+   0.15,
+   0.33,
+   0.37
+  ]
+ },
+ {
+  "id": "house/wallshelf",
+  "name": "Wall shelf",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/wallshelf.glb",
+  "tris": 68,
+  "size": [
+   0.38,
+   1.31,
+   0.16
+  ]
+ },
+ {
+  "id": "house/wallshelf2",
+  "name": "Wall shelf 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/wallshelf2.glb",
+  "tris": 68,
+  "size": [
+   0.38,
+   2.04,
+   0.18
+  ]
+ },
+ {
+  "id": "house/wallshelf3",
+  "name": "Wall shelf 3",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/wallshelf3.glb",
+  "tris": 28,
+  "size": [
+   0.38,
+   1.75,
+   0.2
+  ]
+ },
+ {
+  "id": "house/wallshelf4",
+  "name": "Wall shelf 4",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/wallshelf4.glb",
+  "tris": 44,
+  "size": [
+   0.38,
+   1.58,
+   1.01
+  ]
+ },
+ {
+  "id": "house/washingmachine",
+  "name": "Washing machine",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/washingmachine.glb",
+  "tris": 207,
+  "size": [
+   0.92,
+   1.0,
+   1.06
+  ]
+ },
+ {
+  "id": "house/windowcurtains",
+  "name": "Window curtains",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/windowcurtains.glb",
+  "tris": 160,
+  "size": [
+   2.1,
+   0.18,
+   2.48
+  ]
+ },
+ {
+  "id": "house/windowcurtains2",
+  "name": "Window curtains 2",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/windowcurtains2.glb",
+  "tris": 164,
+  "size": [
+   2.1,
+   0.18,
+   2.48
+  ]
+ },
+ {
+  "id": "house/windowcurtains3",
+  "name": "Window curtains 3",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/windowcurtains3.glb",
+  "tris": 160,
+  "size": [
+   2.06,
+   0.18,
+   2.48
+  ]
+ },
+ {
+  "id": "house/windowcurtains4",
+  "name": "Window curtains 4",
+  "group": "House props",
+  "pack": "house",
+  "file": "house/windowcurtains4.glb",
+  "tris": 268,
+  "size": [
+   2.1,
+   0.19,
+   2.48
+  ]
+ },
+ {
+  "id": "restaurant/restaurant_j",
+  "name": "Restaurant scene",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/restaurant_j.glb",
+  "tris": 107316,
+  "size": [
+   146.23,
+   174.72,
+   19.0
+  ]
+ },
+ {
+  "id": "restaurant/building_j",
+  "name": "Building j",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/building_j.glb",
+  "tris": 836,
+  "size": [
+   15.02,
+   8.79,
+   9.67
+  ]
+ },
+ {
+  "id": "restaurant/building_j_01",
+  "name": "Building j 01",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/building_j_01.glb",
+  "tris": 1718,
+  "size": [
+   20.22,
+   14.76,
+   10.87
+  ]
+ },
+ {
+  "id": "restaurant/building_j_02",
+  "name": "Building j 02",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/building_j_02.glb",
+  "tris": 974,
+  "size": [
+   10.53,
+   7.67,
+   7.46
+  ]
+ },
+ {
+  "id": "restaurant/building_j_03",
+  "name": "Building j 03",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/building_j_03.glb",
+  "tris": 1688,
+  "size": [
+   17.22,
+   11.33,
+   11.37
+  ]
+ },
+ {
+  "id": "restaurant/building_j_04",
+  "name": "Building j 04",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/building_j_04.glb",
+  "tris": 146,
+  "size": [
+   12.82,
+   11.2,
+   7.94
+  ]
+ },
+ {
+  "id": "restaurant/building_j_05",
+  "name": "Building j 05",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/building_j_05.glb",
+  "tris": 1704,
+  "size": [
+   14.51,
+   23.9,
+   10.14
+  ]
+ },
+ {
+  "id": "restaurant/building_j_06",
+  "name": "Building j 06",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/building_j_06.glb",
+  "tris": 1646,
+  "size": [
+   9.54,
+   7.46,
+   7.17
+  ]
+ },
+ {
+  "id": "restaurant/building_j_07",
+  "name": "Building j 07",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/building_j_07.glb",
+  "tris": 668,
+  "size": [
+   9.88,
+   18.41,
+   4.73
+  ]
+ },
+ {
+  "id": "restaurant/building_j_08",
+  "name": "Building j 08",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/building_j_08.glb",
+  "tris": 1088,
+  "size": [
+   11.31,
+   9.29,
+   7.37
+  ]
+ },
+ {
+  "id": "restaurant/building_j_08_l",
+  "name": "Building j 08 l",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/building_j_08_l.glb",
+  "tris": 28,
+  "size": [
+   0.79,
+   0.12,
+   2.4
+  ]
+ },
+ {
+  "id": "restaurant/building_j_08_l_001",
+  "name": "Building j 08 l 001",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/building_j_08_l_001.glb",
+  "tris": 44,
+  "size": [
+   1.15,
+   0.26,
+   4.42
+  ]
+ },
+ {
+  "id": "restaurant/building_j_09",
+  "name": "Building j 09",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/building_j_09.glb",
+  "tris": 1648,
+  "size": [
+   9.43,
+   5.27,
+   9.41
+  ]
+ },
+ {
+  "id": "restaurant/building_j_10",
+  "name": "Building j 10",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/building_j_10.glb",
+  "tris": 1914,
+  "size": [
+   11.83,
+   6.62,
+   8.27
+  ]
+ },
+ {
+  "id": "restaurant/building_j_11",
+  "name": "Building j 11",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/building_j_11.glb",
+  "tris": 444,
+  "size": [
+   7.0,
+   5.3,
+   7.86
+  ]
+ },
+ {
+  "id": "restaurant/building_j_12",
+  "name": "Building j 12",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/building_j_12.glb",
+  "tris": 556,
+  "size": [
+   12.22,
+   10.05,
+   6.15
+  ]
+ },
+ {
+  "id": "restaurant/building_j_13",
+  "name": "Building j 13",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/building_j_13.glb",
+  "tris": 1240,
+  "size": [
+   10.49,
+   15.18,
+   7.68
+  ]
+ },
+ {
+  "id": "restaurant/building_j_14",
+  "name": "Building j 14",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/building_j_14.glb",
+  "tris": 1750,
+  "size": [
+   10.62,
+   6.91,
+   10.93
+  ]
+ },
+ {
+  "id": "restaurant/cylinder_001",
+  "name": "Cylinder 001",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/cylinder_001.glb",
+  "tris": 84,
+  "size": [
+   0.2,
+   0.48,
+   1.18
+  ]
+ },
+ {
+  "id": "restaurant/plants_j_001",
+  "name": "Plants j 001",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/plants_j_001.glb",
+  "tris": 32,
+  "size": [
+   0.78,
+   0.74,
+   0.99
+  ]
+ },
+ {
+  "id": "restaurant/plants_j_002",
+  "name": "Plants j 002",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/plants_j_002.glb",
+  "tris": 72,
+  "size": [
+   1.85,
+   1.86,
+   1.29
+  ]
+ },
+ {
+  "id": "restaurant/plants_j_003",
+  "name": "Plants j 003",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/plants_j_003.glb",
+  "tris": 72,
+  "size": [
+   1.59,
+   1.54,
+   0.99
+  ]
+ },
+ {
+  "id": "restaurant/post",
+  "name": "Post",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/post.glb",
+  "tris": 448,
+  "size": [
+   0.6,
+   2.01,
+   12.04
+  ]
+ },
+ {
+  "id": "restaurant/post_001",
+  "name": "Post 001",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/post_001.glb",
+  "tris": 524,
+  "size": [
+   0.91,
+   2.01,
+   12.04
+  ]
+ },
+ {
+  "id": "restaurant/post_01",
+  "name": "Post 01",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/post_01.glb",
+  "tris": 140,
+  "size": [
+   0.32,
+   0.39,
+   10.42
+  ]
+ },
+ {
+  "id": "restaurant/road",
+  "name": "Road",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/road.glb",
+  "tris": 18,
+  "size": [
+   12.04,
+   11.79,
+   0.09
+  ]
+ },
+ {
+  "id": "restaurant/road_002",
+  "name": "Road 002",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/road_002.glb",
+  "tris": 54,
+  "size": [
+   12.04,
+   11.79,
+   0.09
+  ]
+ },
+ {
+  "id": "restaurant/road_003",
+  "name": "Road 003",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/road_003.glb",
+  "tris": 148,
+  "size": [
+   12.04,
+   11.79,
+   0.09
+  ]
+ },
+ {
+  "id": "restaurant/sign_j",
+  "name": "Sign j",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/sign_j.glb",
+  "tris": 272,
+  "size": [
+   0.06,
+   0.93,
+   4.31
+  ]
+ },
+ {
+  "id": "restaurant/sign_m",
+  "name": "Sign m",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/sign_m.glb",
+  "tris": 224,
+  "size": [
+   0.37,
+   0.97,
+   2.64
+  ]
+ },
+ {
+  "id": "restaurant/trash_can_j",
+  "name": "Trash can j",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/trash_can_j.glb",
+  "tris": 50,
+  "size": [
+   0.44,
+   0.44,
+   0.81
+  ]
+ },
+ {
+  "id": "restaurant/road_008",
+  "name": "Road 008",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/road_008.glb",
+  "tris": 148,
+  "size": [
+   12.04,
+   12.04,
+   0.09
+  ]
+ },
+ {
+  "id": "restaurant/sign_s",
+  "name": "Sign s",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/sign_s.glb",
+  "tris": 36,
+  "size": [
+   0.09,
+   2.43,
+   2.52
+  ]
+ },
+ {
+  "id": "restaurant/electrical_substation",
+  "name": "Electrical substation",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/electrical_substation.glb",
+  "tris": 48,
+  "size": [
+   0.92,
+   1.0,
+   2.14
+  ]
+ },
+ {
+  "id": "restaurant/sign_s_01",
+  "name": "Sign s 01",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/sign_s_01.glb",
+  "tris": 130,
+  "size": [
+   0.71,
+   1.7,
+   4.26
+  ]
+ },
+ {
+  "id": "restaurant/sign_s_02",
+  "name": "Sign s 02",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/sign_s_02.glb",
+  "tris": 100,
+  "size": [
+   0.42,
+   0.42,
+   1.26
+  ]
+ },
+ {
+  "id": "restaurant/barra_sing",
+  "name": "Barra sing",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/barra_sing.glb",
+  "tris": 128,
+  "size": [
+   0.08,
+   2.01,
+   0.9
+  ]
+ },
+ {
+  "id": "restaurant/road_015",
+  "name": "Road 015",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/road_015.glb",
+  "tris": 160,
+  "size": [
+   12.04,
+   12.04,
+   0.09
+  ]
+ },
+ {
+  "id": "restaurant/lamp",
+  "name": "Lamp",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/lamp.glb",
+  "tris": 78,
+  "size": [
+   0.15,
+   0.34,
+   0.87
+  ]
+ },
+ {
+  "id": "restaurant/condiments",
+  "name": "Condiments",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/condiments.glb",
+  "tris": 36,
+  "size": [
+   0.04,
+   0.04,
+   0.13
+  ]
+ },
+ {
+  "id": "restaurant/condiments_01",
+  "name": "Condiments 01",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/condiments_01.glb",
+  "tris": 68,
+  "size": [
+   0.07,
+   0.08,
+   0.18
+  ]
+ },
+ {
+  "id": "restaurant/condiments_02",
+  "name": "Condiments 02",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/condiments_02.glb",
+  "tris": 92,
+  "size": [
+   0.07,
+   0.07,
+   0.15
+  ]
+ },
+ {
+  "id": "restaurant/condiments_03",
+  "name": "Condiments 03",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/condiments_03.glb",
+  "tris": 88,
+  "size": [
+   0.11,
+   0.08,
+   0.28
+  ]
+ },
+ {
+  "id": "restaurant/cutting_board",
+  "name": "Cutting board",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/cutting_board.glb",
+  "tris": 12,
+  "size": [
+   0.37,
+   0.56,
+   0.07
+  ]
+ },
+ {
+  "id": "restaurant/knife_c",
+  "name": "Knife c",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/knife_c.glb",
+  "tris": 82,
+  "size": [
+   0.03,
+   0.55,
+   0.1
+  ]
+ },
+ {
+  "id": "restaurant/napkin_rings",
+  "name": "Napkin rings",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/napkin_rings.glb",
+  "tris": 12,
+  "size": [
+   0.05,
+   0.13,
+   0.2
+  ]
+ },
+ {
+  "id": "restaurant/pot",
+  "name": "Pot",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/pot.glb",
+  "tris": 406,
+  "size": [
+   0.51,
+   0.55,
+   0.54
+  ]
+ },
+ {
+  "id": "restaurant/pot_01",
+  "name": "Pot 01",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/pot_01.glb",
+  "tris": 374,
+  "size": [
+   0.48,
+   0.52,
+   0.51
+  ]
+ },
+ {
+  "id": "restaurant/pot_01_001",
+  "name": "Pot 01 001",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/pot_01_001.glb",
+  "tris": 120,
+  "size": [
+   0.46,
+   0.44,
+   0.04
+  ]
+ },
+ {
+  "id": "restaurant/stove",
+  "name": "Stove",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/stove.glb",
+  "tris": 80,
+  "size": [
+   0.32,
+   0.3,
+   0.15
+  ]
+ },
+ {
+  "id": "restaurant/stove_01",
+  "name": "Stove 01",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/stove_01.glb",
+  "tris": 252,
+  "size": [
+   0.89,
+   1.66,
+   1.04
+  ]
+ },
+ {
+  "id": "restaurant/chair_c",
+  "name": "Chair c",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/chair_c.glb",
+  "tris": 308,
+  "size": [
+   0.66,
+   0.66,
+   0.72
+  ]
+ },
+ {
+  "id": "restaurant/air_conditioning",
+  "name": "Air conditioning",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/air_conditioning.glb",
+  "tris": 36,
+  "size": [
+   0.34,
+   1.13,
+   0.45
+  ]
+ },
+ {
+  "id": "restaurant/calendar",
+  "name": "Calendar",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/calendar.glb",
+  "tris": 12,
+  "size": [
+   0.01,
+   0.46,
+   0.65
+  ]
+ },
+ {
+  "id": "restaurant/frame_i",
+  "name": "Frame i",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/frame_i.glb",
+  "tris": 12,
+  "size": [
+   0.03,
+   0.77,
+   0.63
+  ]
+ },
+ {
+  "id": "restaurant/lamp_ce",
+  "name": "Lamp ce",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/lamp_ce.glb",
+  "tris": 50,
+  "size": [
+   0.13,
+   1.65,
+   0.15
+  ]
+ },
+ {
+  "id": "restaurant/refrigerator_c_001",
+  "name": "Refrigerator c 001",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/refrigerator_c_001.glb",
+  "tris": 78,
+  "size": [
+   0.72,
+   0.81,
+   2.09
+  ]
+ },
+ {
+  "id": "restaurant/refrigerator_c_d_001",
+  "name": "Refrigerator c d 001",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/refrigerator_c_d_001.glb",
+  "tris": 46,
+  "size": [
+   0.07,
+   0.81,
+   1.48
+  ]
+ },
+ {
+  "id": "restaurant/drinks_001",
+  "name": "Drinks 001",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/drinks_001.glb",
+  "tris": 92,
+  "size": [
+   0.07,
+   0.09,
+   0.32
+  ]
+ },
+ {
+  "id": "restaurant/drinks_002",
+  "name": "Drinks 002",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/drinks_002.glb",
+  "tris": 92,
+  "size": [
+   0.07,
+   0.09,
+   0.32
+  ]
+ },
+ {
+  "id": "restaurant/drinks_003",
+  "name": "Drinks 003",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/drinks_003.glb",
+  "tris": 92,
+  "size": [
+   0.07,
+   0.09,
+   0.32
+  ]
+ },
+ {
+  "id": "restaurant/drinks_004",
+  "name": "Drinks 004",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/drinks_004.glb",
+  "tris": 92,
+  "size": [
+   0.12,
+   0.14,
+   0.5
+  ]
+ },
+ {
+  "id": "restaurant/drinks_005",
+  "name": "Drinks 005",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/drinks_005.glb",
+  "tris": 92,
+  "size": [
+   0.1,
+   0.12,
+   0.48
+  ]
+ },
+ {
+  "id": "restaurant/drinks_006",
+  "name": "Drinks 006",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/drinks_006.glb",
+  "tris": 92,
+  "size": [
+   0.1,
+   0.12,
+   0.48
+  ]
+ },
+ {
+  "id": "restaurant/plate",
+  "name": "Plate",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/plate.glb",
+  "tris": 76,
+  "size": [
+   0.28,
+   0.3,
+   0.02
+  ]
+ },
+ {
+  "id": "restaurant/sliced_fish",
+  "name": "Sliced fish",
+  "group": "Restaurant",
+  "pack": "restaurant",
+  "file": "restaurant/sliced_fish.glb",
+  "tris": 132,
+  "size": [
+   0.51,
+   0.25,
+   0.04
+  ]
+ },
+ {
+  "id": "street/wheelie_bin",
+  "name": "Wheelie bin",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/wheelie_bin.glb",
+  "tris": 1018,
+  "size": [
+   0.69,
+   0.57,
+   1.12
+  ]
+ },
+ {
+  "id": "street/wheelie_bin_2",
+  "name": "Wheelie bin 2",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/wheelie_bin_2.glb",
+  "tris": 970,
+  "size": [
+   0.69,
+   0.57,
+   1.12
+  ]
+ },
+ {
+  "id": "street/wheelie_bin_3",
+  "name": "Wheelie bin 3",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/wheelie_bin_3.glb",
+  "tris": 946,
+  "size": [
+   0.69,
+   0.57,
+   1.12
+  ]
+ },
+ {
+  "id": "street/wheelie_bin_4",
+  "name": "Wheelie bin 4",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/wheelie_bin_4.glb",
+  "tris": 970,
+  "size": [
+   0.69,
+   0.57,
+   1.12
+  ]
+ },
+ {
+  "id": "street/wheelie_bin_5",
+  "name": "Wheelie bin 5",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/wheelie_bin_5.glb",
+  "tris": 970,
+  "size": [
+   0.69,
+   0.57,
+   1.12
+  ]
+ },
+ {
+  "id": "street/metal_bolard",
+  "name": "Metal bolard",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/metal_bolard.glb",
+  "tris": 64,
+  "size": [
+   0.13,
+   0.13,
+   0.8
+  ]
+ },
+ {
+  "id": "street/yellow_bolard",
+  "name": "Yellow bolard",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/yellow_bolard.glb",
+  "tris": 80,
+  "size": [
+   0.3,
+   0.3,
+   0.62
+  ]
+ },
+ {
+  "id": "street/cement_bolard",
+  "name": "Cement bolard",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/cement_bolard.glb",
+  "tris": 128,
+  "size": [
+   0.33,
+   0.33,
+   0.77
+  ]
+ },
+ {
+  "id": "street/box_1",
+  "name": "Box 1",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/box_1.glb",
+  "tris": 92,
+  "size": [
+   0.4,
+   0.4,
+   0.4
+  ]
+ },
+ {
+  "id": "street/box_3",
+  "name": "Box 3",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/box_3.glb",
+  "tris": 156,
+  "size": [
+   0.49,
+   0.67,
+   0.49
+  ]
+ },
+ {
+  "id": "street/box_4",
+  "name": "Box 4",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/box_4.glb",
+  "tris": 156,
+  "size": [
+   0.49,
+   0.94,
+   0.49
+  ]
+ },
+ {
+  "id": "street/box2",
+  "name": "Box 2",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/box2.glb",
+  "tris": 324,
+  "size": [
+   0.4,
+   0.58,
+   0.4
+  ]
+ },
+ {
+  "id": "street/large_bin",
+  "name": "Bin corner with street lamp",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/large_bin.glb",
+  "tris": 5670,
+  "size": [
+   2.5,
+   3.31,
+   4.42
+  ]
+ },
+ {
+  "id": "street/bench",
+  "name": "Bench",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/bench.glb",
+  "tris": 464,
+  "size": [
+   0.63,
+   1.36,
+   0.92
+  ]
+ },
+ {
+  "id": "street/red_trash_can",
+  "name": "Red trash can",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/red_trash_can.glb",
+  "tris": 576,
+  "size": [
+   0.61,
+   0.61,
+   0.92
+  ]
+ },
+ {
+  "id": "street/red_trash_can_2",
+  "name": "Red trash can 2",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/red_trash_can_2.glb",
+  "tris": 576,
+  "size": [
+   0.61,
+   0.61,
+   0.92
+  ]
+ },
+ {
+  "id": "street/red_trash_can_3",
+  "name": "Red trash can 3",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/red_trash_can_3.glb",
+  "tris": 576,
+  "size": [
+   0.61,
+   0.61,
+   0.92
+  ]
+ },
+ {
+  "id": "street/red_trash_can_4",
+  "name": "Red trash can 4",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/red_trash_can_4.glb",
+  "tris": 576,
+  "size": [
+   0.61,
+   0.61,
+   0.92
+  ]
+ },
+ {
+  "id": "street/red_trash_can_5",
+  "name": "Red trash can 5",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/red_trash_can_5.glb",
+  "tris": 576,
+  "size": [
+   0.61,
+   0.61,
+   0.92
+  ]
+ },
+ {
+  "id": "street/cone",
+  "name": "Cone",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/cone.glb",
+  "tris": 1856,
+  "size": [
+   0.35,
+   0.62,
+   0.56
+  ]
+ },
+ {
+  "id": "street/cone_2",
+  "name": "Cone 2",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/cone_2.glb",
+  "tris": 464,
+  "size": [
+   0.26,
+   0.26,
+   0.33
+  ]
+ },
+ {
+  "id": "street/cone_2_2",
+  "name": "Cone 2",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/cone_2_2.glb",
+  "tris": 464,
+  "size": [
+   0.26,
+   0.26,
+   0.5
+  ]
+ },
+ {
+  "id": "street/delineator_post",
+  "name": "Delineator post",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/delineator_post.glb",
+  "tris": 268,
+  "size": [
+   0.51,
+   0.51,
+   1.15
+  ]
+ },
+ {
+  "id": "street/fire_hydrant",
+  "name": "Fire hydrant",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/fire_hydrant.glb",
+  "tris": 2423,
+  "size": [
+   0.46,
+   0.44,
+   0.92
+  ]
+ },
+ {
+  "id": "street/concrete_barrier",
+  "name": "Concrete barrier",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/concrete_barrier.glb",
+  "tris": 156,
+  "size": [
+   0.43,
+   1.9,
+   0.8
+  ]
+ },
+ {
+  "id": "street/post_box",
+  "name": "Post box",
+  "group": "Street props",
+  "pack": "street",
+  "file": "street/post_box.glb",
+  "tris": 148,
+  "size": [
+   0.46,
+   0.68,
+   1.1
+  ]
+ },
+ {
+  "id": "trash/can_1",
+  "name": "Can 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/can_1.glb",
+  "tris": 20,
+  "size": [
+   0.2,
+   0.23,
+   0.35
+  ]
+ },
+ {
+  "id": "trash/can_2",
+  "name": "Can 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/can_2.glb",
+  "tris": 20,
+  "size": [
+   0.2,
+   0.23,
+   0.35
+  ]
+ },
+ {
+  "id": "trash/can_3",
+  "name": "Can 3",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/can_3.glb",
+  "tris": 20,
+  "size": [
+   0.2,
+   0.23,
+   0.35
+  ]
+ },
+ {
+  "id": "trash/can_4",
+  "name": "Can 4",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/can_4.glb",
+  "tris": 20,
+  "size": [
+   0.2,
+   0.23,
+   0.35
+  ]
+ },
+ {
+  "id": "trash/can_5",
+  "name": "Can 5",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/can_5.glb",
+  "tris": 20,
+  "size": [
+   0.2,
+   0.23,
+   0.35
+  ]
+ },
+ {
+  "id": "trash/can_6",
+  "name": "Can 6",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/can_6.glb",
+  "tris": 20,
+  "size": [
+   0.2,
+   0.23,
+   0.35
+  ]
+ },
+ {
+  "id": "trash/can_7",
+  "name": "Can 7",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/can_7.glb",
+  "tris": 20,
+  "size": [
+   0.2,
+   0.23,
+   0.35
+  ]
+ },
+ {
+  "id": "trash/can_8",
+  "name": "Can 8",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/can_8.glb",
+  "tris": 20,
+  "size": [
+   0.2,
+   0.23,
+   0.35
+  ]
+ },
+ {
+  "id": "trash/can_1_crushed",
+  "name": "Can 1 crushed",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/can_1_crushed.glb",
+  "tris": 32,
+  "size": [
+   0.18,
+   0.23,
+   0.44
+  ]
+ },
+ {
+  "id": "trash/can_2_crushed",
+  "name": "Can 2 crushed",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/can_2_crushed.glb",
+  "tris": 32,
+  "size": [
+   0.26,
+   0.28,
+   0.19
+  ]
+ },
+ {
+  "id": "trash/can_3_crushed",
+  "name": "Can 3 crushed",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/can_3_crushed.glb",
+  "tris": 32,
+  "size": [
+   0.21,
+   0.28,
+   0.35
+  ]
+ },
+ {
+  "id": "trash/can_4_crushed",
+  "name": "Can 4 crushed",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/can_4_crushed.glb",
+  "tris": 32,
+  "size": [
+   0.24,
+   0.21,
+   0.45
+  ]
+ },
+ {
+  "id": "trash/can_5_crushed",
+  "name": "Can 5 crushed",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/can_5_crushed.glb",
+  "tris": 32,
+  "size": [
+   0.35,
+   0.34,
+   0.18
+  ]
+ },
+ {
+  "id": "trash/can_7_crushed",
+  "name": "Can 7 crushed",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/can_7_crushed.glb",
+  "tris": 32,
+  "size": [
+   0.26,
+   0.22,
+   0.43
+  ]
+ },
+ {
+  "id": "trash/can_6_crushed",
+  "name": "Can 6 crushed",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/can_6_crushed.glb",
+  "tris": 32,
+  "size": [
+   0.21,
+   0.23,
+   0.47
+  ]
+ },
+ {
+  "id": "trash/can_8_crushed",
+  "name": "Can 8 crushed",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/can_8_crushed.glb",
+  "tris": 32,
+  "size": [
+   0.24,
+   0.33,
+   0.28
+  ]
+ },
+ {
+  "id": "trash/litter_1",
+  "name": "Litter 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/litter_1.glb",
+  "tris": 2,
+  "size": [
+   1.1,
+   1.1,
+   0.0
+  ]
+ },
+ {
+  "id": "trash/litter_2",
+  "name": "Litter 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/litter_2.glb",
+  "tris": 2,
+  "size": [
+   1.09,
+   1.09,
+   0.0
+  ]
+ },
+ {
+  "id": "trash/flat_can_1",
+  "name": "Flat can 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/flat_can_1.glb",
+  "tris": 2,
+  "size": [
+   0.4,
+   0.64,
+   0.0
+  ]
+ },
+ {
+  "id": "trash/flat_can_2",
+  "name": "Flat can 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/flat_can_2.glb",
+  "tris": 2,
+  "size": [
+   0.66,
+   0.57,
+   0.0
+  ]
+ },
+ {
+  "id": "trash/flat_can_3",
+  "name": "Flat can 3",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/flat_can_3.glb",
+  "tris": 2,
+  "size": [
+   0.82,
+   0.79,
+   0.0
+  ]
+ },
+ {
+  "id": "trash/flat_can_4",
+  "name": "Flat can 4",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/flat_can_4.glb",
+  "tris": 2,
+  "size": [
+   0.4,
+   0.48,
+   0.0
+  ]
+ },
+ {
+  "id": "trash/news_1",
+  "name": "News 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/news_1.glb",
+  "tris": 2,
+  "size": [
+   1.99,
+   0.92,
+   0.0
+  ]
+ },
+ {
+  "id": "trash/news_2",
+  "name": "News 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/news_2.glb",
+  "tris": 2,
+  "size": [
+   0.83,
+   0.91,
+   0.0
+  ]
+ },
+ {
+  "id": "trash/news_3",
+  "name": "News 3",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/news_3.glb",
+  "tris": 2,
+  "size": [
+   0.87,
+   1.11,
+   0.0
+  ]
+ },
+ {
+  "id": "trash/news_stack",
+  "name": "News stack",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/news_stack.glb",
+  "tris": 28,
+  "size": [
+   0.68,
+   0.96,
+   0.15
+  ]
+ },
+ {
+  "id": "trash/coffee_cup_withlid",
+  "name": "Coffee cup with lid",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/coffee_cup_withlid.glb",
+  "tris": 32,
+  "size": [
+   0.26,
+   0.3,
+   0.44
+  ]
+ },
+ {
+  "id": "trash/coffee_cup_lid",
+  "name": "Coffee cup lid",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/coffee_cup_lid.glb",
+  "tris": 28,
+  "size": [
+   0.26,
+   0.3,
+   0.04
+  ]
+ },
+ {
+  "id": "trash/coffee_cup",
+  "name": "Coffee cup",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/coffee_cup.glb",
+  "tris": 44,
+  "size": [
+   0.26,
+   0.3,
+   0.39
+  ]
+ },
+ {
+  "id": "trash/paper_bag_1",
+  "name": "Paper bag 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/paper_bag_1.glb",
+  "tris": 36,
+  "size": [
+   0.5,
+   0.28,
+   0.52
+  ]
+ },
+ {
+  "id": "trash/paper_bag_2",
+  "name": "Paper bag 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/paper_bag_2.glb",
+  "tris": 60,
+  "size": [
+   0.5,
+   0.31,
+   0.52
+  ]
+ },
+ {
+  "id": "trash/paper_bag_3",
+  "name": "Paper bag 3",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/paper_bag_3.glb",
+  "tris": 60,
+  "size": [
+   0.48,
+   0.53,
+   0.16
+  ]
+ },
+ {
+  "id": "trash/soda_cup",
+  "name": "Soda cup",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/soda_cup.glb",
+  "tris": 48,
+  "size": [
+   0.24,
+   0.28,
+   0.67
+  ]
+ },
+ {
+  "id": "trash/soda_cup_crushed",
+  "name": "Soda cup crushed",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/soda_cup_crushed.glb",
+  "tris": 70,
+  "size": [
+   0.22,
+   0.28,
+   0.7
+  ]
+ },
+ {
+  "id": "trash/soda_cup_lid",
+  "name": "Soda cup lid",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/soda_cup_lid.glb",
+  "tris": 42,
+  "size": [
+   0.24,
+   0.48,
+   0.22
+  ]
+ },
+ {
+  "id": "trash/coffee_cup_crushed",
+  "name": "Coffee cup crushed",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/coffee_cup_crushed.glb",
+  "tris": 68,
+  "size": [
+   0.23,
+   0.32,
+   0.51
+  ]
+ },
+ {
+  "id": "trash/tin_1",
+  "name": "Tin 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/tin_1.glb",
+  "tris": 20,
+  "size": [
+   0.28,
+   0.33,
+   0.33
+  ]
+ },
+ {
+  "id": "trash/tin_2",
+  "name": "Tin 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/tin_2.glb",
+  "tris": 44,
+  "size": [
+   0.28,
+   0.33,
+   0.33
+  ]
+ },
+ {
+  "id": "trash/tin_3",
+  "name": "Tin 3",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/tin_3.glb",
+  "tris": 12,
+  "size": [
+   0.36,
+   0.23,
+   0.09
+  ]
+ },
+ {
+  "id": "trash/tin_4",
+  "name": "Tin 4",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/tin_4.glb",
+  "tris": 24,
+  "size": [
+   0.36,
+   0.23,
+   0.21
+  ]
+ },
+ {
+  "id": "trash/pills_1",
+  "name": "Pills 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/pills_1.glb",
+  "tris": 28,
+  "size": [
+   0.33,
+   0.14,
+   0.01
+  ]
+ },
+ {
+  "id": "trash/pills_2",
+  "name": "Pills 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/pills_2.glb",
+  "tris": 20,
+  "size": [
+   0.29,
+   0.12,
+   0.01
+  ]
+ },
+ {
+  "id": "trash/fry_container",
+  "name": "Fry container",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/fry_container.glb",
+  "tris": 20,
+  "size": [
+   0.16,
+   0.1,
+   0.2
+  ]
+ },
+ {
+  "id": "trash/cardboardbox_1",
+  "name": "Cardboard box 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/cardboardbox_1.glb",
+  "tris": 12,
+  "size": [
+   1.24,
+   0.92,
+   0.92
+  ]
+ },
+ {
+  "id": "trash/cardboardbox_2",
+  "name": "Cardboard box 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/cardboardbox_2.glb",
+  "tris": 48,
+  "size": [
+   1.24,
+   0.92,
+   1.28
+  ]
+ },
+ {
+  "id": "trash/cardboardbox_3",
+  "name": "Cardboard box 3",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/cardboardbox_3.glb",
+  "tris": 20,
+  "size": [
+   1.24,
+   0.72,
+   0.45
+  ]
+ },
+ {
+  "id": "trash/cardboardbox_4",
+  "name": "Cardboard box 4",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/cardboardbox_4.glb",
+  "tris": 20,
+  "size": [
+   1.25,
+   0.72,
+   0.21
+  ]
+ },
+ {
+  "id": "trash/cardboard_cutout_1",
+  "name": "Cardboard cutout 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/cardboard_cutout_1.glb",
+  "tris": 12,
+  "size": [
+   2.0,
+   1.12,
+   0.02
+  ]
+ },
+ {
+  "id": "trash/cardboard_cutout_2",
+  "name": "Cardboard cutout 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/cardboard_cutout_2.glb",
+  "tris": 12,
+  "size": [
+   2.0,
+   1.12,
+   0.02
+  ]
+ },
+ {
+  "id": "trash/paper_1",
+  "name": "Paper 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/paper_1.glb",
+  "tris": 2,
+  "size": [
+   1.0,
+   0.69,
+   0.0
+  ]
+ },
+ {
+  "id": "trash/paper_2",
+  "name": "Paper 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/paper_2.glb",
+  "tris": 2,
+  "size": [
+   1.0,
+   0.69,
+   0.0
+  ]
+ },
+ {
+  "id": "trash/glass_shards_1",
+  "name": "Glass shards 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/glass_shards_1.glb",
+  "tris": 6,
+  "size": [
+   0.89,
+   1.21,
+   0.01
+  ]
+ },
+ {
+  "id": "trash/glass_shards_2",
+  "name": "Glass shards 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/glass_shards_2.glb",
+  "tris": 14,
+  "size": [
+   1.14,
+   1.21,
+   0.01
+  ]
+ },
+ {
+  "id": "trash/glassbottle_1",
+  "name": "Glass bottle 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/glassbottle_1.glb",
+  "tris": 80,
+  "size": [
+   0.24,
+   0.28,
+   0.84
+  ]
+ },
+ {
+  "id": "trash/glassbottle_2",
+  "name": "Glass bottle 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/glassbottle_2.glb",
+  "tris": 80,
+  "size": [
+   0.24,
+   0.28,
+   0.84
+  ]
+ },
+ {
+  "id": "trash/glassbottle_3",
+  "name": "Glass bottle 3",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/glassbottle_3.glb",
+  "tris": 80,
+  "size": [
+   0.24,
+   0.28,
+   0.84
+  ]
+ },
+ {
+  "id": "trash/glassbottle_4",
+  "name": "Glass bottle 4",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/glassbottle_4.glb",
+  "tris": 80,
+  "size": [
+   0.24,
+   0.28,
+   0.84
+  ]
+ },
+ {
+  "id": "trash/glassbottle_1_broken",
+  "name": "Glass bottle 1 broken",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/glassbottle_1_broken.glb",
+  "tris": 92,
+  "size": [
+   0.26,
+   0.26,
+   0.54
+  ]
+ },
+ {
+  "id": "trash/glassbottle_2_broken",
+  "name": "Glass bottle 2 broken",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/glassbottle_2_broken.glb",
+  "tris": 92,
+  "size": [
+   0.26,
+   0.26,
+   0.54
+  ]
+ },
+ {
+  "id": "trash/glassbottle_3_broken",
+  "name": "Glass bottle 3 broken",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/glassbottle_3_broken.glb",
+  "tris": 92,
+  "size": [
+   0.26,
+   0.26,
+   0.54
+  ]
+ },
+ {
+  "id": "trash/glassbottle_4_broken",
+  "name": "Glass bottle 4 broken",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/glassbottle_4_broken.glb",
+  "tris": 92,
+  "size": [
+   0.26,
+   0.26,
+   0.54
+  ]
+ },
+ {
+  "id": "trash/shampoobottle",
+  "name": "Shampoo bottle",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/shampoobottle.glb",
+  "tris": 32,
+  "size": [
+   0.33,
+   0.17,
+   0.88
+  ]
+ },
+ {
+  "id": "trash/waterbottle",
+  "name": "Water bottle",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/waterbottle.glb",
+  "tris": 68,
+  "size": [
+   0.21,
+   0.24,
+   0.55
+  ]
+ },
+ {
+  "id": "trash/soapbottle",
+  "name": "Soap bottle",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/soapbottle.glb",
+  "tris": 80,
+  "size": [
+   0.33,
+   0.17,
+   0.93
+  ]
+ },
+ {
+  "id": "trash/gascan",
+  "name": "Gas can",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/gascan.glb",
+  "tris": 56,
+  "size": [
+   0.72,
+   0.22,
+   1.14
+  ]
+ },
+ {
+  "id": "trash/trashbag_1",
+  "name": "Trash bag 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/trashbag_1.glb",
+  "tris": 100,
+  "size": [
+   1.78,
+   1.58,
+   1.32
+  ]
+ },
+ {
+  "id": "trash/trashbag_2",
+  "name": "Trash bag 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/trashbag_2.glb",
+  "tris": 100,
+  "size": [
+   1.35,
+   1.13,
+   1.08
+  ]
+ },
+ {
+  "id": "trash/chip_bag_1",
+  "name": "Chip bag 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/chip_bag_1.glb",
+  "tris": 44,
+  "size": [
+   0.5,
+   0.28,
+   0.52
+  ]
+ },
+ {
+  "id": "trash/chip_bag_2",
+  "name": "Chip bag 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/chip_bag_2.glb",
+  "tris": 44,
+  "size": [
+   0.48,
+   0.19,
+   0.52
+  ]
+ },
+ {
+  "id": "trash/chip_bag_3",
+  "name": "Chip bag 3",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/chip_bag_3.glb",
+  "tris": 44,
+  "size": [
+   0.44,
+   0.12,
+   0.51
+  ]
+ },
+ {
+  "id": "trash/chip_bag_4",
+  "name": "Chip bag 4",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/chip_bag_4.glb",
+  "tris": 44,
+  "size": [
+   0.44,
+   0.12,
+   0.5
+  ]
+ },
+ {
+  "id": "trash/wooden_plank_1",
+  "name": "Wooden plank 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/wooden_plank_1.glb",
+  "tris": 12,
+  "size": [
+   0.42,
+   2.53,
+   0.09
+  ]
+ },
+ {
+  "id": "trash/wooden_plank_2",
+  "name": "Wooden plank 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/wooden_plank_2.glb",
+  "tris": 24,
+  "size": [
+   0.42,
+   1.93,
+   0.09
+  ]
+ },
+ {
+  "id": "trash/wooden_plank_3",
+  "name": "Wooden plank 3",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/wooden_plank_3.glb",
+  "tris": 56,
+  "size": [
+   0.42,
+   1.95,
+   0.1
+  ]
+ },
+ {
+  "id": "trash/sheet_metal_1",
+  "name": "Sheet metal 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/sheet_metal_1.glb",
+  "tris": 12,
+  "size": [
+   1.78,
+   1.63,
+   0.01
+  ]
+ },
+ {
+  "id": "trash/sheet_metal_2",
+  "name": "Sheet metal 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/sheet_metal_2.glb",
+  "tris": 48,
+  "size": [
+   1.54,
+   1.17,
+   0.05
+  ]
+ },
+ {
+  "id": "trash/concrete_debris_1",
+  "name": "Concrete debris 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/concrete_debris_1.glb",
+  "tris": 36,
+  "size": [
+   1.55,
+   1.45,
+   0.24
+  ]
+ },
+ {
+  "id": "trash/concrete_debris_2",
+  "name": "Concrete debris 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/concrete_debris_2.glb",
+  "tris": 284,
+  "size": [
+   1.69,
+   2.23,
+   0.3
+  ]
+ },
+ {
+  "id": "trash/rebar",
+  "name": "Rebar",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/rebar.glb",
+  "tris": 76,
+  "size": [
+   1.09,
+   0.44,
+   0.08
+  ]
+ },
+ {
+  "id": "trash/wheel_1",
+  "name": "Wheel 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/wheel_1.glb",
+  "tris": 60,
+  "size": [
+   2.04,
+   2.04,
+   0.47
+  ]
+ },
+ {
+  "id": "trash/wheel_2",
+  "name": "Wheel 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/wheel_2.glb",
+  "tris": 96,
+  "size": [
+   2.04,
+   2.04,
+   0.47
+  ]
+ },
+ {
+  "id": "trash/cinder_block_1",
+  "name": "Cinder block 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/cinder_block_1.glb",
+  "tris": 132,
+  "size": [
+   0.67,
+   0.49,
+   1.18
+  ]
+ },
+ {
+  "id": "trash/cinder_block_2",
+  "name": "Cinder block 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/cinder_block_2.glb",
+  "tris": 96,
+  "size": [
+   0.78,
+   0.49,
+   1.12
+  ]
+ },
+ {
+  "id": "trash/brick_1",
+  "name": "Brick 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/brick_1.glb",
+  "tris": 12,
+  "size": [
+   0.55,
+   0.24,
+   0.25
+  ]
+ },
+ {
+  "id": "trash/brick_2",
+  "name": "Brick 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/brick_2.glb",
+  "tris": 12,
+  "size": [
+   0.55,
+   0.24,
+   0.25
+  ]
+ },
+ {
+  "id": "trash/mask_1",
+  "name": "Mask 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/mask_1.glb",
+  "tris": 2,
+  "size": [
+   0.31,
+   0.56,
+   0.0
+  ]
+ },
+ {
+  "id": "trash/mask_2",
+  "name": "Mask 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/mask_2.glb",
+  "tris": 2,
+  "size": [
+   0.47,
+   0.29,
+   0.0
+  ]
+ },
+ {
+  "id": "trash/condom_1",
+  "name": "Condom 1",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/condom_1.glb",
+  "tris": 2,
+  "size": [
+   0.28,
+   0.29,
+   0.0
+  ]
+ },
+ {
+  "id": "trash/condom_2",
+  "name": "Condom 2",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/condom_2.glb",
+  "tris": 2,
+  "size": [
+   0.43,
+   0.45,
+   0.0
+  ]
+ },
+ {
+  "id": "trash/barriar",
+  "name": "Barriar",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/barriar.glb",
+  "tris": 20,
+  "size": [
+   1.87,
+   1.05,
+   1.36
+  ]
+ },
+ {
+  "id": "trash/fracturedbarriar",
+  "name": "Fractured barriar",
+  "group": "Trash and debris",
+  "pack": "trash",
+  "file": "trash/fracturedbarriar.glb",
+  "tris": 430,
+  "size": [
+   1.84,
+   1.04,
+   1.34
   ]
  },
  {
