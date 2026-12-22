@@ -83,6 +83,8 @@
 
     /* Simple mode hides the expert controls. */
     body.simple .adv-only { display: none !important; }
+    /* Library models keep their own textures, so whole-asset finish and wear do not apply. */
+    body.lib-asset .builder-only { display: none !important; }
     .seg { display: inline-flex; border: 1px solid #263042; border-radius: 6px; overflow: hidden; }
     .seg button { padding: 5px 10px; font: 600 11px 'JetBrains Mono', monospace; color: #94a3b8; background: #181f2b; }
     .seg button.on { background: #d4a64a; color: #0b0e13; }
@@ -152,6 +154,7 @@
         <button id="mode-simple" class="on">Simple</button>
         <button id="mode-advanced">Advanced</button>
       </div>
+      <button id="btn-library" class="px-3 py-1.5 rounded bg-brass text-obsidian text-xs font-mono font-semibold mr-2" title="Browse ready-made 3D models">Browse library</button>
       <button id="btn-undo" class="tip-btn" title="Undo (Ctrl+Z)">&#8630; Undo</button>
       <button id="btn-redo" class="tip-btn" title="Redo (Ctrl+Y)">Redo &#8631;</button>
       <button id="btn-reset-asset" class="tip-btn mr-2" title="Put this asset back to how it started">Reset</button>
@@ -169,6 +172,20 @@
       </button>
     </div>
   </header>
+
+  <!-- MODEL LIBRARY -->
+  <div id="library" class="hidden fixed inset-0 z-50 bg-obsidian/80 p-4 flex items-center justify-center">
+    <div class="w-full max-w-6xl h-full bg-slatepanel border border-slateborder rounded-lg flex flex-col overflow-hidden">
+      <div class="p-3 border-b border-slateborder flex flex-wrap items-center gap-2">
+        <div class="text-sm font-bold uppercase tracking-wider mr-2">Model library</div>
+        <input id="lib-search" type="search" placeholder="Search" class="bg-obsidian border border-slateborder rounded px-2 py-1 text-xs font-mono text-slate-100" />
+        <div id="lib-groups" class="flex flex-wrap gap-1.5"></div>
+        <span id="lib-count" class="ml-auto text-[11px] font-mono text-slate-400"></span>
+        <button id="lib-close" class="tip-btn">Close</button>
+      </div>
+      <div id="lib-grid" class="flex-1 overflow-y-auto p-3 grid gap-2 content-start" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))"></div>
+    </div>
+  </div>
 
   <!-- MAIN WORKSPACE -->
   <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
@@ -348,6 +365,10 @@
               </div>
               <div id="part-swatches" class="flex flex-wrap gap-1.5"></div>
             </div>
+            <div id="texture-block" class="hidden">
+              <div class="text-[11px] font-mono text-slate-300 mb-1.5">Texture</div>
+              <div id="part-textures" class="flex flex-wrap gap-1.5"></div>
+            </div>
             <div class="grid grid-cols-3 gap-1.5">
               <button id="btn-hide-part" class="tip-btn">Hide</button>
               <button id="btn-reset-part" class="tip-btn">Reset part</button>
@@ -361,7 +382,7 @@
         </div>
 
         <!-- Color Swatches -->
-        <div>
+        <div class="builder-only">
           <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">Finish (whole asset)</div>
           <div id="swatch-grid" class="grid grid-cols-2 gap-1.5">
             <!-- Populated dynamically -->
@@ -369,7 +390,7 @@
         </div>
 
         <!-- Sliders -->
-        <div class="space-y-3 pt-2 border-t border-slateborder">
+        <div class="builder-only space-y-3 pt-2 border-t border-slateborder">
           <div class="adv-only">
             <div class="flex justify-between text-[11px] font-mono mb-1">
               <span class="text-slate-300">Metalness</span>
@@ -451,6 +472,7 @@
     import { TransformControls } from 'three/addons/controls/TransformControls.js';
     import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
     // ------------------------------------------------------------------
     // 1. PRESET & SWATCH DEFINITIONS
@@ -902,6 +924,13 @@
       if (e.s) m.scale.multiply(new THREE.Vector3(...e.s));
       if (e.r) m.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...e.r)));
       if (e.hide) m.visible = false;
+      if (e.texture && m.userData.lib) {
+        const mat = m.material.clone();
+        mat.map = libTexture(e.texture);
+        mat.color.set('#ffffff');
+        m.material = mat;
+        m.userData.ownMaterial = true;
+      }
       if (e.color || e.finish) {
         const sw = SWATCHES.find(x => x.id === e.finish);
         const base = m.material;
@@ -910,7 +939,9 @@
           metalness: sw ? sw.metalness : base.metalness,
           roughness: sw ? sw.roughness : base.roughness,
           bumpMap: base.bumpMap, bumpScale: base.bumpScale, envMapIntensity: base.envMapIntensity,
+          ...(m.userData.lib ? { map: base.map, normalMap: base.normalMap, transparent: base.transparent, opacity: base.opacity, alphaTest: base.alphaTest, side: base.side } : {}),
         });
+        if (m.userData.ownMaterial) base.dispose();
         m.material = mat;
         m.userData.ownMaterial = true;
       }
@@ -939,7 +970,8 @@
       const id = state.assetId;
       const p = state.partValues;
 
-      if (id === 'carbine') buildCarbine(p);
+      if (id.startsWith('lib:')) buildLibraryAsset(id);
+      else if (id === 'carbine') buildCarbine(p);
       else if (id === 'sidearm') buildSidearm(p);
       else if (id === 'gatling') buildGatling(p);
       else if (id === 'knife') buildKnife();
@@ -964,6 +996,7 @@
       else if (id === 'food_item') buildFoodItem(p);
       else if (id === 'material_item') buildMaterialItem(p);
 
+      document.body.classList.toggle('lib-asset', id.startsWith('lib:'));
       renderSocketGizmos();
       updateHUD();
       placeFloor();
@@ -1251,6 +1284,8 @@
       locker:  { id: 'storage_chest_locker', weight_lb: null, slots: 12, stack: 99, price_gpc: null, status: 'Confirmed 6, 9 or 12 slots' },
       crate:   { id: 'storage_chest_locker', weight_lb: null, slots: 9, stack: 99, price_gpc: null, status: 'Confirmed 6, 9 or 12 slots' },
     });
+    const fileId = () => state.assetId.replace(/^lib:/, '').replace(/\//g, '_');
+
     function gameInfo() {
       const g = GAME_ITEMS[state.assetId];
       if (!g) return null;
@@ -1567,6 +1602,132 @@
     Object.assign(SOCKET_COLORS, { vial_slot_l: 0x22c55e, vial_slot_r: 0x22c55e, vial_slot: 0x22c55e, back_mount: 0x6366f1 });
 
     // ------------------------------------------------------------------
+    // 5b. MODEL LIBRARY (ready-made GLB files in the library/ folder)
+    // ------------------------------------------------------------------
+    const PACK_TAGS = { city: 'city', medieval: 'medieval', weapons: 'weapon', ruins: 'ruins' };
+    const libItems = [];
+    const libModels = new Map(); // id -> loaded scene
+    const libTextures = new Map();
+    const gltfLoader = new GLTFLoader();
+    let libTextureNames = [];
+
+    function libTexture(name) {
+      if (!libTextures.has(name)) {
+        const t = new THREE.TextureLoader().load(`library/textures/${name}.webp`);
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.wrapS = t.wrapT = THREE.RepeatWrapping;
+        t.flipY = false;
+        libTextures.set(name, t);
+      }
+      return libTextures.get(name);
+    }
+
+    function buildLibraryAsset(id) {
+      const item = ASSET_CONFIGS[id].lib;
+      const model = libModels.get(id);
+      if (!model) {
+        if (model === null) return; // already loading
+        libModels.set(id, null);
+        showToast('Loading ' + item.name + '...');
+        gltfLoader.load('library/' + item.file, (gltf) => {
+          libModels.set(id, gltf.scene);
+          if (state.assetId === id) { buildAsset(); frameCameraForAsset(); }
+        }, undefined, (err) => {
+          console.error(err);
+          libModels.delete(id);
+          showToast('Could not load ' + item.name);
+        });
+        return;
+      }
+      model.updateMatrixWorld(true);
+      let n = 0;
+      model.traverse(o => {
+        if (!o.isMesh) return;
+        const m = new THREE.Mesh(o.geometry.clone(), o.material);
+        o.matrixWorld.decompose(m.position, m.quaternion, m.scale);
+        m.name = `part_${++n}`;
+        m.castShadow = true;
+        m.receiveShadow = true;
+        m.userData.lib = true;
+        m.userData.base = { pos: m.position.clone(), quat: m.quaternion.clone(), scale: m.scale.clone() };
+        applyEdit(m, getEdits()[m.name]);
+        assetGroup.add(m);
+        state.currentParts.push(m.name);
+      });
+    }
+
+    async function loadLibrary() {
+      try {
+        const get = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u); return r.json(); };
+        const [items, textures] = await Promise.all([get('library/manifest.json'), get('library/textures.json')]);
+        libTextureNames = textures;
+        const select = document.getElementById('asset-select');
+        const groups = {};
+        items.forEach(it => {
+          const id = 'lib:' + it.id;
+          libItems.push({ ...it, id });
+          ASSET_CONFIGS[id] = { name: it.name, category: PACK_TAGS[it.pack] || it.pack, pivot: 'base_center', tags: ['library', PACK_TAGS[it.pack] || it.pack], controls: [], defaults: {}, lib: it };
+          if (!groups[it.group]) {
+            groups[it.group] = document.createElement('optgroup');
+            groups[it.group].label = 'LIBRARY: ' + it.group.toUpperCase();
+            select.appendChild(groups[it.group]);
+          }
+          groups[it.group].appendChild(new Option(it.name, id));
+        });
+        renderLibraryGroups();
+        renderLibrary();
+      } catch (e) {
+        console.warn('Library not loaded', e);
+        document.getElementById('lib-grid').textContent = 'The library only loads when this page is opened from a web address, such as GitHub Pages.';
+      }
+    }
+
+    let libGroup = 'All';
+    function renderLibraryGroups() {
+      const wrap = document.getElementById('lib-groups');
+      wrap.innerHTML = '';
+      ['All', ...new Set(libItems.map(i => i.group))].forEach(g => {
+        const b = document.createElement('button');
+        b.className = 'tip-btn' + (g === libGroup ? ' !border-brass !text-brass' : '');
+        b.textContent = g;
+        b.addEventListener('click', () => { libGroup = g; renderLibraryGroups(); renderLibrary(); });
+        wrap.appendChild(b);
+      });
+    }
+
+    function renderLibrary() {
+      const grid = document.getElementById('lib-grid');
+      const q = document.getElementById('lib-search').value.trim().toLowerCase();
+      const list = libItems.filter(i => (libGroup === 'All' || i.group === libGroup) && i.name.toLowerCase().includes(q));
+      document.getElementById('lib-count').textContent = `${list.length} models`;
+      grid.innerHTML = '';
+      list.forEach(it => {
+        const b = document.createElement('button');
+        b.className = 'rounded border border-slateborder bg-slatecard hover:border-brass p-1.5 text-center';
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.alt = '';
+        img.src = `library/thumbs/${it.id.slice(4)}.webp`;
+        img.className = 'w-full aspect-square object-contain rounded bg-slate-300';
+        const t = document.createElement('div');
+        t.className = 'text-[11px] font-mono text-slate-200 mt-1 truncate';
+        t.textContent = it.name;
+        b.append(img, t);
+        b.addEventListener('click', () => {
+          const sel = document.getElementById('asset-select');
+          sel.value = it.id;
+          sel.dispatchEvent(new Event('change'));
+          document.getElementById('library').classList.add('hidden');
+        });
+        grid.appendChild(b);
+      });
+    }
+
+    document.getElementById('btn-library').addEventListener('click', () => document.getElementById('library').classList.remove('hidden'));
+    document.getElementById('lib-close').addEventListener('click', () => document.getElementById('library').classList.add('hidden'));
+    document.getElementById('lib-search').addEventListener('input', renderLibrary);
+
+    // ------------------------------------------------------------------
     // 6. SOCKET GIZMOS & HUD
     // ------------------------------------------------------------------
     function renderSocketGizmos() {
@@ -1658,6 +1819,14 @@
       const maxDim = Math.max(size.x, size.y, size.z, 0.4);
       const dist = maxDim * 1.9;
       controls.target.copy(center);
+      const big = Math.max(1, maxDim / 3);
+      camera.far = 50 * big; camera.near = 0.02 * Math.min(big, 5); camera.updateProjectionMatrix();
+      scene.fog.near = 7 * big; scene.fog.far = 22 * big;
+      floorMesh.scale.setScalar(big);
+      gridGroup.scale.set(big, 1, big);
+      Object.assign(keyLight.shadow.camera, { left: -2.5 * big, right: 2.5 * big, top: 2.5 * big, bottom: -2.5 * big, far: 14 * big });
+      keyLight.shadow.camera.updateProjectionMatrix();
+      keyLight.position.set(3 * big, 5 * big, 4 * big);
       camera.position.set(center.x + dist * 0.85, center.y + dist * 0.4, center.z + dist * 0.85);
       controls.update();
     }
@@ -1810,7 +1979,7 @@
           const a = document.createElement('a');
           a.href = url;
           const gi = gameInfo();
-          a.download = gi && gi.id ? `${gi.id}.glb` : `${state.assetId}_${state.material.preset}.glb`;
+          a.download = gi && gi.id ? `${gi.id}.glb` : state.assetId.startsWith('lib:') ? `${fileId()}.glb` : `${state.assetId}_${state.material.preset}.glb`;
           a.click();
           URL.revokeObjectURL(url);
           showToast('Exported .GLB model');
@@ -1855,7 +2024,7 @@
 
       const a = document.createElement('a');
       a.href = dataUrl;
-      a.download = `${state.assetId}_icon.png`;
+      a.download = `${fileId()}_icon.png`;
       a.click();
       showToast('Exported transparent PNG');
     });
@@ -1885,7 +2054,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${state.assetId}_schema.json`;
+      a.download = `${fileId()}_schema.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('Downloaded .json schema');
@@ -2037,6 +2206,20 @@
           buildAsset(); commit();
         });
         swatchRow.appendChild(b);
+      });
+      const texRow = document.getElementById('part-textures');
+      texRow.innerHTML = '';
+      document.getElementById('texture-block').classList.toggle('hidden', !(mesh.userData.lib && mesh.geometry.attributes.uv && state.assetId.startsWith('lib:medieval/')));
+      libTextureNames.forEach(t => {
+        const b = document.createElement('button');
+        b.title = t.replace(/-/g, ' ');
+        b.className = 'w-8 h-8 rounded border bg-cover ' + (e.texture === t ? 'border-brass ring-2 ring-brass/50' : 'border-white/25');
+        if (state.assetId.startsWith('lib:medieval/')) b.style.backgroundImage = `url("library/textures/${t}.webp")`;
+        b.addEventListener('click', () => {
+          setEditField(mesh.name, { texture: t, color: undefined, finish: undefined });
+          buildAsset(); commit();
+        });
+        texRow.appendChild(b);
       });
       const cur = mesh.material.color ? '#' + mesh.material.color.getHexString() : '#808080';
       document.getElementById('part-color').value = e.color || cur;
@@ -2266,7 +2449,7 @@
       const blob = new Blob([snapshot()], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `${state.assetId}_design.json`;
+      a.download = `${fileId()}_design.json`;
       a.click();
       URL.revokeObjectURL(a.href);
     });
@@ -2307,6 +2490,7 @@
     let savedMode = 'simple';
     try { savedMode = localStorage.getItem('assetforge.mode') || 'simple'; if (localStorage.getItem('assetforge.tipSeen')) document.getElementById('tip').classList.add('hidden'); } catch {}
     setMode(savedMode);
+    await loadLibrary();
     setBackground(state.bg);
     renderSwatches();
     renderPartsPanel();

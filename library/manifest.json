@@ -1,0 +1,2186 @@
+[
+ {
+  "id": "city/cablesdelaluz",
+  "name": "Power lines",
+  "group": "Streets and poles",
+  "pack": "city",
+  "file": "city/cablesdelaluz.glb",
+  "tris": 1258,
+  "size": [
+   3.94,
+   99.86,
+   16.11
+  ]
+ },
+ {
+  "id": "city/cross",
+  "name": "Crossroads",
+  "group": "Streets and poles",
+  "pack": "city",
+  "file": "city/cross.glb",
+  "tris": 331,
+  "size": [
+   23.0,
+   23.0,
+   0.06
+  ]
+ },
+ {
+  "id": "city/crosslowpoly",
+  "name": "Crossroads simple",
+  "group": "Streets and poles",
+  "pack": "city",
+  "file": "city/crosslowpoly.glb",
+  "tris": 211,
+  "size": [
+   11.0,
+   11.0,
+   0.06
+  ]
+ },
+ {
+  "id": "city/iluminariacalle",
+  "name": "Street light",
+  "group": "Streets and poles",
+  "pack": "city",
+  "file": "city/iluminariacalle.glb",
+  "tris": 344,
+  "size": [
+   0.55,
+   2.39,
+   14.23
+  ]
+ },
+ {
+  "id": "city/street2sidewalks",
+  "name": "Street with sidewalks",
+  "group": "Streets and poles",
+  "pack": "city",
+  "file": "city/street2sidewalks.glb",
+  "tris": 40,
+  "size": [
+   8.0,
+   7.0,
+   0.05
+  ]
+ },
+ {
+  "id": "city/street2sidewalkslowpoly",
+  "name": "Street with sidewalks simple",
+  "group": "Streets and poles",
+  "pack": "city",
+  "file": "city/street2sidewalkslowpoly.glb",
+  "tris": 10,
+  "size": [
+   8.06,
+   7.0,
+   0.05
+  ]
+ },
+ {
+  "id": "city/tcross",
+  "name": "T junction",
+  "group": "Streets and poles",
+  "pack": "city",
+  "file": "city/tcross.glb",
+  "tris": 210,
+  "size": [
+   23.0,
+   15.0,
+   0.05
+  ]
+ },
+ {
+  "id": "city/tcrosslowpoly",
+  "name": "T junction simple",
+  "group": "Streets and poles",
+  "pack": "city",
+  "file": "city/tcrosslowpoly.glb",
+  "tris": 120,
+  "size": [
+   11.0,
+   9.0,
+   0.05
+  ]
+ },
+ {
+  "id": "city/apartment_block5",
+  "name": "Apartment Block5",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/apartment_block5.glb",
+  "tris": 170,
+  "size": [
+   5.0,
+   0.06,
+   1.88
+  ]
+ },
+ {
+  "id": "city/apartment_block6",
+  "name": "Apartment Block6",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/apartment_block6.glb",
+  "tris": 602,
+  "size": [
+   2.93,
+   0.06,
+   5.0
+  ]
+ },
+ {
+  "id": "city/apartment_block7",
+  "name": "Apartment Block7",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/apartment_block7.glb",
+  "tris": 906,
+  "size": [
+   5.0,
+   0.65,
+   2.66
+  ]
+ },
+ {
+  "id": "city/apartment_block8",
+  "name": "Apartment Block8",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/apartment_block8.glb",
+  "tris": 2380,
+  "size": [
+   5.0,
+   0.63,
+   2.5
+  ]
+ },
+ {
+  "id": "city/apartments2_side",
+  "name": "Apartments2 Side",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/apartments2_side.glb",
+  "tris": 554,
+  "size": [
+   1.42,
+   0.01,
+   5.0
+  ]
+ },
+ {
+  "id": "city/apartments9",
+  "name": "Apartments9",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/apartments9.glb",
+  "tris": 1420,
+  "size": [
+   4.98,
+   0.03,
+   3.55
+  ]
+ },
+ {
+  "id": "city/building_5c",
+  "name": "Building 5C",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/building_5c.glb",
+  "tris": 202,
+  "size": [
+   4.99,
+   2.23,
+   3.33
+  ]
+ },
+ {
+  "id": "city/building_center",
+  "name": "Building Center",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/building_center.glb",
+  "tris": 10,
+  "size": [
+   5.0,
+   0.15,
+   5.0
+  ]
+ },
+ {
+  "id": "city/building_church_side_bottom1",
+  "name": "Building Church Side Bottom1",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/building_church_side_bottom1.glb",
+  "tris": 272,
+  "size": [
+   5.24,
+   0.55,
+   5.0
+  ]
+ },
+ {
+  "id": "city/building_church_side_bottom2",
+  "name": "Building Church Side Bottom2",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/building_church_side_bottom2.glb",
+  "tris": 1432,
+  "size": [
+   5.24,
+   0.62,
+   4.58
+  ]
+ },
+ {
+  "id": "city/building_dks_1",
+  "name": "Building Dks-1",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/building_dks_1.glb",
+  "tris": 634,
+  "size": [
+   3.37,
+   0.13,
+   5.01
+  ]
+ },
+ {
+  "id": "city/building_dock_apartments",
+  "name": "Building Dock Apartments",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/building_dock_apartments.glb",
+  "tris": 4883,
+  "size": [
+   4.99,
+   0.15,
+   3.05
+  ]
+ },
+ {
+  "id": "city/building_empty",
+  "name": "Building Empty",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/building_empty.glb",
+  "tris": 474,
+  "size": [
+   4.99,
+   0.22,
+   2.93
+  ]
+ },
+ {
+  "id": "city/building_factory",
+  "name": "Building Factory",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/building_factory.glb",
+  "tris": 70,
+  "size": [
+   3.99,
+   0.15,
+   5.0
+  ]
+ },
+ {
+  "id": "city/building_front2",
+  "name": "Building Front2",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/building_front2.glb",
+  "tris": 248,
+  "size": [
+   5.0,
+   0.26,
+   2.5
+  ]
+ },
+ {
+  "id": "city/building_front3",
+  "name": "Building Front3",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/building_front3.glb",
+  "tris": 162,
+  "size": [
+   5.0,
+   0.43,
+   5.0
+  ]
+ },
+ {
+  "id": "city/building_front4",
+  "name": "Building Front4",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/building_front4.glb",
+  "tris": 68,
+  "size": [
+   3.21,
+   0.14,
+   5.0
+  ]
+ },
+ {
+  "id": "city/building_front8",
+  "name": "Building Front8",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/building_front8.glb",
+  "tris": 109,
+  "size": [
+   5.0,
+   0.45,
+   3.75
+  ]
+ },
+ {
+  "id": "city/building_garage",
+  "name": "Building Garage",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/building_garage.glb",
+  "tris": 462,
+  "size": [
+   5.0,
+   0.12,
+   1.83
+  ]
+ },
+ {
+  "id": "city/building_h_windows",
+  "name": "Building H Windows",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/building_h_windows.glb",
+  "tris": 126,
+  "size": [
+   5.0,
+   0.09,
+   5.0
+  ]
+ },
+ {
+  "id": "city/building_l2",
+  "name": "Building L2",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/building_l2.glb",
+  "tris": 879,
+  "size": [
+   5.0,
+   0.16,
+   3.23
+  ]
+ },
+ {
+  "id": "city/building_office5",
+  "name": "Building Office5",
+  "group": "Buildings",
+  "pack": "city",
+  "file": "city/building_office5.glb",
+  "tris": 38,
+  "size": [
+   5.0,
+   0.01,
+   3.22
+  ]
+ },
+ {
+  "id": "city/shop_front10",
+  "name": "Shop Front10",
+  "group": "Shops",
+  "pack": "city",
+  "file": "city/shop_front10.glb",
+  "tris": 1250,
+  "size": [
+   5.0,
+   2.21,
+   1.96
+  ]
+ },
+ {
+  "id": "city/shop_front11",
+  "name": "Shop Front11",
+  "group": "Shops",
+  "pack": "city",
+  "file": "city/shop_front11.glb",
+  "tris": 972,
+  "size": [
+   5.0,
+   0.84,
+   2.55
+  ]
+ },
+ {
+  "id": "city/shop_front13",
+  "name": "Shop Front13",
+  "group": "Shops",
+  "pack": "city",
+  "file": "city/shop_front13.glb",
+  "tris": 333,
+  "size": [
+   5.0,
+   0.33,
+   3.2
+  ]
+ },
+ {
+  "id": "city/shop_front14",
+  "name": "Shop Front14",
+  "group": "Shops",
+  "pack": "city",
+  "file": "city/shop_front14.glb",
+  "tris": 750,
+  "size": [
+   5.0,
+   3.98,
+   4.25
+  ]
+ },
+ {
+  "id": "city/shop_front15",
+  "name": "Shop Front15",
+  "group": "Shops",
+  "pack": "city",
+  "file": "city/shop_front15.glb",
+  "tris": 828,
+  "size": [
+   5.0,
+   3.82,
+   4.01
+  ]
+ },
+ {
+  "id": "city/shop_front16",
+  "name": "Shop Front16",
+  "group": "Shops",
+  "pack": "city",
+  "file": "city/shop_front16.glb",
+  "tris": 1131,
+  "size": [
+   5.0,
+   0.27,
+   4.19
+  ]
+ },
+ {
+  "id": "city/shop_front17_derelict",
+  "name": "Shop Front17 Derelict",
+  "group": "Shops",
+  "pack": "city",
+  "file": "city/shop_front17_derelict.glb",
+  "tris": 184,
+  "size": [
+   5.0,
+   3.62,
+   4.44
+  ]
+ },
+ {
+  "id": "city/shop_front5",
+  "name": "Shop Front5",
+  "group": "Shops",
+  "pack": "city",
+  "file": "city/shop_front5.glb",
+  "tris": 24,
+  "size": [
+   4.97,
+   0.07,
+   2.73
+  ]
+ },
+ {
+  "id": "city/shop_front6",
+  "name": "Shop Front6",
+  "group": "Shops",
+  "pack": "city",
+  "file": "city/shop_front6.glb",
+  "tris": 1233,
+  "size": [
+   5.97,
+   0.48,
+   2.01
+  ]
+ },
+ {
+  "id": "city/shop_front7",
+  "name": "Shop Front7",
+  "group": "Shops",
+  "pack": "city",
+  "file": "city/shop_front7.glb",
+  "tris": 39,
+  "size": [
+   4.99,
+   0.06,
+   3.58
+  ]
+ },
+ {
+  "id": "city/shop_front8",
+  "name": "Shop Front8",
+  "group": "Shops",
+  "pack": "city",
+  "file": "city/shop_front8.glb",
+  "tris": 266,
+  "size": [
+   5.0,
+   0.27,
+   4.8
+  ]
+ },
+ {
+  "id": "city/shop_front9",
+  "name": "Shop Front9",
+  "group": "Shops",
+  "pack": "city",
+  "file": "city/shop_front9.glb",
+  "tris": 778,
+  "size": [
+   5.0,
+   0.18,
+   2.22
+  ]
+ },
+ {
+  "id": "city/shutters_1",
+  "name": "Shutters 1",
+  "group": "Walls and shutters",
+  "pack": "city",
+  "file": "city/shutters_1.glb",
+  "tris": 22,
+  "size": [
+   5.0,
+   0.37,
+   3.54
+  ]
+ },
+ {
+  "id": "city/wall_shutter1",
+  "name": "Wall Shutter1",
+  "group": "Walls and shutters",
+  "pack": "city",
+  "file": "city/wall_shutter1.glb",
+  "tris": 100,
+  "size": [
+   3.22,
+   0.35,
+   3.84
+  ]
+ },
+ {
+  "id": "city/wall_shutter2",
+  "name": "Wall Shutter2",
+  "group": "Walls and shutters",
+  "pack": "city",
+  "file": "city/wall_shutter2.glb",
+  "tris": 30,
+  "size": [
+   5.0,
+   0.57,
+   3.83
+  ]
+ },
+ {
+  "id": "city/wall_shutter3",
+  "name": "Wall Shutter3",
+  "group": "Walls and shutters",
+  "pack": "city",
+  "file": "city/wall_shutter3.glb",
+  "tris": 16,
+  "size": [
+   5.0,
+   0.04,
+   3.39
+  ]
+ },
+ {
+  "id": "city/wall_steel_corrugated_2tone",
+  "name": "Wall Steel Corrugated 2Tone",
+  "group": "Walls and shutters",
+  "pack": "city",
+  "file": "city/wall_steel_corrugated_2tone.glb",
+  "tris": 12,
+  "size": [
+   4.99,
+   0.24,
+   3.72
+  ]
+ },
+ {
+  "id": "city/wall_steel_corrugated_door",
+  "name": "Wall Steel Corrugated Door",
+  "group": "Walls and shutters",
+  "pack": "city",
+  "file": "city/wall_steel_corrugated_door.glb",
+  "tris": 153,
+  "size": [
+   4.99,
+   0.26,
+   3.72
+  ]
+ },
+ {
+  "id": "city/warehouse_front",
+  "name": "Warehouse Front",
+  "group": "Walls and shutters",
+  "pack": "city",
+  "file": "city/warehouse_front.glb",
+  "tris": 522,
+  "size": [
+   22.49,
+   0.19,
+   6.11
+  ]
+ },
+ {
+  "id": "city/warehouse_shutters1",
+  "name": "Warehouse Shutters1",
+  "group": "Walls and shutters",
+  "pack": "city",
+  "file": "city/warehouse_shutters1.glb",
+  "tris": 2394,
+  "size": [
+   5.0,
+   0.41,
+   3.36
+  ]
+ },
+ {
+  "id": "medieval/beam_long",
+  "name": "Beam Long",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/beam_long.glb",
+  "tris": 12,
+  "size": [
+   2.0,
+   0.1,
+   0.2
+  ]
+ },
+ {
+  "id": "medieval/beam_short",
+  "name": "Beam Short",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/beam_short.glb",
+  "tris": 12,
+  "size": [
+   1.0,
+   0.1,
+   0.2
+  ]
+ },
+ {
+  "id": "medieval/bed_double",
+  "name": "Bed Double",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/bed_double.glb",
+  "tris": 93,
+  "size": [
+   1.8,
+   1.7,
+   0.56
+  ]
+ },
+ {
+  "id": "medieval/bed_single",
+  "name": "Bed Single",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/bed_single.glb",
+  "tris": 72,
+  "size": [
+   1.8,
+   0.9,
+   0.56
+  ]
+ },
+ {
+  "id": "medieval/board",
+  "name": "Board",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/board.glb",
+  "tris": 12,
+  "size": [
+   2.0,
+   1.0,
+   0.05
+  ]
+ },
+ {
+  "id": "medieval/door",
+  "name": "Door",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/door.glb",
+  "tris": 88,
+  "size": [
+   1.0,
+   0.1,
+   2.0
+  ]
+ },
+ {
+  "id": "medieval/door_frame",
+  "name": "Door Frame",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/door_frame.glb",
+  "tris": 44,
+  "size": [
+   1.63,
+   0.2,
+   2.24
+  ]
+ },
+ {
+  "id": "medieval/fireplace",
+  "name": "Fireplace",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/fireplace.glb",
+  "tris": 60,
+  "size": [
+   1.2,
+   0.55,
+   2.25
+  ]
+ },
+ {
+  "id": "medieval/floor_plane",
+  "name": "Floor Plane",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/floor_plane.glb",
+  "tris": 2,
+  "size": [
+   1.0,
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "id": "medieval/floor_thick",
+  "name": "Floor Thick",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/floor_thick.glb",
+  "tris": 12,
+  "size": [
+   1.0,
+   1.0,
+   0.15
+  ]
+ },
+ {
+  "id": "medieval/floor_thin",
+  "name": "Floor Thin",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/floor_thin.glb",
+  "tris": 12,
+  "size": [
+   1.0,
+   1.0,
+   0.05
+  ]
+ },
+ {
+  "id": "medieval/plank_long",
+  "name": "Plank Long",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/plank_long.glb",
+  "tris": 12,
+  "size": [
+   2.0,
+   0.2,
+   0.05
+  ]
+ },
+ {
+  "id": "medieval/plank_short",
+  "name": "Plank Short",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/plank_short.glb",
+  "tris": 12,
+  "size": [
+   1.0,
+   0.2,
+   0.05
+  ]
+ },
+ {
+  "id": "medieval/post_long",
+  "name": "Post Long",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/post_long.glb",
+  "tris": 12,
+  "size": [
+   0.2,
+   0.2,
+   2.5
+  ]
+ },
+ {
+  "id": "medieval/post_short",
+  "name": "Post Short",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/post_short.glb",
+  "tris": 12,
+  "size": [
+   0.2,
+   0.2,
+   1.0
+  ]
+ },
+ {
+  "id": "medieval/roof_tiles",
+  "name": "Roof Tiles",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/roof_tiles.glb",
+  "tris": 32,
+  "size": [
+   1.0,
+   1.0,
+   0.05
+  ]
+ },
+ {
+  "id": "medieval/shelf_long",
+  "name": "Shelf Long",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/shelf_long.glb",
+  "tris": 40,
+  "size": [
+   1.0,
+   0.2,
+   0.18
+  ]
+ },
+ {
+  "id": "medieval/shelf_short",
+  "name": "Shelf Short",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/shelf_short.glb",
+  "tris": 26,
+  "size": [
+   0.5,
+   0.2,
+   0.18
+  ]
+ },
+ {
+  "id": "medieval/sideboard",
+  "name": "Sideboard",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/sideboard.glb",
+  "tris": 54,
+  "size": [
+   1.3,
+   0.5,
+   0.9
+  ]
+ },
+ {
+  "id": "medieval/stool",
+  "name": "Stool",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/stool.glb",
+  "tris": 60,
+  "size": [
+   0.29,
+   0.29,
+   0.28
+  ]
+ },
+ {
+  "id": "medieval/table_large",
+  "name": "Table Large",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/table_large.glb",
+  "tris": 52,
+  "size": [
+   1.0,
+   1.5,
+   0.68
+  ]
+ },
+ {
+  "id": "medieval/table_small",
+  "name": "Table Small",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/table_small.glb",
+  "tris": 52,
+  "size": [
+   1.0,
+   1.0,
+   0.68
+  ]
+ },
+ {
+  "id": "medieval/trestle",
+  "name": "Trestle",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/trestle.glb",
+  "tris": 148,
+  "size": [
+   0.8,
+   0.6,
+   0.8
+  ]
+ },
+ {
+  "id": "medieval/trunk",
+  "name": "Trunk",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/trunk.glb",
+  "tris": 64,
+  "size": [
+   0.8,
+   0.5,
+   0.55
+  ]
+ },
+ {
+  "id": "medieval/wall_a_door",
+  "name": "Wall A Door",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_a_door.glb",
+  "tris": 44,
+  "size": [
+   2.0,
+   0.5,
+   3.5
+  ]
+ },
+ {
+  "id": "medieval/wall_a_plain",
+  "name": "Wall A Plain",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_a_plain.glb",
+  "tris": 20,
+  "size": [
+   2.0,
+   0.5,
+   3.5
+  ]
+ },
+ {
+  "id": "medieval/wall_a_window_large",
+  "name": "Wall A Window Large",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_a_window_large.glb",
+  "tris": 40,
+  "size": [
+   2.0,
+   0.5,
+   3.5
+  ]
+ },
+ {
+  "id": "medieval/wall_a_window_small",
+  "name": "Wall A Window Small",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_a_window_small.glb",
+  "tris": 40,
+  "size": [
+   2.0,
+   0.5,
+   3.5
+  ]
+ },
+ {
+  "id": "medieval/wall_b",
+  "name": "Wall B",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_b.glb",
+  "tris": 28,
+  "size": [
+   2.0,
+   0.5,
+   3.5
+  ]
+ },
+ {
+  "id": "medieval/wall_b_door",
+  "name": "Wall B Door",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_b_door.glb",
+  "tris": 60,
+  "size": [
+   2.0,
+   0.5,
+   3.5
+  ]
+ },
+ {
+  "id": "medieval/wall_b_window_large",
+  "name": "Wall B Window Large",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_b_window_large.glb",
+  "tris": 56,
+  "size": [
+   2.0,
+   0.5,
+   3.5
+  ]
+ },
+ {
+  "id": "medieval/wall_b_window_small",
+  "name": "Wall B Window Small",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_b_window_small.glb",
+  "tris": 56,
+  "size": [
+   2.0,
+   0.5,
+   3.5
+  ]
+ },
+ {
+  "id": "medieval/book_stack",
+  "name": "Book Stack",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/book_stack.glb",
+  "tris": 36,
+  "size": [
+   0.29,
+   0.23,
+   0.13
+  ]
+ },
+ {
+  "id": "medieval/bookshelf",
+  "name": "Bookshelf",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/bookshelf.glb",
+  "tris": 140,
+  "size": [
+   1.0,
+   0.3,
+   1.68
+  ]
+ },
+ {
+  "id": "medieval/cot",
+  "name": "Cot",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/cot.glb",
+  "tris": 256,
+  "size": [
+   1.8,
+   0.73,
+   0.38
+  ]
+ },
+ {
+  "id": "medieval/crate",
+  "name": "Crate",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/crate.glb",
+  "tris": 126,
+  "size": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ {
+  "id": "medieval/end_table",
+  "name": "End Table",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/end_table.glb",
+  "tris": 90,
+  "size": [
+   1.3,
+   0.5,
+   0.45
+  ]
+ },
+ {
+  "id": "medieval/logs",
+  "name": "Logs",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/logs.glb",
+  "tris": 24,
+  "size": [
+   0.47,
+   0.43,
+   0.27
+  ]
+ },
+ {
+  "id": "medieval/side_table",
+  "name": "Side Table",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/side_table.glb",
+  "tris": 56,
+  "size": [
+   0.44,
+   0.45,
+   0.45
+  ]
+ },
+ {
+  "id": "medieval/stairs_block",
+  "name": "Stairs Block",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/stairs_block.glb",
+  "tris": 76,
+  "size": [
+   1.6,
+   1.2,
+   1.0
+  ]
+ },
+ {
+  "id": "medieval/stairs_box",
+  "name": "Stairs Box",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/stairs_box.glb",
+  "tris": 216,
+  "size": [
+   1.55,
+   1.3,
+   1.2
+  ]
+ },
+ {
+  "id": "medieval/stairs_hollow",
+  "name": "Stairs Hollow",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/stairs_hollow.glb",
+  "tris": 84,
+  "size": [
+   1.5,
+   1.3,
+   1.2
+  ]
+ },
+ {
+  "id": "medieval/stove",
+  "name": "Stove",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/stove.glb",
+  "tris": 149,
+  "size": [
+   0.35,
+   0.51,
+   2.15
+  ]
+ },
+ {
+  "id": "medieval/trunk_small",
+  "name": "Trunk Small",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/trunk_small.glb",
+  "tris": 22,
+  "size": [
+   0.6,
+   0.4,
+   0.4
+  ]
+ },
+ {
+  "id": "medieval/wall_b_pillar",
+  "name": "Wall B Pillar",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_b_pillar.glb",
+  "tris": 22,
+  "size": [
+   0.5,
+   0.5,
+   3.5
+  ]
+ },
+ {
+  "id": "medieval/wall_c",
+  "name": "Wall C",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_c.glb",
+  "tris": 20,
+  "size": [
+   2.0,
+   0.25,
+   3.5
+  ]
+ },
+ {
+  "id": "medieval/wall_c_door",
+  "name": "Wall C Door",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_c_door.glb",
+  "tris": 44,
+  "size": [
+   2.0,
+   0.25,
+   3.5
+  ]
+ },
+ {
+  "id": "medieval/wall_c_pillar",
+  "name": "Wall C Pillar",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_c_pillar.glb",
+  "tris": 20,
+  "size": [
+   0.25,
+   0.25,
+   3.5
+  ]
+ },
+ {
+  "id": "medieval/wall_c_window_large",
+  "name": "Wall C Window Large",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_c_window_large.glb",
+  "tris": 40,
+  "size": [
+   2.0,
+   0.25,
+   3.5
+  ]
+ },
+ {
+  "id": "medieval/wall_c_window_small",
+  "name": "Wall C Window Small",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_c_window_small.glb",
+  "tris": 40,
+  "size": [
+   2.0,
+   0.25,
+   3.5
+  ]
+ },
+ {
+  "id": "medieval/wall_pillar_a",
+  "name": "Wall Pillar A",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_pillar_a.glb",
+  "tris": 20,
+  "size": [
+   0.5,
+   0.5,
+   3.5
+  ]
+ },
+ {
+  "id": "medieval/wall_roof_30",
+  "name": "Wall Roof 30",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_roof_30.glb",
+  "tris": 8,
+  "size": [
+   2.0,
+   0.3,
+   1.15
+  ]
+ },
+ {
+  "id": "medieval/wall_roof_45",
+  "name": "Wall Roof 45",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_roof_45.glb",
+  "tris": 8,
+  "size": [
+   2.0,
+   0.3,
+   2.0
+  ]
+ },
+ {
+  "id": "medieval/wall_roof_60",
+  "name": "Wall Roof 60",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_roof_60.glb",
+  "tris": 8,
+  "size": [
+   2.0,
+   0.3,
+   3.46
+  ]
+ },
+ {
+  "id": "medieval/window_large",
+  "name": "Window Large",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/window_large.glb",
+  "tris": 183,
+  "size": [
+   1.8,
+   0.3,
+   0.9
+  ]
+ },
+ {
+  "id": "medieval/window_small",
+  "name": "Window Small",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/window_small.glb",
+  "tris": 133,
+  "size": [
+   1.0,
+   0.3,
+   0.9
+  ]
+ },
+ {
+  "id": "medieval/bottle",
+  "name": "Bottle",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/bottle.glb",
+  "tris": 49,
+  "size": [
+   0.2,
+   0.17,
+   0.3
+  ]
+ },
+ {
+  "id": "medieval/candle",
+  "name": "Candle",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/candle.glb",
+  "tris": 104,
+  "size": [
+   0.26,
+   0.3,
+   0.41
+  ]
+ },
+ {
+  "id": "medieval/cooking_bowl",
+  "name": "Cooking Bowl",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/cooking_bowl.glb",
+  "tris": 28,
+  "size": [
+   0.23,
+   0.22,
+   0.08
+  ]
+ },
+ {
+  "id": "medieval/cooking_dish",
+  "name": "Cooking Dish",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/cooking_dish.glb",
+  "tris": 28,
+  "size": [
+   0.38,
+   0.38,
+   0.13
+  ]
+ },
+ {
+  "id": "medieval/cooking_mug",
+  "name": "Cooking Mug",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/cooking_mug.glb",
+  "tris": 84,
+  "size": [
+   0.15,
+   0.19,
+   0.15
+  ]
+ },
+ {
+  "id": "medieval/cooking_plate",
+  "name": "Cooking Plate",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/cooking_plate.glb",
+  "tris": 28,
+  "size": [
+   0.3,
+   0.3,
+   0.03
+  ]
+ },
+ {
+  "id": "medieval/cooking_pot",
+  "name": "Cooking Pot",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/cooking_pot.glb",
+  "tris": 116,
+  "size": [
+   0.38,
+   0.38,
+   0.3
+  ]
+ },
+ {
+  "id": "medieval/wall_roof_30_center",
+  "name": "Wall Roof 30 Center",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_roof_30_center.glb",
+  "tris": 8,
+  "size": [
+   2.0,
+   0.3,
+   0.58
+  ]
+ },
+ {
+  "id": "medieval/wall_roof_45_center",
+  "name": "Wall Roof 45 Center",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_roof_45_center.glb",
+  "tris": 8,
+  "size": [
+   2.0,
+   0.3,
+   1.0
+  ]
+ },
+ {
+  "id": "medieval/wall_roof_60_center",
+  "name": "Wall Roof 60 Center",
+  "group": "Medieval kit",
+  "pack": "medieval",
+  "file": "medieval/wall_roof_60_center.glb",
+  "tris": 8,
+  "size": [
+   2.0,
+   0.3,
+   1.73
+  ]
+ },
+ {
+  "id": "weapons/anvil_hammer",
+  "name": "Anvil Hammer",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/anvil_hammer.glb",
+  "tris": 576,
+  "size": [
+   0.96,
+   2.13,
+   0.21
+  ]
+ },
+ {
+  "id": "weapons/arming_sword",
+  "name": "Arming Sword",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/arming_sword.glb",
+  "tris": 120,
+  "size": [
+   0.26,
+   1.23,
+   0.06
+  ]
+ },
+ {
+  "id": "weapons/bat",
+  "name": "Bat",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/bat.glb",
+  "tris": 66,
+  "size": [
+   0.12,
+   0.97,
+   0.12
+  ]
+ },
+ {
+  "id": "weapons/bearded_axe",
+  "name": "Bearded Axe",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/bearded_axe.glb",
+  "tris": 196,
+  "size": [
+   0.42,
+   1.16,
+   0.1
+  ]
+ },
+ {
+  "id": "weapons/big_rock",
+  "name": "Big Rock",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/big_rock.glb",
+  "tris": 26,
+  "size": [
+   0.25,
+   0.23,
+   0.23
+  ]
+ },
+ {
+  "id": "weapons/blunt_arrow",
+  "name": "Blunt Arrow",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/blunt_arrow.glb",
+  "tris": 108,
+  "size": [
+   0.06,
+   0.8,
+   0.03
+  ]
+ },
+ {
+  "id": "weapons/bone_shiv",
+  "name": "Bone Shiv",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/bone_shiv.glb",
+  "tris": 34,
+  "size": [
+   0.09,
+   0.71,
+   0.08
+  ]
+ },
+ {
+  "id": "weapons/bow",
+  "name": "Bow",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/bow.glb",
+  "tris": 192,
+  "size": [
+   2.45,
+   0.42,
+   0.15
+  ]
+ },
+ {
+  "id": "weapons/broadhead_arrow",
+  "name": "Broadhead Arrow",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/broadhead_arrow.glb",
+  "tris": 102,
+  "size": [
+   0.07,
+   0.82,
+   0.02
+  ]
+ },
+ {
+  "id": "weapons/bullet_arrow",
+  "name": "Bullet Arrow",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/bullet_arrow.glb",
+  "tris": 110,
+  "size": [
+   0.06,
+   0.82,
+   0.02
+  ]
+ },
+ {
+  "id": "weapons/crossbow",
+  "name": "Crossbow",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/crossbow.glb",
+  "tris": 398,
+  "size": [
+   0.86,
+   1.02,
+   0.17
+  ]
+ },
+ {
+  "id": "weapons/cutlass",
+  "name": "Cutlass",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/cutlass.glb",
+  "tris": 122,
+  "size": [
+   0.22,
+   1.06,
+   0.07
+  ]
+ },
+ {
+  "id": "weapons/dagger",
+  "name": "Dagger",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/dagger.glb",
+  "tris": 130,
+  "size": [
+   0.2,
+   0.66,
+   0.05
+  ]
+ },
+ {
+  "id": "weapons/double_axe",
+  "name": "Double Axe",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/double_axe.glb",
+  "tris": 276,
+  "size": [
+   0.54,
+   1.25,
+   0.1
+  ]
+ },
+ {
+  "id": "weapons/double_hammer",
+  "name": "Double Hammer",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/double_hammer.glb",
+  "tris": 252,
+  "size": [
+   0.4,
+   1.46,
+   0.14
+  ]
+ },
+ {
+  "id": "weapons/falchion",
+  "name": "Falchion",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/falchion.glb",
+  "tris": 194,
+  "size": [
+   0.31,
+   1.27,
+   0.03
+  ]
+ },
+ {
+  "id": "weapons/flared_spear",
+  "name": "Flared Spear",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/flared_spear.glb",
+  "tris": 194,
+  "size": [
+   0.21,
+   2.46,
+   0.08
+  ]
+ },
+ {
+  "id": "weapons/great_sword",
+  "name": "Great Sword",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/great_sword.glb",
+  "tris": 184,
+  "size": [
+   0.48,
+   2.01,
+   0.06
+  ]
+ },
+ {
+  "id": "weapons/halberd",
+  "name": "Halberd",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/halberd.glb",
+  "tris": 186,
+  "size": [
+   0.32,
+   2.84,
+   0.09
+  ]
+ },
+ {
+  "id": "weapons/hatchet",
+  "name": "Hatchet",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/hatchet.glb",
+  "tris": 160,
+  "size": [
+   0.27,
+   0.77,
+   0.08
+  ]
+ },
+ {
+  "id": "weapons/kopesh",
+  "name": "Kopesh",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/kopesh.glb",
+  "tris": 250,
+  "size": [
+   0.21,
+   1.37,
+   0.05
+  ]
+ },
+ {
+  "id": "weapons/kriegmesser",
+  "name": "Kriegmesser",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/kriegmesser.glb",
+  "tris": 186,
+  "size": [
+   0.32,
+   1.68,
+   0.1
+  ]
+ },
+ {
+  "id": "weapons/kukri",
+  "name": "Kukri",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/kukri.glb",
+  "tris": 110,
+  "size": [
+   0.24,
+   0.76,
+   0.07
+  ]
+ },
+ {
+  "id": "weapons/leaf_blade",
+  "name": "Leaf Blade",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/leaf_blade.glb",
+  "tris": 142,
+  "size": [
+   0.2,
+   0.9,
+   0.05
+  ]
+ },
+ {
+  "id": "weapons/macuahuitl",
+  "name": "Macuahuitl",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/macuahuitl.glb",
+  "tris": 372,
+  "size": [
+   0.24,
+   1.23,
+   0.05
+  ]
+ },
+ {
+  "id": "weapons/offset_sword",
+  "name": "Offset Sword",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/offset_sword.glb",
+  "tris": 294,
+  "size": [
+   0.17,
+   1.34,
+   0.04
+  ]
+ },
+ {
+  "id": "weapons/orc_sword",
+  "name": "Orc Sword",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/orc_sword.glb",
+  "tris": 48,
+  "size": [
+   0.15,
+   1.46,
+   0.05
+  ]
+ },
+ {
+  "id": "weapons/pebble",
+  "name": "Pebble",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/pebble.glb",
+  "tris": 18,
+  "size": [
+   0.1,
+   0.09,
+   0.1
+  ]
+ },
+ {
+  "id": "weapons/piercing_arrow",
+  "name": "Piercing Arrow",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/piercing_arrow.glb",
+  "tris": 94,
+  "size": [
+   0.06,
+   0.85,
+   0.02
+  ]
+ },
+ {
+  "id": "weapons/pitchfork",
+  "name": "Pitchfork",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/pitchfork.glb",
+  "tris": 128,
+  "size": [
+   0.31,
+   2.26,
+   0.11
+  ]
+ },
+ {
+  "id": "weapons/rock",
+  "name": "Rock",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/rock.glb",
+  "tris": 26,
+  "size": [
+   0.15,
+   0.12,
+   0.13
+  ]
+ },
+ {
+  "id": "weapons/scimitar",
+  "name": "Scimitar",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/scimitar.glb",
+  "tris": 254,
+  "size": [
+   0.28,
+   1.53,
+   0.04
+  ]
+ },
+ {
+  "id": "weapons/spear",
+  "name": "Spear",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/spear.glb",
+  "tris": 178,
+  "size": [
+   0.11,
+   2.17,
+   0.08
+  ]
+ },
+ {
+  "id": "weapons/spiked_club",
+  "name": "Spiked Club",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/spiked_club.glb",
+  "tris": 236,
+  "size": [
+   0.27,
+   1.12,
+   0.26
+  ]
+ },
+ {
+  "id": "weapons/war_hammer",
+  "name": "War Hammer",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/war_hammer.glb",
+  "tris": 224,
+  "size": [
+   0.35,
+   1.35,
+   0.08
+  ]
+ },
+ {
+  "id": "weapons/wizard_staff",
+  "name": "Wizard Staff",
+  "group": "Fantasy weapons",
+  "pack": "weapons",
+  "file": "weapons/wizard_staff.glb",
+  "tris": 154,
+  "size": [
+   0.21,
+   2.64,
+   0.19
+  ]
+ },
+ {
+  "id": "ruins/alcove",
+  "name": "Alcove",
+  "group": "Mossback ruins",
+  "pack": "ruins",
+  "file": "ruins/alcove.glb",
+  "tris": 13961,
+  "size": [
+   6.24,
+   7.72,
+   7.42
+  ]
+ },
+ {
+  "id": "ruins/column_broken_low",
+  "name": "Column Broken Low",
+  "group": "Mossback ruins",
+  "pack": "ruins",
+  "file": "ruins/column_broken_low.glb",
+  "tris": 1555,
+  "size": [
+   2.46,
+   2.88,
+   3.49
+  ]
+ },
+ {
+  "id": "ruins/column_broken_mid",
+  "name": "Column Broken Mid",
+  "group": "Mossback ruins",
+  "pack": "ruins",
+  "file": "ruins/column_broken_mid.glb",
+  "tris": 1689,
+  "size": [
+   2.9,
+   2.34,
+   4.88
+  ]
+ },
+ {
+  "id": "ruins/column_broken_tall",
+  "name": "Column Broken Tall",
+  "group": "Mossback ruins",
+  "pack": "ruins",
+  "file": "ruins/column_broken_tall.glb",
+  "tris": 1957,
+  "size": [
+   2.46,
+   2.99,
+   5.85
+  ]
+ },
+ {
+  "id": "ruins/column_drum",
+  "name": "Column Drum",
+  "group": "Mossback ruins",
+  "pack": "ruins",
+  "file": "ruins/column_drum.glb",
+  "tris": 538,
+  "size": [
+   1.37,
+   1.73,
+   2.95
+  ]
+ },
+ {
+  "id": "ruins/column_fallen",
+  "name": "Column Fallen",
+  "group": "Mossback ruins",
+  "pack": "ruins",
+  "file": "ruins/column_fallen.glb",
+  "tris": 1225,
+  "size": [
+   4.18,
+   1.78,
+   3.2
+  ]
+ },
+ {
+  "id": "ruins/column_whole",
+  "name": "Column Whole",
+  "group": "Mossback ruins",
+  "pack": "ruins",
+  "file": "ruins/column_whole.glb",
+  "tris": 2380,
+  "size": [
+   2.16,
+   2.16,
+   6.73
+  ]
+ },
+ {
+  "id": "ruins/gateway_double",
+  "name": "Gateway Double",
+  "group": "Mossback ruins",
+  "pack": "ruins",
+  "file": "ruins/gateway_double.glb",
+  "tris": 52243,
+  "size": [
+   15.21,
+   14.05,
+   14.54
+  ]
+ },
+ {
+  "id": "ruins/gateway_small",
+  "name": "Gateway Small",
+  "group": "Mossback ruins",
+  "pack": "ruins",
+  "file": "ruins/gateway_small.glb",
+  "tris": 13219,
+  "size": [
+   10.44,
+   5.63,
+   11.83
+  ]
+ },
+ {
+  "id": "ruins/temple_dais",
+  "name": "Temple Dais",
+  "group": "Mossback ruins",
+  "pack": "ruins",
+  "file": "ruins/temple_dais.glb",
+  "tris": 8594,
+  "size": [
+   6.48,
+   6.45,
+   3.35
+  ]
+ },
+ {
+  "id": "ruins/temple_platform",
+  "name": "Temple Platform",
+  "group": "Mossback ruins",
+  "pack": "ruins",
+  "file": "ruins/temple_platform.glb",
+  "tris": 32502,
+  "size": [
+   33.56,
+   26.2,
+   3.8
+  ]
+ },
+ {
+  "id": "ruins/temple_stair",
+  "name": "Temple Stair",
+  "group": "Mossback ruins",
+  "pack": "ruins",
+  "file": "ruins/temple_stair.glb",
+  "tris": 9061,
+  "size": [
+   12.52,
+   11.23,
+   4.59
+  ]
+ },
+ {
+  "id": "ruins/wall_doorway",
+  "name": "Wall Doorway",
+  "group": "Mossback ruins",
+  "pack": "ruins",
+  "file": "ruins/wall_doorway.glb",
+  "tris": 8710,
+  "size": [
+   10.6,
+   3.13,
+   7.72
+  ]
+ },
+ {
+  "id": "ruins/wall_long",
+  "name": "Wall Long",
+  "group": "Mossback ruins",
+  "pack": "ruins",
+  "file": "ruins/wall_long.glb",
+  "tris": 9107,
+  "size": [
+   9.51,
+   3.01,
+   6.84
+  ]
+ },
+ {
+  "id": "ruins/wall_short",
+  "name": "Wall Short",
+  "group": "Mossback ruins",
+  "pack": "ruins",
+  "file": "ruins/wall_short.glb",
+  "tris": 6706,
+  "size": [
+   7.3,
+   3.55,
+   5.7
+  ]
+ },
+ {
+  "id": "ruins/wall_stub",
+  "name": "Wall Stub",
+  "group": "Mossback ruins",
+  "pack": "ruins",
+  "file": "ruins/wall_stub.glb",
+  "tris": 2124,
+  "size": [
+   4.7,
+   2.42,
+   3.15
+  ]
+ }
+]
