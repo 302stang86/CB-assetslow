@@ -300,9 +300,14 @@
               </div>
               <div id="part-swatches" class="flex flex-wrap gap-1.5"></div>
             </div>
-            <div id="texture-block" class="hidden">
-              <div class="text-[11px] font-mono text-slate-300 mb-1.5">Texture</div>
-              <div id="part-textures" class="flex flex-wrap gap-1.5"></div>
+            <div id="texture-block" class="hidden space-y-1.5">
+              <div class="text-[11px] font-mono text-slate-300">Texture</div>
+              <select id="tex-group" aria-label="Texture category"></select>
+              <div id="part-textures" class="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto p-1"></div>
+              <select id="tex-tile" aria-label="Texture size">
+                <option value="0.5">Pattern: extra large</option><option value="1">Pattern: large</option><option value="2">Pattern: medium</option><option value="4">Pattern: small</option><option value="8">Pattern: extra small</option>
+              </select>
+              <button id="btn-tex-all" class="tip-btn w-full">Use this texture on every part</button>
             </div>
             <div class="grid grid-cols-3 gap-1.5">
               <button id="btn-hide-part" class="tip-btn">Hide</button>
@@ -393,6 +398,10 @@
         <div class="flex items-center justify-between">
           <label for="bg-color" class="text-[10px] font-mono uppercase tracking-widest text-slate-400">Background</label>
           <input id="bg-color" type="color" value="#1c2560" class="w-10 h-6 bg-transparent border border-slateborder rounded cursor-pointer" />
+        </div>
+        <div>
+          <label for="sky-select" class="block text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-1.5">Sky</label>
+          <select id="sky-select"><option value="">None (plain color)</option></select>
         </div>
         <div>
           <div class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-1.5">My Designs</div>
@@ -623,7 +632,8 @@
     // ------------------------------------------------------------------
     const viewport = document.getElementById('viewport');
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x1c2560, 7, 22);
+    const sceneFog = new THREE.Fog(0x1c2560, 7, 22); // switched off while a sky is shown
+    scene.fog = sceneFog;
 
     const camera = new THREE.PerspectiveCamera(40, viewport.clientWidth / viewport.clientHeight, 0.02, 50);
     camera.position.set(1.1, 0.55, 1.35);
@@ -690,9 +700,29 @@
       const c = new THREE.Color(hex);
       const light = c.clone().lerp(new THREE.Color(0x6b7bd6), 0.3);
       viewport.style.background = `radial-gradient(ellipse at 50% 35%, #${light.getHexString()} 0%, #${c.getHexString()} 70%)`;
-      scene.fog.color.copy(c);
+      sceneFog.color.copy(c);
       floorMesh.material.color.copy(c).multiplyScalar(0.96);
       document.getElementById('bg-color').value = hex;
+    }
+
+    const skyTextures = new Map();
+    function setSky(id) {
+      state.sky = id || '';
+      let t = null;
+      if (id) {
+        if (!skyTextures.has(id)) {
+          const tex = new THREE.TextureLoader().load(`library/skies/${id}.webp`);
+          tex.mapping = THREE.EquirectangularReflectionMapping;
+          tex.colorSpace = THREE.SRGBColorSpace;
+          skyTextures.set(id, tex);
+        }
+        t = skyTextures.get(id);
+      }
+      scene.background = t;
+      scene.fog = t ? null : sceneFog;
+      floorMesh.material.visible = !t; // the floor disc would cover the lower half of the sky
+      const sel = document.getElementById('sky-select');
+      if (sel) sel.value = state.sky;
     }
 
     // Subtle 1.8m Human-Scale Silhouette Reference
@@ -911,12 +941,12 @@
       if (e.s) m.scale.multiply(new THREE.Vector3(...e.s));
       if (e.r) m.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...e.r)));
       if (e.hide) m.visible = false;
-      if (e.texture && m.userData.lib) {
-        const mat = m.material.clone();
-        mat.map = libTexture(e.texture);
-        mat.color.set('#ffffff');
+      if (e.texture) {
+        const mat = textureMaterial(e.texture, e.tile || 1, m.material);
+        if (m.userData.ownMaterial) m.material.dispose();
         m.material = mat;
         m.userData.ownMaterial = true;
+        m.userData.boxMap = true;
       }
       if (e.color || e.finish) {
         const sw = SWATCHES.find(x => x.id === e.finish);
@@ -926,7 +956,7 @@
           metalness: sw ? sw.metalness : base.metalness,
           roughness: sw ? sw.roughness : base.roughness,
           bumpMap: base.bumpMap, bumpScale: base.bumpScale, envMapIntensity: base.envMapIntensity,
-          ...(m.userData.lib ? { map: base.map, normalMap: base.normalMap, transparent: base.transparent, opacity: base.opacity, alphaTest: base.alphaTest, side: base.side } : {}),
+          ...(m.userData.lib || e.texture ? { roughnessMap: e.texture ? base.roughnessMap : null, normalScale: base.normalScale, map: base.map, normalMap: base.normalMap, transparent: base.transparent, opacity: base.opacity, alphaTest: base.alphaTest, side: base.side } : {}),
         });
         if (m.userData.ownMaterial) base.dispose();
         m.material = mat;
@@ -982,6 +1012,8 @@
       else if (id === 'quest_prop') buildQuestProp(p);
       else if (id === 'food_item') buildFoodItem(p);
       else if (id === 'material_item') buildMaterialItem(p);
+
+      mapTextures();
 
       document.body.classList.toggle('lib-asset', id.startsWith('lib:'));
       renderSocketGizmos();
@@ -1591,22 +1623,84 @@
     // ------------------------------------------------------------------
     // 5b. MODEL LIBRARY (ready-made GLB files in the library/ folder)
     // ------------------------------------------------------------------
-    const PACK_TAGS = { city: 'city', medieval: 'medieval', weapons: 'weapon', ruins: 'ruins' };
+    const PACK_TAGS = { city: 'city', medieval: 'medieval', weapons: 'weapon', ruins: 'ruins', fences: 'fences' };
     const libItems = [];
     const libModels = new Map(); // id -> loaded scene
     const libTextures = new Map();
     const gltfLoader = new GLTFLoader();
-    let libTextureNames = [];
+    let materials = [], materialById = new Map(), texGroup = '';
 
-    function libTexture(name) {
-      if (!libTextures.has(name)) {
-        const t = new THREE.TextureLoader().load(`library/textures/${name}.webp`);
-        t.colorSpace = THREE.SRGBColorSpace;
+    function loadTex(url, color) {
+      if (!libTextures.has(url)) {
+        const t = new THREE.TextureLoader().load(url);
+        if (color) t.colorSpace = THREE.SRGBColorSpace;
         t.wrapS = t.wrapT = THREE.RepeatWrapping;
         t.flipY = false;
-        libTextures.set(name, t);
+        t.anisotropy = 4;
+        libTextures.set(url, t);
       }
-      return libTextures.get(name);
+      return libTextures.get(url);
+    }
+
+    // A surface material: colour, plus bump (normal) and roughness maps where the pack has them.
+    function textureMaterial(id, repeat, base) {
+      const info = materialById.get(id) || {};
+      const get = (url, color) => {
+        const t = loadTex(url, color);
+        if (repeat === 1) return t;
+        const key = url + '@' + repeat;
+        if (!libTextures.has(key)) {
+          // Waits for the image, then copies it with its own repeat.
+          const c = t.clone();
+          c.repeat.set(repeat, repeat);
+          const ready = () => { if (t.image && t.image.complete !== false) { c.needsUpdate = true; } else setTimeout(ready, 120); };
+          ready();
+          libTextures.set(key, c);
+        }
+        return libTextures.get(key);
+      };
+      const mat = new THREE.MeshStandardMaterial({
+        map: get(`library/textures/${id}.webp`, true),
+        normalMap: info.n ? get(`library/textures/maps/${id}_n.webp`) : null,
+        normalScale: new THREE.Vector2(1, -1),
+        roughnessMap: info.r ? get(`library/textures/maps/${id}_r.webp`) : null,
+        roughness: info.r ? 1 : 0.85, metalness: 0,
+        side: base.side, transparent: base.transparent, opacity: base.opacity,
+      });
+      return mat;
+    }
+
+    // Lays a texture flat over each face, so it works on parts that were not made for tiling textures.
+    function boxProject(mesh) {
+      const g = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone();
+      const sc = mesh.getWorldScale(new THREE.Vector3());
+      const pos = g.attributes.position;
+      g.computeBoundingBox();
+      const size = g.boundingBox.getSize(new THREE.Vector3()).multiply(sc);
+      // One repeat per metre; smaller parts get one repeat across their longest side.
+      const tile = Math.min(1, Math.max(Math.abs(size.x), Math.abs(size.y), Math.abs(size.z))) || 1;
+      const uv = new Float32Array(pos.count * 2);
+      const v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+      const n = new THREE.Vector3(), e = new THREE.Vector3();
+      for (let i = 0; i + 2 < pos.count; i += 3) {
+        v.forEach((q, k) => q.fromBufferAttribute(pos, i + k).multiply(sc));
+        n.subVectors(v[2], v[1]).cross(e.subVectors(v[0], v[1]));
+        const ax = Math.abs(n.x), ay = Math.abs(n.y), az = Math.abs(n.z);
+        v.forEach((q, k) => {
+          const [a, b] = ax >= ay && ax >= az ? [q.z * -Math.sign(n.x), -q.y] : ay >= az ? [q.x, q.z * Math.sign(n.y)] : [q.x * Math.sign(n.z), -q.y];
+          uv[(i + k) * 2] = a / tile;
+          uv[(i + k) * 2 + 1] = b / tile;
+        });
+      }
+      g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      mesh.geometry = g;
+    }
+
+    function mapTextures() {
+      assetGroup.updateMatrixWorld(true);
+      // Medieval pack models already have coordinates made for these textures.
+      if (state.assetId.startsWith('lib:medieval/')) return;
+      assetGroup.traverse(o => { if (o.isMesh && o.userData.boxMap) boxProject(o); });
     }
 
     function buildLibraryAsset(id) {
@@ -1785,8 +1879,19 @@
       await loadLocalModels();
       try {
         const get = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(u); return r.json(); };
-        const [items, textures] = await Promise.all([get('library/manifest.json'), get('library/textures.json')]);
-        libTextureNames = textures;
+        const [items, mats, skies] = await Promise.all([get('library/manifest.json'), get('library/materials.json'), get('library/skies.json')]);
+        materials = mats;
+        materialById = new Map(mats.map(m => [m.id, m]));
+        const skySelect = document.getElementById('sky-select');
+        [...new Set(skies.map(k => k.group))].forEach(g => {
+          const og = document.createElement('optgroup');
+          og.label = g;
+          skies.filter(k => k.group === g).forEach(k => og.appendChild(new Option(k.name, k.id)));
+          skySelect.appendChild(og);
+        });
+        skySelect.value = state.sky || '';
+        // A restored design may already use a texture, so draw it again with the full list.
+        if (Object.values(getEdits()).some(e => e.texture)) buildAsset();
         items.forEach(registerItem);
         renderLibraryGroups();
         renderLibrary();
@@ -1941,7 +2046,7 @@
       controls.target.copy(center);
       const big = Math.max(1, maxDim / 3);
       camera.far = 50 * big; camera.near = 0.02 * Math.min(big, 5); camera.updateProjectionMatrix();
-      scene.fog.near = 7 * big; scene.fog.far = 22 * big;
+      sceneFog.near = 7 * big; sceneFog.far = 22 * big;
       floorMesh.scale.setScalar(big);
       gridGroup.scale.set(big, 1, big);
       Object.assign(keyLight.shadow.camera, { left: -2.5 * big, right: 2.5 * big, top: 2.5 * big, bottom: -2.5 * big, far: 14 * big });
@@ -2124,6 +2229,8 @@
       const prevSockets = socketGroup.visible;
       const prevScale = scaleRefGroup.visible;
 
+      const prevSky = scene.background;
+      scene.background = null;
       scene.fog = null;
       gridGroup.visible = false;
       socketGroup.visible = false;
@@ -2135,6 +2242,7 @@
 
       // Restore viewport state
       scene.fog = prevFog;
+      scene.background = prevSky;
       floorMesh.visible = prevFloor;
       selectionOutline.visible = prevSelection;
       transform.visible = prevGizmo;
@@ -2328,24 +2436,51 @@
         });
         swatchRow.appendChild(b);
       });
-      const texRow = document.getElementById('part-textures');
-      texRow.innerHTML = '';
-      document.getElementById('texture-block').classList.toggle('hidden', !(mesh.userData.lib && mesh.geometry.attributes.uv && state.assetId.startsWith('lib:medieval/')));
-      libTextureNames.forEach(t => {
-        const b = document.createElement('button');
-        b.title = t.replace(/-/g, ' ');
-        b.className = 'w-8 h-8 rounded border bg-cover ' + (e.texture === t ? 'border-brass ring-2 ring-brass/50' : 'border-white/25');
-        if (state.assetId.startsWith('lib:medieval/')) b.style.backgroundImage = `url("library/textures/${t}.webp")`;
-        b.addEventListener('click', () => {
-          setEditField(mesh.name, { texture: t, color: undefined, finish: undefined });
-          buildAsset(); commit();
-        });
-        texRow.appendChild(b);
-      });
+      document.getElementById('texture-block').classList.toggle('hidden', !materials.length || !mesh.geometry.attributes.position);
+      renderTextures(e);
       const cur = mesh.material.color ? '#' + mesh.material.color.getHexString() : '#808080';
       document.getElementById('part-color').value = e.color || cur;
       document.getElementById('btn-hide-part').textContent = e.hide ? 'Show' : 'Hide';
     }
+
+    function renderTextures(e) {
+      const groups = [...new Set(materials.map(m => m.group))];
+      const sel = document.getElementById('tex-group');
+      const cur = materialById.get(e.texture);
+      texGroup = texGroup || (cur && cur.group) || groups[0] || '';
+      sel.innerHTML = '';
+      groups.forEach(g => sel.appendChild(new Option(`${g} (${materials.filter(m => m.group === g).length})`, g)));
+      sel.value = texGroup;
+      document.getElementById('tex-tile').value = String(e.tile || 1);
+      document.getElementById('btn-tex-all').disabled = !e.texture;
+      const row = document.getElementById('part-textures');
+      row.innerHTML = '';
+      materials.filter(m => m.group === texGroup).forEach(m => {
+        const b = document.createElement('button');
+        b.title = m.name;
+        b.setAttribute('aria-label', m.name);
+        b.className = 'w-10 h-10 rounded border bg-cover ' + (e.texture === m.id ? 'border-brass ring-2 ring-brass/50' : 'border-white/25');
+        b.style.backgroundImage = `url("library/textures/thumbs/${m.id}.webp")`;
+        b.addEventListener('click', () => {
+          setEditField(state.selected, { texture: m.id, color: undefined, finish: undefined });
+          buildAsset(); commit();
+        });
+        row.appendChild(b);
+      });
+    }
+
+    document.getElementById('tex-group').addEventListener('change', (ev) => { texGroup = ev.target.value; renderTextures(getEdits()[state.selected] || {}); });
+    document.getElementById('tex-tile').addEventListener('change', (ev) => {
+      const v = Number(ev.target.value);
+      setEditField(state.selected, { tile: v === 1 ? undefined : v });
+      buildAsset(); commit();
+    });
+    document.getElementById('btn-tex-all').addEventListener('click', () => {
+      const e = getEdits()[state.selected] || {};
+      if (!e.texture) return;
+      state.currentParts.forEach(n => setEditField(n, { texture: e.texture, tile: e.tile, color: undefined, finish: undefined }));
+      buildAsset(); commit();
+    });
 
     function renderPartList() {
       const list = document.getElementById('part-list');
@@ -2434,7 +2569,7 @@
     const history = { stack: [], index: -1 };
     const snapshot = () => JSON.stringify({
       assetId: state.assetId, partValues: state.partValues, material: state.material,
-      detail: state.detail, edits: state.edits, bg: state.bg,
+      detail: state.detail, edits: state.edits, bg: state.bg, sky: state.sky,
     });
 
     function updateHistoryButtons() {
@@ -2463,6 +2598,7 @@
       });
       document.querySelectorAll('#detail-seg button').forEach(b => b.classList.toggle('on', b.dataset.detail === state.detail));
       setBackground(state.bg);
+      setSky(state.sky);
       syncMaterialProps();
       buildAsset();
     }
@@ -2475,6 +2611,7 @@
       state.detail = d.detail || 'high';
       state.edits = d.edits || {};
       state.bg = d.bg || state.bg;
+      state.sky = d.sky || '';
       syncAllUI();
     }
     function undo() { if (history.index > 0) { history.index--; restore(history.stack[history.index]); updateHistoryButtons(); } }
@@ -2513,6 +2650,7 @@
 
     document.getElementById('bg-color').addEventListener('input', (e) => setBackground(e.target.value));
     document.getElementById('bg-color').addEventListener('change', () => commit());
+    document.getElementById('sky-select').addEventListener('change', (e) => { setSky(e.target.value); commit(); });
 
     // Simple / Advanced
     function setMode(mode) {
