@@ -181,10 +181,17 @@
         <input id="lib-search" type="search" placeholder="Search" class="bg-obsidian border border-slateborder rounded px-2 py-1 text-xs font-mono text-slate-100" />
         <div id="lib-groups" class="flex flex-wrap gap-1.5"></div>
         <span id="lib-count" class="ml-auto text-[11px] font-mono text-slate-400"></span>
-        <button id="lib-add" class="tip-btn" title="Add a .glb file from your computer. It stays in this browser and is not uploaded.">Add my own .glb</button>
+        <button id="lib-add" class="tip-btn" title="Add .glb files from your computer. Signed out, they stay in this browser. Signed in, they save to your private account.">Add my own .glb</button>
         <input id="lib-file" type="file" accept=".glb" multiple class="hidden" />
+        <button id="lib-signin" class="tip-btn" title="Sign in to see and save your private collection.">Sign in</button>
         <button id="lib-close" class="tip-btn">Close</button>
       </div>
+      <form id="lib-login" class="hidden p-3 border-b border-slateborder flex flex-wrap items-center gap-2 text-xs font-mono">
+        <input id="lib-email" type="email" required autocomplete="username" placeholder="Email" class="bg-obsidian border border-slateborder rounded px-2 py-1 text-slate-100" />
+        <input id="lib-pass" type="password" required autocomplete="current-password" placeholder="Password" class="bg-obsidian border border-slateborder rounded px-2 py-1 text-slate-100" />
+        <button type="submit" class="tip-btn">Sign in</button>
+        <span id="lib-login-msg" class="text-slate-400"></span>
+      </form>
       <div id="lib-grid" class="flex-1 overflow-y-auto p-3 grid gap-2 content-start" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))"></div>
       <div class="px-3 py-1.5 border-t border-slateborder text-[10px] font-mono text-slate-400">3D Sci-Fi Assets by <a class="underline" href="https://jdml.com.au" target="_blank" rel="noopener">JDML</a> — Emerald Frontier Pack (<a class="underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), textures resized and converted.</div>
     </div>
@@ -1632,15 +1639,18 @@
         if (model === null) return; // already loading
         libModels.set(id, null);
         showToast('Loading ' + item.name + '...');
-        gltfLoader.load(item.local ? item.file : 'library/' + item.file, (gltf) => {
-          libModels.set(id, gltf.scene);
-          if (state.assetId === id) { buildAsset(); frameCameraForAsset(); }
-          if (item.local && !item.thumb) saveLocalThumb(id, item, gltf.scene);
-        }, undefined, (err) => {
+        const fail = (err) => {
           console.error(err);
           libModels.delete(id);
           showToast('Could not load ' + item.name);
-        });
+        };
+        const load = (url) => gltfLoader.load(url, (gltf) => {
+          libModels.set(id, gltf.scene);
+          if (state.assetId === id) { buildAsset(); frameCameraForAsset(); }
+          if (item.local && !item.thumb) saveLocalThumb(id, item, gltf.scene);
+        }, undefined, fail);
+        if (item.cloud) cloud.loadModel(item.key, item.chunks).then(b => load(URL.createObjectURL(b))).catch(fail);
+        else load(item.local ? item.file : 'library/' + item.file);
         return;
       }
       model.updateMatrixWorld(true);
@@ -1674,7 +1684,7 @@
       optGroups[it.group].appendChild(new Option(it.name, id));
     }
 
-    // The user's own .glb files are kept in this browser only (IndexedDB), never uploaded.
+    // Signed out, the user's own .glb files are kept in this browser only (IndexedDB).
     const openLocalDb = () => new Promise((resolve, reject) => {
       const req = indexedDB.open('assetforge', 1);
       req.onupgradeneeded = () => req.result.createObjectStore('models', { keyPath: 'id' });
@@ -1724,22 +1734,69 @@
       renderLibrary();
     }
 
+    // Signed in: files go to the private cloud collection. "Group__name.glb" files them under Group.
+    let cloud = null, cloudUser = null;
+    const registerCloud = (r) => {
+      const item = { id: 'cloud/' + r.key, key: r.key, name: r.name, group: r.group, pack: 'private', cloud: true, thumb: r.thumb, chunks: r.chunks };
+      if (ASSET_CONFIGS['lib:' + item.id]) { libModels.delete('lib:' + item.id); Object.assign(ASSET_CONFIGS['lib:' + item.id].lib, item); Object.assign(libItems.find(i => i.id === 'lib:' + item.id), item, { id: 'lib:' + item.id }); }
+      else registerItem(item);
+    };
+
     async function addOwnFiles(files) {
-      let added = 0;
+      let added = 0, done = 0, lastGroup = 'My files';
       for (const file of files) {
+        done++;
         try {
           const gltf = await gltfLoader.parseAsync(await file.arrayBuffer(), '');
           const name = file.name.replace(/\.glb$/i, '');
+          if (cloudUser) {
+            const [pack, rest] = name.includes('__') ? name.split('__') : ['', name];
+            const key = name.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 200) || 'model';
+            const info = { name: rest.replace(/^(SM|SK|ss_hx)[_ -]+/i, '').replace(/[_-]+/g, ' ').trim() || rest, group: pack ? 'Private: ' + pack : 'Private', thumb: snapshotModel(gltf.scene) };
+            showToast(`Saving ${done} of ${files.length} to your account...`);
+            await cloud.saveModel(key, info, file);
+            registerCloud({ ...info, key, chunks: Math.ceil(file.size / 900000) });
+            lastGroup = info.group;
+            added++;
+            continue;
+          }
           const rec = { id: 'mine/' + name.toLowerCase().replace(/[^a-z0-9]+/g, '_') + '_' + Date.now().toString(36) + added, name, blob: file, thumb: snapshotModel(gltf.scene) };
           await localStore('readwrite', s => s.put(rec));
           registerLocal(rec);
           added++;
         } catch (e) { console.error(e); showToast('Could not add ' + file.name); }
       }
-      if (added) { libGroup = 'My files'; renderLibraryGroups(); renderLibrary(); showToast(`Added ${added} model${added > 1 ? 's' : ''}`); }
+      if (added) { libGroup = lastGroup; renderLibraryGroups(); renderLibrary(); showToast(`Added ${added} model${added > 1 ? 's' : ''}`); }
     }
     document.getElementById('lib-add').addEventListener('click', () => document.getElementById('lib-file').click());
     document.getElementById('lib-file').addEventListener('change', (e) => { const f = [...e.target.files]; e.target.value = ''; addOwnFiles(f); });
+
+    async function startCloud() {
+      const btn = document.getElementById('lib-signin'), form = document.getElementById('lib-login'), msg = document.getElementById('lib-login-msg');
+      try { cloud = await import('./cloud.js'); }
+      catch (e) { console.warn('Sign-in not available', e); btn.classList.add('hidden'); return; }
+      btn.addEventListener('click', () => {
+        if (cloudUser) cloud.signOutUser().then(() => location.reload());
+        else form.classList.toggle('hidden');
+      });
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        msg.textContent = 'Signing in...';
+        try { await cloud.signIn(document.getElementById('lib-email').value.trim(), document.getElementById('lib-pass').value); form.reset(); msg.textContent = ''; }
+        catch (err) { console.warn(err); msg.textContent = err.code === 'auth/invalid-credential' ? 'Wrong email or password.' : 'Could not sign in. Check your connection and try again.'; }
+      });
+      cloud.onUser(async (user) => {
+        cloudUser = user;
+        btn.textContent = user ? 'Sign out' : 'Sign in';
+        btn.title = user ? 'Signed in as ' + user.email : 'Sign in to see and save your private collection.';
+        if (!user) return;
+        form.classList.add('hidden');
+        try {
+          (await cloud.listModels()).forEach(registerCloud);
+          renderLibraryGroups(); renderLibrary();
+        } catch (e) { console.warn(e); showToast('Could not open your private collection'); }
+      });
+    }
 
     async function loadLibrary() {
       await loadLocalModels();
@@ -1782,7 +1839,7 @@
         const img = document.createElement('img');
         img.loading = 'lazy';
         img.alt = '';
-        img.src = it.local ? it.thumb : `library/thumbs/${it.id.slice(4)}.webp`;
+        img.src = it.local || it.cloud ? it.thumb : `library/thumbs/${it.id.slice(4)}.webp`;
         img.className = 'w-full aspect-square object-contain rounded bg-slate-300';
         const t = document.createElement('div');
         t.className = 'text-[11px] font-mono text-slate-200 mt-1 truncate';
@@ -2566,6 +2623,7 @@
     try { savedMode = localStorage.getItem('assetforge.mode') || 'simple'; if (localStorage.getItem('assetforge.tipSeen')) document.getElementById('tip').classList.add('hidden'); } catch {}
     setMode(savedMode);
     await loadLibrary();
+    startCloud();
     setBackground(state.bg);
     renderSwatches();
     renderPartsPanel();
