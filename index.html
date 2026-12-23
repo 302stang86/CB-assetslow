@@ -100,12 +100,24 @@
       #lib-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       #toolbar { top: auto; bottom: 10px; right: 10px; max-width: calc(100% - 20px); }
       #tip { display: none; }
+      #hud { top: 10px; bottom: auto !important; }
     }
-    @media (max-width: 800px) {
-      #app { flex-direction: column; overflow-y: auto; }
-      #stage { flex: none; height: 52vh; order: 1; }
-      #side { width: 100%; height: 48vh; order: 2; border-right: 0; }
-      #edit-side { width: 100%; height: 60vh; order: 3; border-left: 0; }
+    /* Narrow windows: assets stay on the left, editing moves under the 3D view */
+    @media (max-width: 900px) {
+      #app { display: grid; grid-template-columns: 250px minmax(0, 1fr); grid-template-rows: minmax(0, 62%) minmax(0, 38%); }
+      #side { width: auto; grid-row: 1 / 3; grid-column: 1; }
+      #stage { grid-row: 1; grid-column: 2; }
+      #edit-side { width: auto; grid-row: 2; grid-column: 2; border-left: 0; border-top: 1px solid var(--line); }
+      .brand, .side-controls, .side-foot, .account-form { padding-left: 10px; padding-right: 10px; }
+      .brand-main { font-size: 19px; }
+      #lib-grid { padding: 8px 6px 16px 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    /* Phones: 3D view on top, then assets, then editing */
+    @media (max-width: 600px) {
+      #app { display: flex; flex-direction: column; overflow-y: auto; }
+      #stage { flex: none; height: 50vh; order: 1; }
+      #side { flex: none; height: 85vh; order: 2; border-right: 0; }
+      #edit-side { flex: none; height: 70vh; order: 3; }
       #lib-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
   </style>
@@ -213,7 +225,7 @@
       </div>
 
       <!-- Top-Left Viewport HUD -->
-      <div class="absolute bottom-3 left-3 pointer-events-none space-y-1">
+      <div id="hud" class="absolute bottom-3 left-3 pointer-events-none space-y-1">
         <div class="px-2.5 py-1.5 rounded bg-slatepanel/90 backdrop-blur border border-slateborder/80 corner-accent">
           <div id="hud-asset-name" class="text-xs font-mono font-semibold text-slate-100 uppercase">TACTICAL CARBINE</div>
           <div id="hud-asset-dims" class="text-[10px] font-mono text-brass">DIM: 0.00 × 0.00 × 0.00 m</div>
