@@ -8,3 +8,5 @@
 - Cloud skies: "Sky Textures" by Bumbadida (https://bumbadida.itch.io/skybox-textures-sdr), public domain.
 - Stylized concrete and brick/plaster materials by JulioVII (https://juliovii.itch.io), CC BY. Changes made: downscaled and converted to WebP.
 - "Utility ATV" and "Tracked ATV" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Files unchanged.
+- Grass tufts: StayAtHomeDev stylized grass, MIT License (full text in grass/LICENSE.txt).
+- Sound effects: CC0 (public domain); sources in SOUND_CREDITS.txt.
