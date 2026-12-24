@@ -7,3 +7,4 @@
 - Nature ground textures: Yoge stylized nature textures by oleekconder, CC0.
 - Cloud skies: "Sky Textures" by Bumbadida (https://bumbadida.itch.io/skybox-textures-sdr), public domain.
 - Stylized concrete and brick/plaster materials by JulioVII (https://juliovii.itch.io), CC BY. Changes made: downscaled and converted to WebP.
+- "Utility ATV" and "Tracked ATV" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Files unchanged.

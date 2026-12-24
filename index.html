@@ -160,7 +160,7 @@
       <div class="side-foot">
         <button id="lib-add" class="tip-btn w-full" title="Add .glb files from your computer. Signed out, they stay in this browser. Signed in, they save to your private account.">Add my own .glb</button>
         <input id="lib-file" type="file" accept=".glb" multiple class="hidden" />
-        <p>3D Sci-Fi Assets by <a class="underline" href="https://jdml.com.au" target="_blank" rel="noopener">JDML</a> — Emerald Frontier Pack (<a class="underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), textures resized and converted.</p>
+        <p>3D Sci-Fi Assets by <a class="underline" href="https://jdml.com.au" target="_blank" rel="noopener">JDML</a> — Emerald Frontier Pack (<a class="underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), textures resized and converted. ATV models by <a class="underline" href="https://vinish.dev/free-3d-models/" target="_blank" rel="noopener">vinish.dev</a> (<a class="underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>
       </div>
       <select id="asset-select" hidden>
           <optgroup label="FIREARMS">
@@ -1623,7 +1623,7 @@
     // ------------------------------------------------------------------
     // 5b. MODEL LIBRARY (ready-made GLB files in the library/ folder)
     // ------------------------------------------------------------------
-    const PACK_TAGS = { city: 'city', medieval: 'medieval', weapons: 'weapon', ruins: 'ruins', fences: 'fences' };
+    const PACK_TAGS = { city: 'city', medieval: 'medieval', weapons: 'weapon', ruins: 'ruins', fences: 'fences', wood: 'wood', atv: 'vehicle' };
     const libItems = [];
     const libModels = new Map(); // id -> loaded scene
     const libTextures = new Map();
