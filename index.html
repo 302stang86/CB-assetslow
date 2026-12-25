@@ -560,6 +560,8 @@
       carry_handle: 0xa855f7,
       seat_driver: 0x22d3ee,
       seat_passenger: 0xf472b6,
+      headlight: 0xfff3c4,
+      exhaust_tip: 0x9ca3af,
       mount_point: 0xfacc15,
     };
 
@@ -1432,17 +1434,19 @@
         arch('front_fender_' + sd, FZ, 2.5);
         arch('rear_fender_' + sd, RZ, 2.3);
         box('front_fender_brace_' + sd, 0.08, 0.1, 0.5, R, [sx * (HX - 0.17), 0.60, FZ - 0.02]);
-        // Headlights, black surrounds
-        box('headlight_housing_' + sd, 0.17, 0.14, 0.06, K, [sx * 0.21, 0.67, -0.995]);
-        addPart(assetGroup, 'headlight_lens_' + sd, new THREE.SphereGeometry(0.058, 16, 10), quadLampMat, [sx * 0.21, 0.67, -1.03]);
       }
+      // One centred headlight above the grille, in a black surround
+      box('headlight_housing', 0.26, 0.13, 0.06, K, [0, 0.70, -0.995]);
+      addPart(assetGroup, 'headlight_lens', new THREE.SphereGeometry(0.07, 18, 12), quadLampMat, [0, 0.70, -1.03]);
       // Rear body: a cowl under the seat and deck plates that close the gap between seat and rear fenders.
       addPart(assetGroup, 'rear_cowl', new THREE.BoxGeometry(0.52, 0.22, 0.78), R, [0, 0.66, 0.78]);
       for (const [sx, sd] of [[-1, 'l'], [1, 'r']]) {
         addPart(assetGroup, 'rear_deck_' + sd, new THREE.BoxGeometry(0.24, 0.05, 0.86), R, [sx * 0.34, 0.66, 0.74]);
         addPart(assetGroup, 'rear_side_' + sd, new THREE.BoxGeometry(0.05, 0.2, 0.8), R, [sx * 0.27, 0.54, 0.76]);
       }
-      box('tail_light', 0.30, 0.05, 0.03, quadTailMat, [0, 0.74, 1.17]);
+      // Two rear lenses (the game brightens them while braking) and a small exhaust tip on the muffler
+      for (const [sx, sd] of [[-1, 'l'], [1, 'r']]) box('tail_lens_' + sd, 0.11, 0.05, 0.03, quadTailMat, [sx * 0.15, 0.74, 1.15]);
+      addPart(assetGroup, 'tailpipe', new THREE.CylinderGeometry(0.04, 0.04, 0.07, 14), K, [0.34, 0.42, 1.0], [Math.PI / 2, 0, 0]);
       box('rear_panel', 0.46, 0.17, 0.10, R, [0, 0.70, 1.08]);
 
       // ---- Seats and passenger grab handle ----
@@ -1450,7 +1454,7 @@
       box('seat_base', 0.34, 0.06, 0.6, K, [0, 0.74, 0.12]);
       if (p.seats === 'two') {
         addPart(assetGroup, 'seat_passenger', new THREE.BoxGeometry(0.38, 0.12, 0.44), quadSeatMat, [0, 0.89, 0.58], [-0.05, 0, 0]);
-        addPart(assetGroup, 'seat_backrest', new THREE.BoxGeometry(0.36, 0.2, 0.06), quadSeatMat, [0, 1.01, 0.86], [-0.18, 0, 0]);
+        addPart(assetGroup, 'seat_backrest', new THREE.BoxGeometry(0.36, 0.2, 0.06), quadSeatMat, [0, 1.01, 0.86], [0.18, 0, 0]);
         addPart(assetGroup, 'grab_handle', new THREE.TorusGeometry(0.17, 0.016, 8, 20, Math.PI), K, [0, 0.99, 0.30], [0, Math.PI, 0]);
         for (const [sx, sd] of [[-1, 'l'], [1, 'r']]) box('passenger_footpeg_' + sd, 0.12, 0.025, 0.07, K, [sx * 0.43, 0.36, 0.55]);
       } else {
@@ -1497,8 +1501,10 @@
       // ---- Seat markers (empty nodes, exported with the model) and sockets for the preview ----
       const mk = (n, x, y, z) => { const o = new THREE.Object3D(); o.name = n; o.position.set(x, y, z); assetGroup.add(o); };
       mk('Seat_Driver', 0, 0.90, 0.10);
+      mk('Headlight', 0, 0.70, -1.06);
+      mk('Exhaust_Tip', 0.34, 0.42, 1.04);
       if (p.seats === 'two') mk('Seat_Passenger', 0, 0.96, 0.58);
-      state.currentSockets = { seat_driver: [0, 0.90, 0.10], mount_point: [-0.85, 0.05, 0.0] };
+      state.currentSockets = { seat_driver: [0, 0.90, 0.10], mount_point: [-0.85, 0.05, 0.0], headlight: [0, 0.70, -1.06], exhaust_tip: [0.34, 0.42, 1.04] };
       if (p.seats === 'two') state.currentSockets.seat_passenger = [0, 0.96, 0.58];
     }
 
