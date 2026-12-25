@@ -222,6 +222,9 @@
             <option value="locker">Industrial Metal Locker</option>
             <option value="crate">Ammo Crate / Footlocker</option>
           </optgroup>
+          <optgroup label="VEHICLES">
+            <option value="quad_bike">Quad Bike (drivable, 2 seats)</option>
+          </optgroup>
           <optgroup label="GAME: OUTER WORLD ITEMS">
             <option value="aether_bore">Aether Bore (mining device)</option>
             <option value="bat">Bat</option>
@@ -531,6 +534,7 @@
     import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
     // ------------------------------------------------------------------
     // 1. PRESET & SWATCH DEFINITIONS
@@ -554,6 +558,9 @@
       door_hinge:   0x10b981,
       ammo_feed:    0xeab308,
       carry_handle: 0xa855f7,
+      seat_driver: 0x22d3ee,
+      seat_passenger: 0xf472b6,
+      mount_point: 0xfacc15,
     };
 
     const ASSET_CONFIGS = {
@@ -591,6 +598,19 @@
           { key: 'chute',   label: 'Ammo Chute',     options: [['on','Attached'], ['off','Detached']] },
         ],
         defaults: { barrels: '6', chute: 'on' }
+      },
+      quad_bike: {
+        name: 'Quad Bike (drivable, 2 seats)',
+        category: 'vehicle',
+        pivot: 'base_center',
+        tags: ['vehicle', 'godot_vehicle_body', 'two_seat', 'steerable'],
+        controls: [
+          { key: 'color',  label: 'Body Color',  options: [['crimson','Crimson Red'], ['olive','Olive Drab'], ['sand','Desert Sand'], ['blue','Field Blue'], ['orange','Rescue Orange'], ['white','Bone White']] },
+          { key: 'racks',  label: 'Cargo Racks', options: [['both','Front and Rear'], ['front','Front Only'], ['none','None']] },
+          { key: 'seats',  label: 'Seating',     options: [['two','Driver + Passenger'], ['one','Driver Only']] },
+          { key: 'bumper', label: 'Brush Guard', options: [['on','Fitted'], ['off','Removed']] },
+        ],
+        defaults: { color: 'crimson', racks: 'both', seats: 'two', bumper: 'on' }
       },
       knife: {
         name: 'Combat Knife',
@@ -1059,6 +1079,7 @@
       else if (id === 'shovel') buildShovel();
       else if (id === 'axe') buildAxe();
       else if (id === 'sledge') buildSledge();
+      else if (id === 'quad_bike') buildQuadBike(p);
       else if (id === 'locker') buildLocker(p);
       else if (id === 'crate') buildCrate(p);
       else if (id === 'aether_bore') buildAetherBore(p);
@@ -1284,6 +1305,195 @@
       state.currentSockets = {
         door_hinge: [-w/2 + 0.015, h/2, d/2],
       };
+    }
+
+
+    // ------------------------------------------------------------------
+    // QUAD BIKE: drivable ATV for Godot VehicleBody3D.
+    // Metres, +Y up, front of the bike toward -Z (Godot forward), axle hubs at the wheel centres.
+    // Export node names: wheel_fl / wheel_fr / wheel_rl / wheel_rr (origin on the hub),
+    // handlebar_pivot (origin on the steering stem), Seat_Driver / Seat_Passenger (empty markers), body parts at the root.
+    // ------------------------------------------------------------------
+    const QUAD_COLORS = { crimson: 0x9e1418, olive: 0x4d5a34, sand: 0xb59a68, blue: 0x2a4d7a, orange: 0xd9622b, white: 0xd8d6ce };
+    const quadRedMat = new THREE.MeshPhysicalMaterial({ color: 0x9e1418, roughness: 0.34, metalness: 0.12, clearcoat: 1.0, clearcoatRoughness: 0.12, envMapIntensity: 1.1, side: THREE.DoubleSide });
+    const quadBlackMat = new THREE.MeshStandardMaterial({ color: 0x1c1f24, roughness: 0.62, metalness: 0.45, envMapIntensity: 0.8 });
+    const quadPlasticMat = new THREE.MeshStandardMaterial({ color: 0x15171b, roughness: 0.85, metalness: 0.05 });
+    const quadTireMat = new THREE.MeshStandardMaterial({ color: 0x131313, roughness: 0.96, metalness: 0 });
+    const quadSeatMat = new THREE.MeshStandardMaterial({ color: 0x0f1114, roughness: 0.9, metalness: 0, envMapIntensity: 0.5 });
+    const quadLampMat = new THREE.MeshStandardMaterial({ color: 0xf3f1e6, emissive: 0xfff3c4, emissiveIntensity: 0.6, roughness: 0.1, metalness: 0.2 });
+    const quadTailMat = new THREE.MeshStandardMaterial({ color: 0xc41a1a, emissive: 0xff2a2a, emissiveIntensity: 0.5, roughness: 0.3, metalness: 0 });
+
+    function quadTube(parent, name, a, b, r, mat, seg = 10) {
+      const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b);
+      const len = A.distanceTo(B);
+      const m = addPart(parent, name, new THREE.CylinderGeometry(r, r, len, seg), mat, [(a[0]+b[0])/2, (a[1]+b[1])/2, (a[2]+b[2])/2]);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize());
+      m.userData.base.quat.copy(m.quaternion);
+      return m;
+    }
+
+    function buildQuadWheel(name, hub) {
+      const g = new THREE.Group();
+      g.name = name;
+      g.position.set(...hub);
+      assetGroup.add(g);
+      // Tire profile (radius, width) turned around Y, then laid on its side so the axle runs along X.
+      const prof = [[0.19,-0.105],[0.265,-0.105],[0.292,-0.085],[0.305,-0.045],[0.31,0],[0.305,0.045],[0.292,0.085],[0.265,0.105],[0.19,0.105]].map(([r, y]) => new THREE.Vector2(r, y));
+      const tire = addPart(g, name + '_tire', new THREE.LatheGeometry(prof, 36), quadTireMat, [0, 0, 0], [0, 0, Math.PI / 2]);
+      // Knobby tread: one merged part of blocks around the tire.
+      const blocks = [];
+      const N = 22;
+      for (let i = 0; i < N; i++) {
+        const a = (i / N) * Math.PI * 2;
+        for (const side of [-1, 1]) {
+          const b = new THREE.BoxGeometry(0.06, 0.02, 0.055);
+          const m4 = new THREE.Matrix4();
+          // A block sits on the tread and leans toward the shoulder, and rows are offset like real ATV lugs.
+          const ang = a + (side > 0 ? Math.PI / N : 0);
+          const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(ang, 0, side * 0.2));
+          const pos = new THREE.Vector3(side * 0.05, Math.cos(ang) * 0.312, Math.sin(ang) * 0.312);
+          m4.compose(pos, q, new THREE.Vector3(1, 1, 1));
+          b.applyMatrix4(m4);
+          blocks.push(b);
+        }
+      }
+      const tread = new THREE.Mesh(mergeGeometries(blocks), quadTireMat);
+      tread.name = name + '_tread';
+      tread.castShadow = true; tread.receiveShadow = true;
+      tread.userData.base = { pos: tread.position.clone(), quat: tread.quaternion.clone(), scale: new THREE.Vector3(1, 1, 1) };
+      applyEdit(tread, getEdits()[tread.name]);
+      g.add(tread);
+      state.currentParts.push(tread.name);
+      // Rim: dark barrel, red beadlock ring, hub and five spokes.
+      addPart(g, name + '_rim', new THREE.CylinderGeometry(0.19, 0.19, 0.16, 28), quadBlackMat, [0, 0, 0], [0, 0, Math.PI / 2]);
+      addPart(g, name + '_beadlock', new THREE.TorusGeometry(0.178, 0.011, 8, 36), quadRedMat, [hub[0] < 0 ? -0.083 : 0.083, 0, 0], [0, Math.PI / 2, 0]);
+      addPart(g, name + '_hub', new THREE.CylinderGeometry(0.05, 0.05, 0.19, 18), quadBlackMat, [0, 0, 0], [0, 0, Math.PI / 2]);
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2;
+        const sx = hub[0] < 0 ? -0.07 : 0.07;
+        const sp = addPart(g, `${name}_spoke_${i}`, new THREE.BoxGeometry(0.022, 0.15, 0.04), quadBlackMat, [sx, Math.cos(a) * 0.115, Math.sin(a) * 0.115]);
+        sp.rotation.x = a; sp.userData.base.quat.copy(sp.quaternion);
+      }
+      return g;
+    }
+
+    function buildQuadBike(p) {
+      quadRedMat.color.setHex(QUAD_COLORS[p.color] || QUAD_COLORS.crimson);
+      const R = quadRedMat, K = quadBlackMat, P = quadPlasticMat;
+      const box = (n, w, h, d, mat, pos, rot) => addPart(assetGroup, n, new THREE.BoxGeometry(w, h, d), mat, pos, rot);
+      const FZ = -0.65, RZ = 0.62, HY = 0.31, HX = 0.55;
+
+      // ---- Wheels (separate groups, origin at the hub) ----
+      buildQuadWheel('wheel_fl', [-HX, HY, FZ]);
+      buildQuadWheel('wheel_fr', [ HX, HY, FZ]);
+      buildQuadWheel('wheel_rl', [-HX, HY, RZ]);
+      buildQuadWheel('wheel_rr', [ HX, HY, RZ]);
+
+      // ---- Frame, engine, drivetrain ----
+      box('frame_rail_l', 0.06, 0.08, 1.45, K, [-0.2, 0.34, -0.02]);
+      box('frame_rail_r', 0.06, 0.08, 1.45, K, [ 0.2, 0.34, -0.02]);
+      box('engine_block', 0.40, 0.30, 0.46, K, [0, 0.47, 0.08]);
+      addPart(assetGroup, 'engine_cover', new THREE.CylinderGeometry(0.11, 0.11, 0.30, 20), K, [0.0, 0.56, 0.0], [0, 0, Math.PI / 2]);
+      addPart(assetGroup, 'rear_axle', new THREE.CylinderGeometry(0.035, 0.035, 1.0, 14), K, [0, HY, RZ], [0, 0, Math.PI / 2]);
+      addPart(assetGroup, 'rear_diff', new THREE.SphereGeometry(0.1, 16, 10), K, [0, HY, RZ]);
+      addPart(assetGroup, 'exhaust_pipe', new THREE.CylinderGeometry(0.035, 0.035, 0.75, 14), K, [0.33, 0.38, 0.38], [Math.PI / 2, 0, 0]);
+      addPart(assetGroup, 'muffler', new THREE.CylinderGeometry(0.065, 0.065, 0.34, 18), K, [0.34, 0.42, 0.82], [Math.PI / 2, 0, 0]);
+      // Front wishbones and rear trailing arms
+      for (const [sx, sd] of [[-1, 'l'], [1, 'r']]) {
+        quadTube(assetGroup, 'a_arm_upper_f' + sd, [sx * 0.2, 0.5, FZ], [sx * (HX - 0.12), 0.5, FZ], 0.016, K);
+        quadTube(assetGroup, 'a_arm_lower_f' + sd, [sx * 0.2, 0.26, FZ + 0.05], [sx * (HX - 0.1), 0.26, FZ], 0.02, K);
+        quadTube(assetGroup, 'trail_arm_' + sd, [sx * 0.22, 0.30, 0.15], [sx * (HX - 0.12), HY, RZ], 0.025, K);
+        // Shocks: black body, red spring
+        const top = [sx * (HX - 0.15), 0.72, FZ + 0.02], bot = [sx * (HX - 0.12), 0.27, FZ];
+        quadTube(assetGroup, 'shock_f' + sd, bot, top, 0.018, K, 10);
+        quadTube(assetGroup, 'spring_f' + sd, [bot[0], bot[1] + 0.08, bot[2]], [top[0], top[1] - 0.06, top[2]], 0.03, R, 12);
+        const rtop = [sx * (HX - 0.17), 0.70, RZ - 0.05], rbot = [sx * (HX - 0.12), 0.30, RZ];
+        quadTube(assetGroup, 'shock_r' + sd, rbot, rtop, 0.018, K, 10);
+        quadTube(assetGroup, 'spring_r' + sd, [rbot[0], rbot[1] + 0.08, rbot[2]], [rtop[0], rtop[1] - 0.06, rtop[2]], 0.03, R, 12);
+        // Footboards with a tread strip and a side panel
+        box('footboard_' + sd, 0.30, 0.035, 0.85, K, [sx * 0.40, 0.30, 0.02]);
+        box('footboard_lip_' + sd, 0.03, 0.07, 0.85, K, [sx * 0.55, 0.325, 0.02]);
+        box('side_panel_' + sd, 0.05, 0.22, 0.72, R, [sx * 0.27, 0.46, 0.05]);
+      }
+
+      // ---- Red bodywork ----
+      addPart(assetGroup, 'nose_cowl', new THREE.BoxGeometry(0.58, 0.30, 0.62), R, [0, 0.60, -0.68]);
+      addPart(assetGroup, 'hood', new THREE.BoxGeometry(0.52, 0.12, 0.62), R, [0, 0.79, -0.52], [0.08, 0, 0]);
+      addPart(assetGroup, 'fuel_tank_cover', new THREE.BoxGeometry(0.50, 0.20, 0.38), R, [0, 0.76, -0.14]);
+      box('grille', 0.30, 0.16, 0.03, P, [0, 0.58, -1.0]);
+      for (let i = 0; i < 4; i++) box('grille_slat_' + i, 0.28, 0.012, 0.035, K, [0, 0.52 + i * 0.04, -1.01]);
+      for (const [sx, sd] of [[-1, 'l'], [1, 'r']]) {
+        // Fenders are arched shells that wrap over each wheel.
+        const arch = (n, z, len) => {
+          const g = new THREE.CylinderGeometry(0.352, 0.352, 0.27, 28, 1, true, Math.PI / 2 - len / 2, len);
+          g.rotateZ(Math.PI / 2);
+          addPart(assetGroup, n, g, R, [sx * (HX + 0.01), HY, z]);
+        };
+        arch('front_fender_' + sd, FZ, 2.5);
+        arch('rear_fender_' + sd, RZ, 2.3);
+        box('front_fender_brace_' + sd, 0.08, 0.1, 0.5, R, [sx * (HX - 0.17), 0.60, FZ - 0.02]);
+        // Headlights, black surrounds
+        box('headlight_housing_' + sd, 0.17, 0.14, 0.06, K, [sx * 0.21, 0.67, -0.995]);
+        addPart(assetGroup, 'headlight_lens_' + sd, new THREE.SphereGeometry(0.058, 16, 10), quadLampMat, [sx * 0.21, 0.67, -1.03]);
+      }
+      box('tail_light', 0.30, 0.05, 0.03, quadTailMat, [0, 0.74, 1.17]);
+      box('rear_panel', 0.46, 0.17, 0.10, R, [0, 0.70, 1.08]);
+
+      // ---- Seats and passenger grab handle ----
+      addPart(assetGroup, 'seat_driver', new THREE.BoxGeometry(0.40, 0.11, 0.52), quadSeatMat, [0, 0.83, 0.10]);
+      box('seat_base', 0.34, 0.06, 0.6, K, [0, 0.74, 0.12]);
+      if (p.seats === 'two') {
+        addPart(assetGroup, 'seat_passenger', new THREE.BoxGeometry(0.38, 0.12, 0.44), quadSeatMat, [0, 0.89, 0.58], [-0.05, 0, 0]);
+        addPart(assetGroup, 'seat_backrest', new THREE.BoxGeometry(0.36, 0.2, 0.06), quadSeatMat, [0, 1.01, 0.86], [-0.18, 0, 0]);
+        addPart(assetGroup, 'grab_handle', new THREE.TorusGeometry(0.17, 0.016, 8, 20, Math.PI), K, [0, 0.99, 0.30], [0, Math.PI, 0]);
+        for (const [sx, sd] of [[-1, 'l'], [1, 'r']]) box('passenger_footpeg_' + sd, 0.12, 0.025, 0.07, K, [sx * 0.43, 0.36, 0.55]);
+      } else {
+        box('seat_rear_deck', 0.46, 0.05, 0.5, R, [0, 0.84, 0.58]);
+      }
+
+      // ---- Racks and brush guard (black tube) ----
+      const rack = (tag, zc, hw, hd, y) => {
+        const x0 = -hw, x1 = hw, z0 = zc - hd, z1 = zc + hd;
+        quadTube(assetGroup, tag + '_rail_l', [x0, y, z0], [x0, y, z1], 0.014, K);
+        quadTube(assetGroup, tag + '_rail_r', [x1, y, z0], [x1, y, z1], 0.014, K);
+        quadTube(assetGroup, tag + '_rail_f', [x0, y, z0], [x1, y, z0], 0.014, K);
+        quadTube(assetGroup, tag + '_rail_b', [x0, y, z1], [x1, y, z1], 0.014, K);
+        for (let i = 1; i <= 4; i++) quadTube(assetGroup, `${tag}_slat_${i}`, [x0 + (x1 - x0) * i / 5, y, z0], [x0 + (x1 - x0) * i / 5, y, z1], 0.009, K, 8);
+        quadTube(assetGroup, tag + '_post_l', [x0, y, zc], [x0, y - 0.1, zc], 0.012, K, 8);
+        quadTube(assetGroup, tag + '_post_r', [x1, y, zc], [x1, y - 0.1, zc], 0.012, K, 8);
+      };
+      if (p.racks === 'both' || p.racks === 'front') rack('rack_front', -0.62, 0.26, 0.24, 0.93);
+      if ((p.racks === 'both') && p.seats === 'two') rack('rack_rear', 1.08, 0.24, 0.16, 0.90);
+      else if (p.racks === 'both') rack('rack_rear', 0.85, 0.26, 0.28, 0.92);
+      if (p.bumper === 'on') {
+        quadTube(assetGroup, 'brush_guard_top', [-0.30, 0.52, -1.1], [0.30, 0.52, -1.1], 0.022, K, 12);
+        quadTube(assetGroup, 'brush_guard_low', [-0.30, 0.36, -1.08], [0.30, 0.36, -1.08], 0.022, K, 12);
+        for (const sx of [-0.30, 0, 0.30]) quadTube(assetGroup, 'brush_guard_bar_' + sx, [sx, 0.36, -1.08], [sx, 0.52, -1.1], 0.018, K, 10);
+        for (const sx of [-0.30, 0.30]) quadTube(assetGroup, 'brush_guard_arm_' + sx, [sx, 0.44, -1.09], [sx * 0.6, 0.44, -0.85], 0.02, K, 10);
+      }
+
+      // ---- Handlebar assembly: a pivot at the steering stem so it can turn with the front wheels ----
+      const hp = new THREE.Group();
+      hp.name = 'handlebar_pivot';
+      hp.position.set(0, 0.84, -0.34);
+      assetGroup.add(hp);
+      const hpart = (n, geo, mat, pos, rot) => addPart(hp, n, geo, mat, pos, rot);
+      hpart('steering_stem', new THREE.CylinderGeometry(0.028, 0.034, 0.34, 14), K, [0, 0.06, 0.04], [-0.35, 0, 0]);
+      hpart('handlebar', new THREE.CylinderGeometry(0.014, 0.014, 0.78, 12), K, [0, 0.24, 0.10], [0, 0, Math.PI / 2]);
+      hpart('handlebar_clamp', new THREE.BoxGeometry(0.1, 0.05, 0.07), K, [0, 0.22, 0.09]);
+      for (const [sx, sd] of [[-1, 'l'], [1, 'r']]) {
+        hpart('grip_' + sd, new THREE.CylinderGeometry(0.021, 0.021, 0.12, 14), P, [sx * 0.34, 0.24, 0.10], [0, 0, Math.PI / 2]);
+        hpart('handguard_' + sd, new THREE.BoxGeometry(0.04, 0.13, 0.24), R, [sx * 0.37, 0.27, 0.0]);
+        hpart('brake_lever_' + sd, new THREE.BoxGeometry(0.012, 0.012, 0.13), K, [sx * 0.30, 0.235, 0.0]);
+      }
+      hpart('instrument_pod', new THREE.BoxGeometry(0.16, 0.06, 0.1), P, [0, 0.20, -0.06]);
+
+      // ---- Seat markers (empty nodes, exported with the model) and sockets for the preview ----
+      const mk = (n, x, y, z) => { const o = new THREE.Object3D(); o.name = n; o.position.set(x, y, z); assetGroup.add(o); };
+      mk('Seat_Driver', 0, 0.90, 0.10);
+      if (p.seats === 'two') mk('Seat_Passenger', 0, 0.96, 0.58);
+      state.currentSockets = { seat_driver: [0, 0.90, 0.10], mount_point: [-0.85, 0.05, 0.0] };
+      if (p.seats === 'two') state.currentSockets.seat_passenger = [0, 0.96, 0.58];
     }
 
     function buildCrate(p) {
