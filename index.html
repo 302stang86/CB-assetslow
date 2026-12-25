@@ -1436,6 +1436,12 @@
         box('headlight_housing_' + sd, 0.17, 0.14, 0.06, K, [sx * 0.21, 0.67, -0.995]);
         addPart(assetGroup, 'headlight_lens_' + sd, new THREE.SphereGeometry(0.058, 16, 10), quadLampMat, [sx * 0.21, 0.67, -1.03]);
       }
+      // Rear body: a cowl under the seat and deck plates that close the gap between seat and rear fenders.
+      addPart(assetGroup, 'rear_cowl', new THREE.BoxGeometry(0.52, 0.22, 0.78), R, [0, 0.66, 0.78]);
+      for (const [sx, sd] of [[-1, 'l'], [1, 'r']]) {
+        addPart(assetGroup, 'rear_deck_' + sd, new THREE.BoxGeometry(0.24, 0.05, 0.86), R, [sx * 0.34, 0.66, 0.74]);
+        addPart(assetGroup, 'rear_side_' + sd, new THREE.BoxGeometry(0.05, 0.2, 0.8), R, [sx * 0.27, 0.54, 0.76]);
+      }
       box('tail_light', 0.30, 0.05, 0.03, quadTailMat, [0, 0.74, 1.17]);
       box('rear_panel', 0.46, 0.17, 0.10, R, [0, 0.70, 1.08]);
 
