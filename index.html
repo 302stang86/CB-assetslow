@@ -610,7 +610,7 @@
         pivot: 'base_center',
         tags: ['prop', 'cemetery', 'static'],
         controls: [
-          { key: 'piece', label: 'Piece', options: [['old_slab','Old upright slab'], ['old_arch','Old arched stone'], ['old_cross','Old stone cross'], ['old_low','Old low marker'], ['old_cracked','Old cracked slab'], ['old_fallen','Old fallen marker'], ['fresh_arch','Fresh arched stone'], ['fresh_slab','Fresh rectangular stone'], ['mound','Fresh grave mound'], ['mausoleum','Community mausoleum'], ['bench','Memorial bench'], ['fence_panel','Cemetery fence panel (20 ft)'], ['gate_leaf','Cemetery gate leaf'], ['fence_pillar','Cemetery stone pillar']] },
+          { key: 'piece', label: 'Piece', options: [['old_slab','Old upright slab'], ['old_arch','Old arched stone'], ['old_cross','Old stone cross'], ['old_low','Old low marker'], ['old_cracked','Old cracked slab'], ['old_fallen','Old fallen marker'], ['fresh_arch','Fresh arched stone'], ['fresh_slab','Fresh rectangular stone'], ['mound','Fresh grave mound'], ['mausoleum','Community mausoleum'], ['bench','Memorial bench'], ['fence_panel','Cemetery fence panel (20 ft)'], ['gate_leaf','Cemetery gate leaf'], ['fence_pillar','Cemetery stone pillar'], ['tribute_flowers','Memorial flowers'], ['tribute_pot','Memorial flower pot'], ['tribute_lantern','Memorial lantern (unlit)']] },
           { key: 'variant', label: 'Variant', options: [['a','A'], ['b','B'], ['c','C']] },
         ],
         defaults: { piece: 'old_slab', variant: 'a' }
@@ -1413,11 +1413,76 @@
       addPart(assetGroup, 'pillar_cap', cone, cap, [0, 1.54, 0]);
     }
 
+
+    // Small memorial tributes: a bunch of flowers, a clay pot of flowers, an unlit lantern. Height 0.2 to 0.35 m, origin on the ground.
+    function cemFlowerHead(cx, cy, cz, r, petals, tilt) {
+      const out = [];
+      for (let i = 0; i < petals; i++) {
+        const a = (i / petals) * Math.PI * 2;
+        const pe = new THREE.SphereGeometry(r * 0.55, 8, 6); pe.scale(1, 0.35, 0.55);
+        pe.rotateY(-a); pe.translate(Math.cos(a) * r * 0.75, 0, Math.sin(a) * r * 0.75);
+        pe.rotateX(tilt); pe.translate(cx, cy, cz); out.push(pe);
+      }
+      return out;
+    }
+    function cemFlowerSet(parent, count, baseY, spread, seed, hMin, hMax, tag) {
+      const rnd = cemRng(seed), stems = [], heads = {};
+      const cols = [0xe9dfa4, 0xd9a6a0, 0xe8e6de, 0xc9a24a];
+      cols.forEach((c, i) => heads[i] = []);
+      const centers = [];
+      for (let i = 0; i < count; i++) {
+        const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * spread, hh = hMin + rnd() * (hMax - hMin);
+        const lean = 0.18 + rnd() * 0.15, x = Math.cos(a) * rr, z = Math.sin(a) * rr;
+        const st = new THREE.CylinderGeometry(0.004, 0.005, hh, 6); st.translate(0, hh / 2, 0);
+        st.rotateZ(-Math.cos(a) * lean); st.rotateX(Math.sin(a) * lean); st.translate(x * 0.4, baseY, z * 0.4);
+        st.deleteAttribute('uv'); stems.push(st);
+        const tx = x * 0.4 + Math.cos(a) * Math.sin(lean) * hh, tz = z * 0.4 + Math.sin(a) * Math.sin(lean) * hh, ty = baseY + Math.cos(lean) * hh;
+        const ci = Math.floor(rnd() * cols.length);
+        cemFlowerHead(tx, ty, tz, 0.026 + rnd() * 0.012, 7, 0.25).forEach(g => { g.deleteAttribute('uv'); heads[ci].push(g); });
+        const ce = new THREE.SphereGeometry(0.011, 8, 6); ce.translate(tx, ty + 0.006, tz); ce.deleteAttribute('uv'); centers.push(ce);
+      }
+      addPart(parent, tag + '_stems', mergeGeometries(stems), cemMat('tribute_stem', 0x4d6a3c), [0, 0, 0]);
+      cols.forEach((c, i) => { if (heads[i].length) addPart(parent, tag + '_petals_' + i, mergeGeometries(heads[i]), cemMat('tribute_petal_' + i, c, 0.9), [0, 0, 0]); });
+      addPart(parent, tag + '_centres', mergeGeometries(centers), cemMat('tribute_centre', 0xb4863a), [0, 0, 0]);
+    }
+    function cemFlowers() {
+      const g = new THREE.Group(); g.name = 'bunch'; g.rotation.z = 1.25; g.position.y = 0.045; assetGroup.add(g);
+      cemFlowerSet(g, 9, 0.09, 0.07, 7, 0.16, 0.26, 'bunch');
+      const w = new THREE.ConeGeometry(0.075, 0.16, 12, 1, true); w.rotateX(Math.PI); w.translate(0, 0.08, 0); w.type = 'PlainCone';
+      const wm = cemMat('tribute_paper', 0xd8d0bb); wm.side = THREE.DoubleSide;
+      addPart(g, 'wrap', w, wm, [0, 0, 0]);
+      const tie = new THREE.TorusGeometry(0.03, 0.005, 6, 14); tie.rotateX(Math.PI / 2); tie.type = 'PlainTorus';
+      addPart(g, 'tie', tie, cemMat('tribute_twine', 0x8a6a45), [0, 0.1, 0]);
+    }
+    function cemPot() {
+      const prof = [[0, 0], [0.07, 0], [0.085, 0.02], [0.105, 0.19], [0.118, 0.205], [0.118, 0.225], [0.104, 0.225], [0.098, 0.21], [0, 0.2]].map(q => new THREE.Vector2(q[0], q[1]));
+      const g = new THREE.LatheGeometry(prof, 24); g.type = 'PlainLathe';
+      addPart(assetGroup, 'pot', g, cemMat('tribute_clay', 0x9a5f3f, 0.95), [0, 0, 0]);
+      addPart(assetGroup, 'soil', new THREE.CylinderGeometry(0.095, 0.095, 0.01, 18), cemMat('tribute_soil', 0x4b3a2b), [0, 0.2, 0]);
+      cemFlowerSet(assetGroup, 6, 0.2, 0.05, 13, 0.12, 0.2, 'potted');
+    }
+    function cemLantern() {
+      const metal = cemMat('lantern_metal', 0x3b3f46, 0.6), glass = cemMat('lantern_glass', 0x8d9a9c, 0.35);
+      addPart(assetGroup, 'base', new THREE.BoxGeometry(0.15, 0.03, 0.15), metal, [0, 0.015, 0]);
+      addPart(assetGroup, 'glass', new THREE.BoxGeometry(0.115, 0.16, 0.115), glass, [0, 0.11, 0]);
+      for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) addPart(assetGroup, 'post', new THREE.BoxGeometry(0.012, 0.17, 0.012), metal, [sx * 0.063, 0.115, sz * 0.063]);
+      addPart(assetGroup, 'top', new THREE.BoxGeometry(0.15, 0.025, 0.15), metal, [0, 0.2, 0]);
+      const cone = new THREE.ConeGeometry(0.075, 0.05, 4); cone.rotateY(Math.PI / 4); cone.type = 'PlainCone';
+      addPart(assetGroup, 'hood', cone, metal, [0, 0.238, 0]);
+      const ring = new THREE.TorusGeometry(0.045, 0.006, 6, 18, Math.PI); ring.type = 'PlainTorus';
+      addPart(assetGroup, 'handle', ring, metal, [0, 0.262, 0]);
+      addPart(assetGroup, 'candle', new THREE.CylinderGeometry(0.025, 0.025, 0.08, 12), cemMat('lantern_candle', 0xd8d0b8), [0, 0.07, 0]);
+    }
+
     function buildCemetery(p) {
+      assetGroup.rotation.set(0, 0, 0); assetGroup.position.set(0, 0, 0); assetGroup.scale.set(1, 1, 1);
       const k = p.piece || 'old_slab', v = p.variant || 'a';
       if (k === 'mound') cemMound(v);
       else if (k === 'mausoleum') cemMausoleum(v);
       else if (k === 'bench') cemBench();
+      else if (k === 'tribute_flowers') cemFlowers();
+      else if (k === 'tribute_pot') cemPot();
+      else if (k === 'tribute_lantern') cemLantern();
       else if (k === 'fence_panel') cemFencePanel();
       else if (k === 'gate_leaf') cemGateLeaf();
       else if (k === 'fence_pillar') cemPillar();
