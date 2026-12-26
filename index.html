@@ -610,7 +610,7 @@
         pivot: 'base_center',
         tags: ['prop', 'cemetery', 'static'],
         controls: [
-          { key: 'piece', label: 'Piece', options: [['old_slab','Old upright slab'], ['old_arch','Old arched stone'], ['old_cross','Old stone cross'], ['old_low','Old low marker'], ['old_cracked','Old cracked slab'], ['old_fallen','Old fallen marker'], ['fresh_arch','Fresh arched stone'], ['fresh_slab','Fresh rectangular stone'], ['mound','Fresh grave mound'], ['mausoleum','Community mausoleum'], ['bench','Memorial bench']] },
+          { key: 'piece', label: 'Piece', options: [['old_slab','Old upright slab'], ['old_arch','Old arched stone'], ['old_cross','Old stone cross'], ['old_low','Old low marker'], ['old_cracked','Old cracked slab'], ['old_fallen','Old fallen marker'], ['fresh_arch','Fresh arched stone'], ['fresh_slab','Fresh rectangular stone'], ['mound','Fresh grave mound'], ['mausoleum','Community mausoleum'], ['bench','Memorial bench'], ['fence_panel','Cemetery fence panel (20 ft)'], ['gate_leaf','Cemetery gate leaf'], ['fence_pillar','Cemetery stone pillar']] },
           { key: 'variant', label: 'Variant', options: [['a','A'], ['b','B'], ['c','C']] },
         ],
         defaults: { piece: 'old_slab', variant: 'a' }
@@ -1383,11 +1383,44 @@
       for (let i = 0; i < 2; i++) { const b = addPart(assetGroup, 'back_' + i, plainBox(L - 0.2, 0.03, 0.11), wood, [0, 0.62 + i * 0.14, -sd / 2 - 0.03 - i * 0.015]); b.rotation.x = -0.12; }
     }
 
+
+    // Fence pieces for the cemetery: charcoal bars between rails (one mesh per module), stone-capped pillar, one gate leaf.
+    function cemBars(width, height, withFrame) {
+      const metal = cemMat('cemetery_fence_metal', CEM.metal, 0.6), parts = [];
+      const bw = 0.022, step = 0.12;
+      const n = Math.max(2, Math.round((width - 0.12) / step));
+      const gap = (width - 0.12) / n;
+      for (let i = 0; i <= n; i++) {
+        const x = -width / 2 + 0.06 + i * gap;
+        const bar = new THREE.BoxGeometry(bw, height - 0.06, bw); bar.translate(x, 0.06 + (height - 0.06) / 2, 0); parts.push(bar);
+        const tip = new THREE.BoxGeometry(0.038, 0.05, 0.038); tip.translate(x, height + 0.025 - 0.0, 0); parts.push(tip);
+        const tip2 = new THREE.BoxGeometry(0.026, 0.035, 0.026); tip2.translate(x, height + 0.065, 0); parts.push(tip2);
+      }
+      for (const y of [0.16, height - 0.14]) { const r = new THREE.BoxGeometry(width, 0.045, 0.035); r.translate(0, y, 0); parts.push(r); }
+      const mid = new THREE.BoxGeometry(width, 0.03, 0.03); mid.translate(0, height * 0.55, 0); parts.push(mid);
+      if (withFrame) { for (const sx of [-1, 1]) { const f = new THREE.BoxGeometry(0.045, height, 0.045); f.translate(sx * (width / 2 - 0.0225), height / 2, 0); parts.push(f); } }
+      parts.forEach(g => { g.deleteAttribute('uv'); });
+      return [mergeGeometries(parts), metal];
+    }
+    function cemFencePanel() { const [g, m] = cemBars(6.096, 1.524, false); addPart(assetGroup, 'fence_panel', g, m, [0, 0, 0]); }
+    function cemGateLeaf() { const [g, m] = cemBars(1.52, 1.524, true); addPart(assetGroup, 'gate_leaf', g, m, [0.76, 0, 0]); }
+    function cemPillar() {
+      const stone = cemMat('cemetery_pillar_stone', CEM.concrete), cap = cemMat('cemetery_pillar_cap', CEM.stoneOld2);
+      addPart(assetGroup, 'pillar_foot', new THREE.BoxGeometry(0.62, 0.22, 0.62), stone, [0, 0.11, 0]);
+      addPart(assetGroup, 'pillar_shaft', new THREE.BoxGeometry(0.46, 1.1, 0.46), stone, [0, 0.77, 0]);
+      addPart(assetGroup, 'pillar_collar', new THREE.BoxGeometry(0.56, 0.1, 0.56), cap, [0, 1.37, 0]);
+      const cone = new THREE.ConeGeometry(0.34, 0.24, 4); cone.rotateY(Math.PI / 4); cone.type = 'PlainCone';
+      addPart(assetGroup, 'pillar_cap', cone, cap, [0, 1.54, 0]);
+    }
+
     function buildCemetery(p) {
       const k = p.piece || 'old_slab', v = p.variant || 'a';
       if (k === 'mound') cemMound(v);
       else if (k === 'mausoleum') cemMausoleum(v);
       else if (k === 'bench') cemBench();
+      else if (k === 'fence_panel') cemFencePanel();
+      else if (k === 'gate_leaf') cemGateLeaf();
+      else if (k === 'fence_pillar') cemPillar();
       else cemStone(k, v);
     }
 
