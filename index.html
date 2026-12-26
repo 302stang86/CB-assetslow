@@ -222,6 +222,9 @@
             <option value="locker">Industrial Metal Locker</option>
             <option value="crate">Ammo Crate / Footlocker</option>
           </optgroup>
+          <optgroup label="CEMETERY">
+            <option value="cemetery">Cemetery pieces (headstones, mound, mausoleum, bench)</option>
+          </optgroup>
           <optgroup label="VEHICLES">
             <option value="quad_bike">Quad Bike (drivable, 2 seats)</option>
           </optgroup>
@@ -600,6 +603,17 @@
           { key: 'chute',   label: 'Ammo Chute',     options: [['on','Attached'], ['off','Detached']] },
         ],
         defaults: { barrels: '6', chute: 'on' }
+      },
+      cemetery: {
+        name: 'Cemetery pieces',
+        category: 'cemetery',
+        pivot: 'base_center',
+        tags: ['prop', 'cemetery', 'static'],
+        controls: [
+          { key: 'piece', label: 'Piece', options: [['old_slab','Old upright slab'], ['old_arch','Old arched stone'], ['old_cross','Old stone cross'], ['old_low','Old low marker'], ['old_cracked','Old cracked slab'], ['old_fallen','Old fallen marker'], ['fresh_arch','Fresh arched stone'], ['fresh_slab','Fresh rectangular stone'], ['mound','Fresh grave mound'], ['mausoleum','Community mausoleum'], ['bench','Memorial bench']] },
+          { key: 'variant', label: 'Variant', options: [['a','A'], ['b','B'], ['c','C']] },
+        ],
+        defaults: { piece: 'old_slab', variant: 'a' }
       },
       quad_bike: {
         name: 'Quad Bike (drivable, 2 seats)',
@@ -1082,6 +1096,7 @@
       else if (id === 'axe') buildAxe();
       else if (id === 'sledge') buildSledge();
       else if (id === 'quad_bike') buildQuadBike(p);
+      else if (id === 'cemetery') buildCemetery(p);
       else if (id === 'locker') buildLocker(p);
       else if (id === 'crate') buildCrate(p);
       else if (id === 'aether_bore') buildAetherBore(p);
@@ -1106,6 +1121,274 @@
       placeFloor();
       renderPartList();
       reselectAfterBuild();
+    }
+
+    // ------------------------------------------------------------------
+    // CEMETERY PIECES (Test World community cemetery): headstones, grave mound, mausoleum, bench.
+    // Metres, +Y up, origin on the ground at the centre of the footprint. The inscribed face and the mausoleum door face +Z
+    // (south in the game when the node has no rotation). Flat painted colours only, material names say the role.
+    // ------------------------------------------------------------------
+    const FT3 = 0.3048;
+    const CEM = { stoneOld: 0x87939a, stoneOld2: 0x71818c, stonePale: 0xc0c9c3, stoneWarm: 0x8f8e86, freshCool: 0xa3aeb4, freshWarm: 0xaaa79d, plinth: 0x5f6b72, moss: 0x496345, plate: 0xb4bcbd, crack: 0x3a4249, concrete: 0xb9c0bf, trim: 0xd4cdbd, metal: 0x444851, wood: 0x8a6a45, floor: 0xa9afae, earthA: 0x6f563f, earthB: 0x594535, earthC: 0xa47d54 };
+    function cemMat(name, hex, rough = 0.92) {
+      const m = new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: 0.0 });
+      m.name = name;
+      return m;
+    }
+    // A box that the detail setting leaves alone (keeps triangle counts low for structural pieces)
+    function plainBox(w, h, d) { const g = new THREE.BoxGeometry(w, h, d); g.type = 'PlainBox'; return g; }
+    function bevExtrude(shape, depth, bev, seg = 3) {
+      const g = new THREE.ExtrudeGeometry(shape, { depth: Math.max(0.001, depth - bev * 2), bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: seg, curveSegments: 20 });
+      g.translate(0, 0, -(depth - bev * 2) / 2);
+      g.type = 'PlainExtrude';
+      return g;
+    }
+    function slabShape(w, h, r) {
+      const s = new THREE.Shape();
+      s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, h - r);
+      s.quadraticCurveTo(w / 2, h, w / 2 - r, h); s.lineTo(-w / 2 + r, h);
+      s.quadraticCurveTo(-w / 2, h, -w / 2, h - r); s.lineTo(-w / 2, 0);
+      return s;
+    }
+    function archShape(w, h) {
+      const s = new THREE.Shape();
+      s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, h - w / 2);
+      s.absarc(0, h - w / 2, w / 2, 0, Math.PI, false);
+      s.lineTo(-w / 2, 0);
+      return s;
+    }
+    function crossShape(w, h) {
+      const t = w * 0.34, ay = h * 0.64, ah = t * 0.95, s = new THREE.Shape();
+      s.moveTo(-t / 2, 0); s.lineTo(t / 2, 0); s.lineTo(t / 2, ay); s.lineTo(w / 2, ay); s.lineTo(w / 2, ay + ah);
+      s.lineTo(t / 2, ay + ah); s.lineTo(t / 2, h); s.lineTo(-t / 2, h); s.lineTo(-t / 2, ay + ah);
+      s.lineTo(-w / 2, ay + ah); s.lineTo(-w / 2, ay); s.lineTo(-t / 2, ay); s.lineTo(-t / 2, 0);
+      return s;
+    }
+    function cemRng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+    function cemStone(kind, v) {
+      const seed = { a: 11, b: 23, c: 37 }[v] || 11, rnd = cemRng(seed);
+      const fresh = kind.startsWith('fresh');
+      let H = 3.1, W = 2.1, D = 0.55, shape, mat;
+      const old1 = cemMat('grave_stone_old', v === 'b' ? CEM.stoneOld2 : v === 'c' ? CEM.stoneWarm : CEM.stoneOld);
+      const plMat = cemMat('grave_stone_plinth', CEM.plinth);
+      const mossMat = cemMat('grave_moss', CEM.moss, 1.0);
+      const plateMat = cemMat('grave_inscription_plate', fresh ? 0xbcc4c6 : CEM.plate);
+      const crackMat = cemMat('grave_crack', CEM.crack, 1.0);
+      if (kind === 'old_slab') { H = 3.1; W = 2.1; D = 0.55; }
+      if (kind === 'old_arch') { H = 3.0; W = 2.2; D = 0.55; }
+      if (kind === 'old_cross') { H = 3.5; W = 2.1; D = 0.6; }
+      if (kind === 'old_low') { H = 1.1; W = 2.5; D = 1.15; }
+      if (kind === 'old_cracked') { H = 2.8; W = 2.0; D = 0.6; }
+      if (kind === 'old_fallen') { H = 0.6; W = 2.3; D = 3.0; }
+      if (kind === 'fresh_arch') { H = 2.9; W = 2.1; D = 0.55; }
+      if (kind === 'fresh_slab') { H = 2.7; W = 2.1; D = 0.55; }
+      const h = H * FT3, w = W * FT3, d = D * FT3;
+      mat = fresh ? cemMat('grave_stone_fresh', kind === 'fresh_arch' ? CEM.freshCool : CEM.freshWarm) : old1;
+      const bevel = fresh ? 0.012 : 0.022;
+      const plH = 0.07, plW = w + 0.10, plD = d + 0.10;
+      const sx = (fresh ? 0 : (rnd() - 0.5) * 0.02);
+      if (kind === 'old_low') {
+        // low marker with a sloped plaque face
+        const s = new THREE.Shape();
+        s.moveTo(d / 2, 0); s.lineTo(-d / 2, 0); s.lineTo(-d / 2, h); s.lineTo(d / 2, h * 0.45); s.lineTo(d / 2, 0);
+        const g = bevExtrude(s, w, 0.02);
+        g.rotateY(-Math.PI / 2);
+        addPart(assetGroup, 'stone', g, mat, [0, 0, 0]);
+        const slope = Math.atan2(h * 0.55, d);
+        const ys = h * 0.45 + ((d / 2 - 0.02) / d) * h * 0.55 + 0.03;
+        const pl = addPart(assetGroup, 'inscription_plate', plainBox(w * 0.7, 0.008, d * 0.7), plateMat, [0, ys, 0.02]);
+        pl.rotation.x = slope;
+        const an = new THREE.Object3D(); an.name = 'inscription_anchor'; an.position.set(0, ys + 0.006, 0.02); an.rotation.x = slope - Math.PI / 2; assetGroup.add(an);
+      } else if (kind === 'old_fallen') {
+        const s = archShape(w, d);
+        const g = bevExtrude(s, h, 0.02);
+        const m = addPart(assetGroup, 'stone', g, mat, [0, h / 2 + 0.004, d / 2]);
+        m.rotation.x = -Math.PI / 2;
+        // stone lies flat with its rounded end to the north (-Z); the inscribed face looks up
+        addPart(assetGroup, 'inscription_plate', plainBox(w * 0.66, 0.008, d * 0.3), plateMat, [0, h + 0.008, d * 0.12]);
+        const an = new THREE.Object3D(); an.name = 'inscription_anchor'; an.position.set(0, h + 0.014, d * 0.12); an.rotation.x = -Math.PI / 2; assetGroup.add(an);
+        const mo = addPart(assetGroup, 'moss_a', new THREE.SphereGeometry(0.12, 12, 8), mossMat, [w * 0.3, h * 0.55, d * 0.42]); mo.scale.set(1.5, 0.35, 1.0);
+        addPart(assetGroup, 'chip', bevExtrude(slabShape(0.16, 0.12, 0.03), 0.05, 0.01), mat, [-w * 0.62, 0.03, d * 0.35]).rotation.set(-Math.PI / 2, 0, 0.6);
+      } else {
+        // plinth + upright stone
+        addPart(assetGroup, 'plinth', plainBox(plW, plH, plD), plMat, [0, plH / 2, 0]);
+        if (kind === 'old_cross') shape = crossShape(w, h - plH);
+        else if (kind === 'old_arch' || kind === 'fresh_arch') shape = archShape(w, h - plH);
+        else shape = slabShape(w, h - plH, fresh ? 0.03 : 0.09);
+        if (kind === 'old_cracked') {
+          const hh = h - plH, s = new THREE.Shape();
+          s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, hh * 0.58); s.lineTo(w * 0.34, hh * 0.64);
+          s.lineTo(w * 0.28, hh * 0.78); s.lineTo(w * 0.08, hh * 0.84); s.lineTo(-w * 0.02, hh * 0.97);
+          s.lineTo(-w / 2 + 0.07, hh); s.quadraticCurveTo(-w / 2, hh, -w / 2, hh - 0.07); s.lineTo(-w / 2, 0);
+          shape = s;
+        }
+        const st = addPart(assetGroup, 'stone', bevExtrude(shape, d, bevel), mat, [sx, plH, 0]);
+        const lean = fresh ? 0 : (rnd() - 0.5) * 2 * 0.045;
+        st.rotation.z = lean; st.rotation.x = fresh ? 0 : (rnd() - 0.5) * 0.04;
+        if (kind === 'old_cracked') {
+          const hh = h - plH;
+          const cr = addPart(assetGroup, 'crack_seam', plainBox(0.012, hh * 0.55, 0.01), crackMat, [w * 0.12, plH + hh * 0.5, d / 2 + 0.002]);
+          cr.rotation.z = -0.28;
+          addPart(assetGroup, 'chip', bevExtrude(slabShape(w * 0.34, hh * 0.2, 0.03), 0.07, 0.012), mat, [w * 0.52, 0.045, d * 0.72]).rotation.set(-Math.PI / 2, 0, 0.5);
+        }
+        const plateY = kind === 'old_cross' ? plH + (h - plH) * 0.40 : plH + (h - plH) * (kind.includes('arch') ? 0.45 : 0.52);
+        const plw = kind === 'old_cross' ? w * 0.26 : w * 0.66, plh = kind === 'old_cross' ? (h - plH) * 0.2 : (h - plH) * 0.3;
+        addPart(assetGroup, 'inscription_plate', plainBox(plw, plh, 0.008), plateMat, [sx, plateY, d / 2 + 0.002]);
+        const an = new THREE.Object3D(); an.name = 'inscription_anchor'; an.position.set(sx, plateY, d / 2 + 0.008); assetGroup.add(an);
+        if (!fresh) {
+          const n = 2 + Math.floor(rnd() * 2);
+          for (let i = 0; i < n; i++) {
+            const mo = addPart(assetGroup, 'moss_' + i, new THREE.SphereGeometry(0.1 + rnd() * 0.05, 12, 8), mossMat, [(rnd() - 0.5) * w * 0.9, plH + 0.01 + rnd() * 0.05, d / 2 - 0.02 + rnd() * 0.05]);
+            mo.scale.set(1.6, 0.4, 0.8);
+          }
+        }
+      }
+    }
+
+    function cemMound(v) {
+      const seed = { a: 5, b: 17, c: 29 }[v] || 5, rnd = cemRng(seed);
+      const W = 3 * FT3, L = 7 * FT3, H = (v === 'b' ? 1.1 : v === 'c' ? 1.25 : 1.2) * FT3;
+      const rings = 16, segs = 44, pos = [], col = [], idx = [];
+      const cA = new THREE.Color(CEM.earthA), cB = new THREE.Color(CEM.earthB), cC = new THREE.Color(CEM.earthC);
+      const ph = [rnd() * 6, rnd() * 6, rnd() * 6];
+      const noise = (x, z) => Math.sin(x * 9 + ph[0]) * Math.sin(z * 7 + ph[1]) * 0.5 + Math.sin(x * 21 + z * 13 + ph[2]) * 0.3;
+      pos.push(0, H, 0); col.push(cA.r, cA.g, cA.b);
+      for (let r = 1; r <= rings; r++) {
+        const rho = r / rings;
+        for (let s = 0; s < segs; s++) {
+          const a = (s / segs) * Math.PI * 2;
+          const cx = Math.cos(a), cz = Math.sin(a);
+          const taper = 1 - 0.28 * cz * cz * (cz > 0 ? 1.0 : 0.7);
+          const x = cx * rho * (W / 2) * taper, z = cz * rho * (L / 2);
+          const prof = Math.pow(Math.max(0, 1 - rho * rho), 1.25);
+          const n = noise(x, z);
+          let y = H * prof * (1 + 0.10 * n) + (rho >= 1 ? -0.03 : 0);
+          y += 0.008 * n * Math.min(1, rho * 3);
+          pos.push(x, y, z);
+          const t = Math.max(0, Math.min(1, 0.5 + n * 0.6));
+          const c = cB.clone().lerp(cA, t);
+          if (n > 0.55 && rho < 0.9) c.lerp(cC, 0.55);
+          col.push(c.r, c.g, c.b);
+        }
+      }
+      for (let s = 0; s < segs; s++) idx.push(0, 1 + ((s + 1) % segs), 1 + s);
+      for (let r = 1; r < rings; r++) for (let s = 0; s < segs; s++) {
+        const a = 1 + (r - 1) * segs + s, b = 1 + (r - 1) * segs + ((s + 1) % segs), c = 1 + r * segs + s, d = 1 + r * segs + ((s + 1) % segs);
+        idx.push(a, b, c, b, d, c);
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+      g.setIndex(idx); g.computeVertexNormals(); g.type = 'PlainMound';
+      const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1.0, metalness: 0 }); m.name = 'grave_earth';
+      addPart(assetGroup, 'mound', g, m, [0, 0, 0]);
+    }
+
+    function wallBoxes(parent, prefix, mat, axis, len, hgt, thick, center, openings) {
+      // Solid wall made of boxes around the openings. axis 'x' = wall runs along X, 'z' = along Z. openings: [{a, b, y0, y1}] in wall-local coordinate (0 = centre).
+      const xs = new Set([-len / 2, len / 2]);
+      openings.forEach(o => { xs.add(o.a); xs.add(o.b); });
+      const br = [...xs].sort((p, q) => p - q);
+      let n = 0;
+      for (let i = 0; i < br.length - 1; i++) {
+        const a = br[i], b = br[i + 1], mid = (a + b) / 2;
+        const covering = openings.filter(o => o.a <= mid && o.b >= mid).sort((p, q) => p.y0 - q.y0);
+        let y = 0;
+        const segs = [];
+        for (const o of covering) { if (o.y0 > y + 1e-6) segs.push([y, o.y0]); y = Math.max(y, o.y1); }
+        if (y < hgt - 1e-6) segs.push([y, hgt]);
+        for (const [y0, y1] of segs) {
+          const lw = b - a, lh = y1 - y0;
+          const px = axis === 'x' ? center[0] + mid : center[0], pz = axis === 'x' ? center[1] : center[1] + mid;
+          addPart(parent, `${prefix}_${n++}`, plainBox(axis === 'x' ? lw : thick, lh, axis === 'x' ? thick : lw), mat, [px, (y0 + y1) / 2, pz]);
+        }
+      }
+    }
+
+    function cemMausoleum(v) {
+      const W = 14 * FT3, D = 16 * FT3, Hw = 9 * FT3, t = 0.25;
+      const stone = cemMat('mausoleum_stone', v === 'b' ? 0xb4bdbd : 0xb9c0bf), trim = cemMat('mausoleum_trim', CEM.trim), metal = cemMat('mausoleum_metal', CEM.metal, 0.6);
+      const floorM = cemMat('mausoleum_floor', CEM.floor), roofM = cemMat('mausoleum_roof', 0x8f98a0), plaqueM = cemMat('mausoleum_plaque', 0xa7b0b2), nicheM = cemMat('mausoleum_niche', 0x4e5860);
+      const dw = 3.5 * FT3, dh = 7 * FT3;
+      // walls
+      wallBoxes(assetGroup, 'wall_front', stone, 'x', W, Hw, t, [0, D / 2 - t / 2], [{ a: -dw / 2, b: dw / 2, y0: 0, y1: dh }]);
+      wallBoxes(assetGroup, 'wall_back', stone, 'x', W, Hw, t, [0, -D / 2 + t / 2], [{ a: -1.35, b: -1.05, y0: 1.95, y1: 2.45 }, { a: 1.05, b: 1.35, y0: 1.95, y1: 2.45 }]);
+      const sl = D - 2 * t;
+      const sideOp = [{ a: -1.0, b: -0.7, y0: 1.95, y1: 2.45 }, { a: 0.7, b: 1.0, y0: 1.95, y1: 2.45 }];
+      wallBoxes(assetGroup, 'wall_left', stone, 'z', sl, Hw, t, [-W / 2 + t / 2, 0], sideOp);
+      wallBoxes(assetGroup, 'wall_right', stone, 'z', sl, Hw, t, [W / 2 - t / 2, 0], sideOp);
+      // floor, threshold and apron (flush with the doorway)
+      addPart(assetGroup, 'floor', plainBox(W - 2 * t, 0.015, D - 2 * t), floorM, [0, 0.0075, 0]);
+      addPart(assetGroup, 'threshold', plainBox(dw + 0.16, 0.015, t + 0.02), floorM, [0, 0.0075, D / 2 - t / 2]);
+      addPart(assetGroup, 'apron', plainBox(2.4, 0.015, 1.3), floorM, [0, 0.0075, D / 2 + 0.65]);
+      // ceiling and roof
+      addPart(assetGroup, 'ceiling', plainBox(W, 0.12, D), stone, [0, Hw + 0.06 - 0.12 + 0.12 / 2, 0]);
+      const hw = W / 2 + 0.22, rise = 0.50;
+      const rs = new THREE.Shape(); rs.moveTo(-hw, 0); rs.lineTo(hw, 0); rs.lineTo(0, rise); rs.lineTo(-hw, 0);
+      const rg = bevExtrude(rs, D + 0.5, 0.02, 2);
+      addPart(assetGroup, 'roof', rg, roofM, [0, Hw + 0.12, 0]);
+      addPart(assetGroup, 'roof_ridge', new THREE.BoxGeometry(0.12, 0.05, D + 0.52), trim, [0, Hw + 0.12 + rise + 0.02, 0]);
+      // cornice and base band (the base band leaves the door apron clear)
+      const cy = Hw - 0.06, co = 0.07;
+      addPart(assetGroup, 'cornice_front', new THREE.BoxGeometry(W + 2 * co, 0.14, 0.1), trim, [0, cy, D / 2 + co / 2]);
+      addPart(assetGroup, 'cornice_back', new THREE.BoxGeometry(W + 2 * co, 0.14, 0.1), trim, [0, cy, -D / 2 - co / 2]);
+      addPart(assetGroup, 'cornice_left', new THREE.BoxGeometry(0.1, 0.14, D), trim, [-W / 2 - co / 2, cy, 0]);
+      addPart(assetGroup, 'cornice_right', new THREE.BoxGeometry(0.1, 0.14, D), trim, [W / 2 + co / 2, cy, 0]);
+      const bh = 0.24, bo = 0.05;
+      addPart(assetGroup, 'base_back', new THREE.BoxGeometry(W + 2 * bo, bh, bo), trim, [0, bh / 2, -D / 2 - bo / 2]);
+      addPart(assetGroup, 'base_left', new THREE.BoxGeometry(bo, bh, D), trim, [-W / 2 - bo / 2, bh / 2, 0]);
+      addPart(assetGroup, 'base_right', new THREE.BoxGeometry(bo, bh, D), trim, [W / 2 + bo / 2, bh / 2, 0]);
+      const fw = (W + 2 * bo - dw - 0.3) / 2;
+      addPart(assetGroup, 'base_front_l', new THREE.BoxGeometry(fw, bh, bo), trim, [-(dw / 2 + 0.15 + fw / 2), bh / 2, D / 2 + bo / 2]);
+      addPart(assetGroup, 'base_front_r', new THREE.BoxGeometry(fw, bh, bo), trim, [(dw / 2 + 0.15 + fw / 2), bh / 2, D / 2 + bo / 2]);
+      // door frame and an open door leaf
+      const fz = D / 2 - t / 2;
+      addPart(assetGroup, 'door_frame_l', new THREE.BoxGeometry(0.07, dh, t + 0.04), metal, [-dw / 2 - 0.035, dh / 2, fz]);
+      addPart(assetGroup, 'door_frame_r', new THREE.BoxGeometry(0.07, dh, t + 0.04), metal, [dw / 2 + 0.035, dh / 2, fz]);
+      addPart(assetGroup, 'door_frame_top', new THREE.BoxGeometry(dw + 0.14, 0.08, t + 0.04), metal, [0, dh + 0.04, fz]);
+      const hinge = new THREE.Group(); hinge.name = 'door_hinge'; hinge.position.set(-dw / 2 + 0.02, 0, D / 2 + 0.02); hinge.rotation.y = -1.75; assetGroup.add(hinge);
+      addPart(hinge, 'door_leaf', new THREE.BoxGeometry(dw - 0.05, dh - 0.05, 0.05), metal, [(dw - 0.05) / 2, (dh - 0.05) / 2 + 0.02, 0]);
+      for (let i = 0; i < 5; i++) addPart(hinge, 'door_bar_' + i, plainBox(0.03, dh - 0.25, 0.02), metal, [0.16 + i * 0.19, dh / 2, 0.03]);
+      addPart(hinge, 'door_handle', plainBox(0.03, 0.18, 0.04), cemMat('mausoleum_handle', 0x6a7078, 0.5), [dw - 0.18, 1.0, 0.05]);
+      // memorial niches (one merged mesh per side wall) and a rear shelf
+      const nw = 0.5, nh = 0.5, gx = 0.62, gy = 0.62;
+      for (const side of [-1, 1]) {
+        const fa = [], pa = [];
+        for (let c = 0; c < 4; c++) for (let r = 0; r < 3; r++) {
+          const zc = -1.55 + c * gx, yc = 0.45 + r * gy;
+          const f = new THREE.BoxGeometry(0.04, nh + 0.08, nw + 0.08); f.translate(side * (W / 2 - t - 0.02), yc, zc); fa.push(f);
+          const p = new THREE.BoxGeometry(0.02, nh, nw); p.translate(side * (W / 2 - t - 0.045), yc, zc); pa.push(p);
+        }
+        addPart(assetGroup, side < 0 ? 'niche_frames_left' : 'niche_frames_right', mergeGeometries(fa), plaqueM, [0, 0, 0]);
+        addPart(assetGroup, side < 0 ? 'niche_plates_left' : 'niche_plates_right', mergeGeometries(pa), nicheM, [0, 0, 0]);
+      }
+      addPart(assetGroup, 'rear_plaque', plainBox(2.4, 1.1, 0.03), plaqueM, [0, 1.35, -D / 2 + t + 0.015]);
+      addPart(assetGroup, 'rear_shelf', new THREE.BoxGeometry(3.0, 0.06, 0.3), trim, [0, 0.95, -D / 2 + t + 0.15]);
+      addPart(assetGroup, 'rear_shelf_support_l', plainBox(0.08, 0.95, 0.26), stone, [-1.45, 0.475, -D / 2 + t + 0.15]);
+      addPart(assetGroup, 'rear_shelf_support_r', plainBox(0.08, 0.95, 0.26), stone, [1.45, 0.475, -D / 2 + t + 0.15]);
+      const col = new THREE.Object3D(); col.name = 'collectible_anchor'; col.position.set(-0.6, 0.99, -D / 2 + t + 0.15); assetGroup.add(col);
+      const inscr = new THREE.Object3D(); inscr.name = 'inscription_anchor'; inscr.position.set(0, 1.35, -D / 2 + t + 0.035); assetGroup.add(inscr);
+      const inside = new THREE.Object3D(); inside.name = 'interior_centre'; inside.position.set(0, 1.0, 0); assetGroup.add(inside);
+    }
+
+    function cemBench() {
+      const stone = cemMat('bench_stone', CEM.concrete), wood = cemMat('bench_wood', CEM.wood), metal = cemMat('bench_metal', CEM.metal, 0.6);
+      const L = 1.5, sd = 0.42;
+      for (const sx of [-1, 1]) {
+        addPart(assetGroup, 'end_' + (sx < 0 ? 'l' : 'r'), plainBox(0.1, 0.42, sd + 0.04), stone, [sx * (L / 2 - 0.05), 0.21, 0]);
+        addPart(assetGroup, 'back_post_' + (sx < 0 ? 'l' : 'r'), plainBox(0.06, 0.45, 0.06), metal, [sx * (L / 2 - 0.12), 0.65, -sd / 2 + 0.02]).rotation.x = -0.12;
+      }
+      for (let i = 0; i < 3; i++) addPart(assetGroup, 'seat_' + i, plainBox(L - 0.1, 0.035, 0.13), wood, [0, 0.44, -0.15 + i * 0.15]);
+      for (let i = 0; i < 2; i++) { const b = addPart(assetGroup, 'back_' + i, plainBox(L - 0.2, 0.03, 0.11), wood, [0, 0.62 + i * 0.14, -sd / 2 - 0.03 - i * 0.015]); b.rotation.x = -0.12; }
+    }
+
+    function buildCemetery(p) {
+      const k = p.piece || 'old_slab', v = p.variant || 'a';
+      if (k === 'mound') cemMound(v);
+      else if (k === 'mausoleum') cemMausoleum(v);
+      else if (k === 'bench') cemBench();
+      else cemStone(k, v);
     }
 
     function buildCarbine(p) {
@@ -2479,6 +2762,8 @@
     // ------------------------------------------------------------------
     // 8. EXPORT PIPELINE (GLB, TRANSPARENT PNG, JSON)
     // ------------------------------------------------------------------
+    window.__forge = { state, buildAsset, assetGroup, GLTFExporter, THREE };
+
     document.getElementById('btn-export-glb').addEventListener('click', () => {
       const exporter = new GLTFExporter();
       exporter.parse(
