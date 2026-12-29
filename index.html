@@ -227,6 +227,7 @@
           </optgroup>
           <optgroup label="VEHICLES">
             <option value="quad_bike">Quad Bike (drivable, 2 seats)</option>
+            <option value="vtol_ship">VTOL Transfer Ships (six models)</option>
           </optgroup>
           <optgroup label="GAME: OUTER WORLD ITEMS">
             <option value="aether_bore">Aether Bore (mining device)</option>
@@ -627,6 +628,16 @@
           { key: 'bumper', label: 'Brush Guard', options: [['on','Fitted'], ['off','Removed']] },
         ],
         defaults: { color: 'crimson', racks: 'both', seats: 'two', bumper: 'on' }
+      },
+      vtol_ship: {
+        name: 'VTOL Transfer Ships (six models)',
+        category: 'vehicle',
+        pivot: 'base_center',
+        tags: ['vehicle', 'vtol', 'godot_vehicle_body', 'ski_and_two_wheels'],
+        controls: [
+          { key: 'model', label: 'Model', options: [['small','Small Transfer (2, side by side)'], ['medium','Medium Transfer (6)'], ['gt','Sport Civilian GT (2 tandem)'], ['rally','Sport Civilian Rally (2 tandem)'], ['patrol','Sport Aurelian Patrol (2 tandem)'], ['response','Sport Aurelian Rapid Response (2 tandem)']] },
+        ],
+        defaults: { model: 'small' }
       },
       knife: {
         name: 'Combat Knife',
@@ -1096,6 +1107,7 @@
       else if (id === 'axe') buildAxe();
       else if (id === 'sledge') buildSledge();
       else if (id === 'quad_bike') buildQuadBike(p);
+      else if (id === 'vtol_ship') buildVtolShip(p);
       else if (id === 'cemetery') buildCemetery(p);
       else if (id === 'locker') buildLocker(p);
       else if (id === 'crate') buildCrate(p);
@@ -1487,6 +1499,626 @@
       else if (k === 'gate_leaf') cemGateLeaf();
       else if (k === 'fence_pillar') cemPillar();
       else cemStone(k, v);
+    }
+
+    // =====================================================================
+    // VTOL TRANSFER SHIPS (six models): small, medium, sport GT, rally, Aurelian patrol, Aurelian rapid response
+    // Units: metres, +Y up, nose toward -Z, origin on the ground under the middle of the ship with the gear down.
+    // =====================================================================
+    let _shipMats = null;
+    function shipMats() {
+      if (_shipMats) return _shipMats;
+      const M = (o) => new THREE.MeshStandardMaterial(o);
+      const decal = (tex) => new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.7, metalness: 0.0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, depthWrite: false });
+      _shipMats = {
+        hull: M({ vertexColors: true, roughness: 0.72, metalness: 0.08, flatShading: true, side: THREE.DoubleSide }),
+        pod:  M({ vertexColors: true, roughness: 0.62, metalness: 0.3, flatShading: true }),
+        dark: M({ color: 0x24262a, roughness: 0.7, metalness: 0.3, flatShading: true }),
+        frame: M({ color: 0x1c1e21, roughness: 0.55, metalness: 0.35, flatShading: true }),
+        steel: M({ color: 0xa6a9ac, roughness: 0.38, metalness: 0.85 }),
+        nickel: M({ color: 0xb8b3a6, roughness: 0.34, metalness: 0.9 }),
+        rubber: M({ color: 0x16171a, roughness: 0.95, metalness: 0.0 }),
+        spring: M({ color: 0xd98a2b, roughness: 0.5, metalness: 0.3 }),
+        glass: new THREE.MeshPhysicalMaterial({ color: 0xe0a040, roughness: 0.08, metalness: 0.0, transparent: true, opacity: 0.4, side: THREE.DoubleSide, depthWrite: false }),
+        seat: M({ color: 0xa87a45, roughness: 0.82, metalness: 0.0, flatShading: true }),
+        seatDark: M({ color: 0x5b4228, roughness: 0.85, metalness: 0.0, flatShading: true }),
+        floor: M({ color: 0x2c2d31, roughness: 0.9, metalness: 0.1 }),
+        liner: M({ color: 0x4a4944, roughness: 0.85, metalness: 0.05 }),
+        screen: M({ color: 0x0a3a66, emissive: 0x2f9bff, emissiveIntensity: 1.3, roughness: 0.3 }),
+        amber: M({ color: 0xff8a1a, emissive: 0xff7a10, emissiveIntensity: 1.5, roughness: 0.4 }),
+        red: M({ color: 0xff2a2a, emissive: 0xff1010, emissiveIntensity: 3.0, roughness: 0.4 }),
+        green: M({ color: 0x22ff55, emissive: 0x10ee40, emissiveIntensity: 3.0, roughness: 0.4 }),
+        blue: M({ color: 0x2a5bff, emissive: 0x1a40ff, emissiveIntensity: 3.0, roughness: 0.4 }),
+        white: M({ color: 0xfff6e0, emissive: 0xfff0d0, emissiveIntensity: 2.4, roughness: 0.4 }),
+        bag: M({ color: 0x5c5a3e, roughness: 0.9 }),
+        case: M({ color: 0x2f3236, roughness: 0.8, metalness: 0.2 }),
+        decal: decal,
+      };
+      return _shipMats;
+    }
+
+    // One hull ring (right side bottom to top, then the left side mirrored top to bottom).
+    function shipHash(i, c) { const s = Math.sin(i * 12.9898 + c.x * 78.233 + c.y * 37.719 + c.z * 11.13) * 43758.5453; return s - Math.floor(s); }
+
+    // rings: [{z, pts:[[x,y]...]}] all with the same point count. segOf(j) names the strip from point j to j+1.
+    // skipSeg(ringIndex, segName) true leaves that strip open. colorFn(segName, centre, normal, faceIndex) returns a THREE.Color.
+    function shipLoft(rings, segOf, colorFn, opt = {}) {
+      const pos = [], col = [];
+      const N = rings[0].pts.length;
+      let face = 0;
+      const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), n = new THREE.Vector3(), t1 = new THREE.Vector3(), t2 = new THREE.Vector3(), cen = new THREE.Vector3(), ref = new THREE.Vector3();
+      const tri = (a, b, c, seg, refV) => {
+        A.set(...a); B.set(...b); C.set(...c);
+        t1.subVectors(B, A); t2.subVectors(C, A); n.crossVectors(t1, t2);
+        if (n.lengthSq() < 1e-10) return;
+        n.normalize();
+        if (n.dot(refV) < 0) { const tmp = b; b = c; c = tmp; B.set(...b); C.set(...c); n.negate(); }
+        cen.set((a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3, (a[2] + b[2] + c[2]) / 3);
+        const k = colorFn(seg, cen, n, face++);
+        pos.push(...a, ...b, ...c);
+        for (let q = 0; q < 3; q++) col.push(k.r, k.g, k.b);
+      };
+      for (let i = 0; i < rings.length - 1; i++) {
+        const r0 = rings[i], r1 = rings[i + 1];
+        for (let j = 0; j < N; j++) {
+          const j2 = (j + 1) % N, seg = segOf(j);
+          if (!seg) continue;
+          if (opt.skipSeg && opt.skipSeg(i, seg)) continue;
+          const p0 = [r0.pts[j][0], r0.pts[j][1], r0.z], p1 = [r0.pts[j2][0], r0.pts[j2][1], r0.z];
+          const q0 = [r1.pts[j][0], r1.pts[j][1], r1.z], q1 = [r1.pts[j2][0], r1.pts[j2][1], r1.z];
+          let cy = 0; for (const p of r0.pts) cy += p[1]; cy /= N;
+          ref.set((p0[0] + p1[0] + q0[0] + q1[0]) / 4, (p0[1] + p1[1] + q0[1] + q1[1]) / 4 - cy, 0);
+          if (opt.refFor) opt.refFor(ref, seg, p0, p1, q0, q1);
+          tri(p0, p1, q1, seg, ref); tri(p0, q1, q0, seg, ref);
+        }
+      }
+      const cap = (r, dir, name) => {
+        if (!name) return;
+        let cx = 0, cy = 0; for (const p of r.pts) { cx += p[0]; cy += p[1]; } cx /= N; cy /= N;
+        const rv = new THREE.Vector3(0, 0, dir);
+        for (let j = 0; j < N; j++) { const j2 = (j + 1) % N; tri([cx, cy, r.z], [r.pts[j][0], r.pts[j][1], r.z], [r.pts[j2][0], r.pts[j2][1], r.z], name, rv); }
+      };
+      cap(rings[0], -1, opt.capNose); cap(rings[rings.length - 1], 1, opt.capTail);
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+      g.computeVertexNormals();
+      return g;
+    }
+
+    function shipBar(parent, name, a, b, t, mat, t2) {
+      const Av = new THREE.Vector3(...a), Bv = new THREE.Vector3(...b), len = Av.distanceTo(Bv);
+      const m = addPart(parent, name, new THREE.BoxGeometry(t, t2 || t, Math.max(len, 0.001)), mat);
+      m.position.copy(Av).add(Bv).multiplyScalar(0.5);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), Bv.clone().sub(Av).normalize());
+      m.userData.base = { pos: m.position.clone(), quat: m.quaternion.clone(), scale: new THREE.Vector3(1, 1, 1) };
+      return m;
+    }
+    function shipMark(parent, name, pos, extras) {
+      const o = new THREE.Object3D(); o.name = name; o.position.set(...pos);
+      if (extras) o.userData = Object.assign({}, extras);
+      parent.add(o); return o;
+    }
+    function shipGroup(name, pos) {
+      const g = new THREE.Group(); g.name = name; if (pos) g.position.set(...pos); assetGroup.add(g); return g;
+    }
+    // A strut: nickel outer tube from a to the mid point, steel slider from mid to b, orange spring around the upper part.
+    function shipStrut(parent, name, a, b, r, off) {
+      const o = off || [0, 0, 0];
+      const A = [a[0] - o[0], a[1] - o[1], a[2] - o[2]], B = [b[0] - o[0], b[1] - o[1], b[2] - o[2]];
+      const lerp = (t) => [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t];
+      const mats = shipMats();
+      const cylBetween = (nm, p, q, rad, mat, seg) => {
+        const P = new THREE.Vector3(...p), Q = new THREE.Vector3(...q), L = P.distanceTo(Q);
+        const m = addPart(parent, nm, new THREE.CylinderGeometry(rad, rad, L, seg || 12), mat);
+        m.position.copy(P).add(Q).multiplyScalar(0.5);
+        m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), Q.clone().sub(P).normalize());
+        m.userData.base = { pos: m.position.clone(), quat: m.quaternion.clone(), scale: new THREE.Vector3(1, 1, 1) };
+        return m;
+      };
+      cylBetween(name + '_outer', A, lerp(0.52), r, mats.nickel);
+      cylBetween(name + '_slider', lerp(0.46), B, r * 0.62, mats.steel, 10);
+      cylBetween(name + '_spring', lerp(0.12), lerp(0.42), r * 1.28, mats.spring, 10);
+      for (const [tt, nm] of [[0, '_joint_top'], [1, '_joint_bottom']]) {
+        const p = lerp(tt);
+        addPart(parent, name + nm, new THREE.SphereGeometry(r * 1.35, 12, 8), mats.dark, p);
+      }
+    }
+
+    function shipTireProfile(R, W) {
+      const r0 = R * 0.62, k = W / 2;
+      return [[r0, -k], [R * 0.86, -k], [R * 0.97, -k * 0.82], [R, -k * 0.4], [R, k * 0.4], [R * 0.97, k * 0.82], [R * 0.86, k], [r0, k]].map(([r, y]) => new THREE.Vector2(r, y));
+    }
+
+    // Decal textures (canvas), cached.
+    const _shipTex = {};
+    function shipDecalTex(kind) {
+      if (_shipTex[kind]) return _shipTex[kind];
+      const c = document.createElement('canvas'); c.width = 512; c.height = kind === 'emblem' ? 512 : 256;
+      const g = c.getContext('2d');
+      if (kind === 'emblem') {
+        // Aurelian Commonwealth "Orbit" mark (same geometry as the uniform insignia in CB-equipment): three arcs, three dots, four-point star.
+        const cx = 256, cy = 256, r = 190, D = Math.PI / 180;
+        g.strokeStyle = '#c9c9c0'; g.fillStyle = '#c9c9c0'; g.lineWidth = r * 0.13 * 1.25; g.lineCap = 'butt';
+        for (const [a, b] of [[108, 192], [228, 312], [-12, 72]]) { g.beginPath(); g.arc(cx, cy, r, -b * D, -a * D); g.stroke(); }
+        for (const a of [90, 210, 330]) { g.beginPath(); g.arc(cx + Math.cos(a * D) * r, cy - Math.sin(a * D) * r, r * 0.2, 0, Math.PI * 2); g.fill(); }
+        g.beginPath();
+        for (let i = 0; i < 8; i++) { const ang = Math.PI / 2 - i / 8 * 2 * Math.PI, d = (i % 2 ? 0.2 : 1) * r * 0.72; const x = cx + Math.cos(ang) * d, y = cy - Math.sin(ang) * d; if (i) g.lineTo(x, y); else g.moveTo(x, y); }
+        g.closePath(); g.fill();
+      } else {
+        g.fillStyle = kind === 'serial_light' ? '#dcdcd2' : '#cfd3d6';
+        g.font = 'bold 150px "Arial Narrow", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(kind.split(':')[1] || 'R-237', 256, 134);
+      }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+      _shipTex[kind] = t; return t;
+    }
+
+    const SHIP_SPECS = {
+      small: {
+        name: 'transfer_small', L: 5.49, cls: 'car',
+        // z, half width, hull bottom, sill height, lower shell top, stripe bottom, stripe top (fractions of sill height above bottom)
+        st: [[-2.745, .60, 1.32, 1.60, .12, .20, .40], [-2.50, .92, 1.08, 1.78, .26, .32, .56], [-2.00, 1.12, .97, 2.03, .38, .50, .78], [-1.0, 1.22, .95, 2.05, .38, .50, .78], [.95, 1.22, .95, 2.05, .38, .50, .78], [2.30, 1.14, .99, 2.03, .38, .50, .78], [2.745, .92, 1.15, 1.98, .38, .50, .78]],
+        cab: { z0: -2.0, run: .80, z1: .95, roof: 3.0, cwS: 1.12, cwR: .95 },
+        aft: { roofY: [2.86, 2.70, 2.52], z: [.95, 2.0, 2.745] },
+        colors: { body: 0xe6dcc2, lower: 0x34363b, stripe: 0x3f6a9c, deck: 0xe6dcc2 },
+        seats: [['SeatPilot', -.42, -.75], ['SeatPassenger01', .42, -.75]], floorY: 1.40,
+        door: { z: .45, w: .82 }, pods: { x: 1.62, y: 1.75, z0: 1.15, z1: 3.15, r: .42 },
+        gear: { skiZ: -2.15, rearZ: 2.0, rearX: 1.62, R: .40, W: .30, skiLen: 1.7, skiW: .30 },
+        roofPod: { z: .1, w: 1.0, d: 1.1, h: .16 }, lamps: 'car',
+      },
+      medium: {
+        name: 'transfer_medium', L: 8.84, cls: 'car',
+        st: [[-4.42, .72, 1.32, 1.62, .12, .20, .40], [-4.10, 1.10, 1.08, 1.80, .26, .32, .56], [-3.30, 1.45, .97, 2.03, .38, .50, .78], [-1.5, 1.52, .95, 2.05, .38, .50, .78], [2.2, 1.52, .95, 2.05, .38, .50, .78], [3.8, 1.44, .99, 2.03, .38, .50, .78], [4.42, 1.16, 1.15, 1.98, .38, .50, .78]],
+        cab: { z0: -3.3, run: .85, z1: 2.2, roof: 3.1, cwS: 1.42, cwR: 1.25 },
+        aft: { roofY: [2.96, 2.82, 2.62], z: [2.2, 3.4, 4.42] },
+        colors: { body: 0xe6dcc2, lower: 0x34363b, stripe: 0x3f6a9c, deck: 0xe6dcc2 },
+        seats: [['SeatPilot', -.82, -2.6], ['SeatPassenger01', .82, -2.6], ['SeatPassenger02', -.82, -.8], ['SeatPassenger03', .82, -.8], ['SeatPassenger04', -.82, 1.0], ['SeatPassenger05', .82, 1.0]], floorY: 1.40,
+        door: { z: -1.7, w: .92 }, pods: { x: 2.08, y: 1.75, z0: 2.5, z1: 4.65, r: .50 },
+        gear: { skiZ: -3.6, rearZ: 3.3, rearX: 1.98, R: .46, W: .34, skiLen: 2.0, skiW: .34 },
+        roofPod: { z: .0, w: 1.4, d: 1.5, h: .18 }, lamps: 'car',
+      },
+      gt: {
+        name: 'transfer_sport_gt', L: 6.1, cls: 'sport', variant: 'gt',
+        st: [[-3.05, 0.10, 1.02, 1.30, .15, .25, .45], [-2.70, 0.40, 0.86, 1.40, .28, .40, .65], [-2.10, 0.68, 0.76, 1.56, .36, .50, .74], [-1.00, 0.80, 0.72, 1.62, .36, .52, .76], [1.65, 0.80, 0.72, 1.62, .36, .52, .76], [2.60, 0.72, 0.78, 1.56, .36, .52, .76], [3.05, 0.52, 0.90, 1.46, .36, .52, .76]],
+        cab: { z0: -2.1, run: 1.25, z1: 1.65, roof: 2.46, cwS: .72, cwR: .46 },
+        aft: { roofY: [2.12, 1.98, 1.80], z: [1.65, 2.5, 3.05] },
+        colors: { body: 0xefe9dc, lower: 0x1c1d20, stripe: 0xd0621f, deck: 0xefe9dc },
+        seats: [['SeatPilot', 0, -.15], ['SeatPassenger01', 0, .95]], floorY: .95,
+        pods: { x: 1.14, y: 1.32, z0: 1.45, z1: 3.1, r: .35 },
+        gear: { skiZ: -2.55, rearZ: 2.25, rearX: 1.18, R: .38, W: .28, skiLen: 1.5, skiW: .26 },
+        fins: true, lamps: 'sport',
+      },
+      rally: {
+        name: 'transfer_sport_rally', L: 6.1, cls: 'sport', variant: 'rally',
+        st: [[-3.05, 0.52, 1.02, 1.30, .15, .25, .45], [-2.70, 0.58, 0.86, 1.40, .28, .40, .65], [-2.10, 0.74, 0.76, 1.56, .36, .50, .74], [-1.00, 0.82, 0.72, 1.62, .36, .52, .76], [1.65, 0.82, 0.72, 1.62, .36, .52, .76], [2.60, 0.74, 0.78, 1.56, .36, .52, .76], [3.05, 0.53, 0.90, 1.46, .36, .52, .76]],
+        cab: { z0: -2.10, run: 1.0, z1: 1.65, roof: 2.48, cwS: .74, cwR: .50 },
+        aft: { roofY: [2.12, 1.98, 1.80], z: [1.65, 2.5, 3.05] },
+        colors: { body: 0x233a6a, lower: 0x4a4d52, stripe: 0xd7ac4b, deck: 0x2a437a },
+        seats: [['SeatPilot', 0, -.15], ['SeatPassenger01', 0, .95]], floorY: 1.03,
+        pods: { x: 1.14, y: 1.32, z0: 1.45, z1: 3.1, r: .35 },
+        gear: { skiZ: -2.6, rearZ: 2.25, rearX: 1.22, R: .44, W: .34, skiLen: 1.6, skiW: .30 },
+        lamps: 'rally', guards: true,
+      },
+      patrol: {
+        name: 'transfer_sport_patrol', L: 6.1, cls: 'sport', variant: 'patrol',
+        st: [[-3.05, 0.16, 1.02, 1.30, .15, .25, .45], [-2.70, 0.46, 0.86, 1.40, .28, .40, .65], [-2.10, 0.70, 0.76, 1.56, .36, .50, .74], [-1.00, 0.80, 0.72, 1.62, .36, .52, .76], [1.65, 0.80, 0.72, 1.62, .36, .52, .76], [2.60, 0.72, 0.78, 1.56, .36, .52, .76], [3.05, 0.52, 0.90, 1.46, .36, .52, .76]],
+        cab: { z0: -2.10, run: 1.2, z1: 1.65, roof: 2.46, cwS: .72, cwR: .46 },
+        aft: { roofY: [2.12, 1.98, 1.80], z: [1.65, 2.5, 3.05] },
+        colors: { body: 0x2b4170, lower: 0xa9aeb4, stripe: 0x2b4170, deck: 0xc3c8cd },
+        seats: [['SeatPilot', 0, -.15], ['SeatPassenger01', 0, .95]], floorY: .95,
+        pods: { x: 1.14, y: 1.32, z0: 1.45, z1: 3.1, r: .35 },
+        gear: { skiZ: -2.55, rearZ: 2.25, rearX: 1.18, R: .38, W: .28, skiLen: 1.5, skiW: .26 },
+        fins: true, lamps: 'sport', lightbar: true, emblem: true, serial: 'AP-114',
+      },
+      response: {
+        name: 'transfer_sport_response', L: 6.1, cls: 'sport', variant: 'response',
+        st: [[-3.05, 0.40, 1.02, 1.30, .15, .25, .45], [-2.70, 0.56, 0.86, 1.40, .28, .40, .65], [-2.10, 0.76, 0.76, 1.56, .36, .50, .74], [-1.00, 0.84, 0.72, 1.62, .36, .52, .76], [1.65, 0.84, 0.72, 1.62, .36, .52, .76], [2.60, 0.76, 0.78, 1.56, .36, .52, .76], [3.05, 0.55, 0.90, 1.46, .36, .52, .76]],
+        cab: { z0: -2.10, run: 1.15, z1: 1.65, roof: 2.46, cwS: .72, cwR: .46 },
+        aft: { roofY: [2.12, 1.98, 1.80], z: [1.65, 2.5, 3.05] },
+        colors: { body: 0x4a4e56, lower: 0x2a2c31, stripe: 0x6f90b3, deck: 0x585d66 },
+        seats: [['SeatPilot', 0, -.15], ['SeatPassenger01', 0, .95]], floorY: .97,
+        pods: { x: 1.22, y: 1.36, z0: 1.3, z1: 3.1, r: .40 },
+        gear: { skiZ: -2.6, rearZ: 2.25, rearX: 1.24, R: .40, W: .30, skiLen: 1.55, skiW: .28 },
+        fins: true, lamps: 'sport', beacon: true, emblem: true, serial: 'R-237', stripes: true,
+      },
+    };
+
+    function buildVtolShip(p) {
+      assetGroup.rotation.set(0, 0, 0); assetGroup.position.set(0, 0, 0); assetGroup.scale.set(1, 1, 1);
+      const S = SHIP_SPECS[p.model] || SHIP_SPECS.small;
+      const mats = shipMats();
+      const sport = S.cls === 'sport';
+      const col = (hex) => new THREE.Color(hex);
+      const C = { body: col(S.colors.body), lower: col(S.colors.lower), stripe: col(S.colors.stripe), deck: col(S.colors.deck) };
+      const tmp = new THREE.Color();
+
+      // ---- painted look: broad colour blocks with a little face-to-face variation, dirt low down, a few rusty patches ----
+      const paint = (base, cen, i, dirt) => {
+        const h = shipHash(i, cen);
+        tmp.copy(base);
+        const k = 0.93 + h * 0.12;
+        tmp.multiplyScalar(k);
+        if (dirt) { const d = Math.max(0, Math.min(1, (1.9 - cen.y) / 1.2)) * 0.16; tmp.multiplyScalar(1 - d); }
+        if (h > 0.93) tmp.lerp(new THREE.Color(0x6e4a2c), 0.22);
+        return tmp.clone();
+      };
+      // interpolated station data
+      const sta = S.st;
+      const interp = (z) => {
+        let a = sta[0], b = sta[sta.length - 1];
+        if (z <= a[0]) return a.slice(); if (z >= b[0]) return b.slice();
+        for (let i = 0; i < sta.length - 1; i++) if (z >= sta[i][0] && z <= sta[i + 1][0]) { a = sta[i]; b = sta[i + 1]; break; }
+        const t = (z - a[0]) / (b[0] - a[0] || 1);
+        return a.map((v, k) => v + (b[k] - v) * t);
+      };
+      const profile = (s) => {   // s = [z,w,yb,ys,lowF,sf0,sf1] -> 6 right-side points
+        const [, w, yb, ys, lowF, sf0, sf1] = s, H = ys - yb;
+        return [[w * 0.80, yb], [w * 0.97, yb + H * lowF * 0.55], [w, yb + H * lowF], [w, yb + H * sf0], [w, yb + H * sf1], [w * 0.97, ys]];
+      };
+      const ringOf = (s) => {
+        const r = profile(s), L = r.map(([x, y]) => [-x, y]).reverse();
+        return { z: s[0], pts: [...r, ...L] };
+      };
+      // segment names around the ring: 0..4 right side, 5 top, 6..10 left side, 11 bottom
+      const segOf = (j) => (j < 5 ? 's' + j : j === 5 ? 'top' : j < 11 ? 's' + (10 - j) : 'bottom');
+      const cz0 = S.cab.z0, cz1 = S.cab.z1;
+      const stations = [...new Set([...sta.map(s => s[0]), cz0, cz1])].sort((a, b) => a - b).map(z => ringOf(interp(z)));
+
+      const hullCol = (seg, cen, n, i) => {
+        if (seg === 's0' || seg === 's1') return paint(C.lower, cen, i, true);
+        if (seg === 's2') return paint(S.variant === 'patrol' ? C.body : C.body, cen, i, true);
+        if (seg === 's3') return paint(C.stripe, cen, i, true);
+        if (seg === 's4') return paint(S.variant === 'patrol' ? C.body : C.body, cen, i, true);
+        if (seg === 'top') return paint(cen.z < cz0 ? C.deck : C.deck, cen, i, false);
+        if (seg === 'bottom') return paint(C.lower.clone().multiplyScalar(0.7), cen, i, false);
+        if (seg === 'capNose') return paint(C.lower, cen, i, false);
+        return paint(C.body, cen, i, true);
+      };
+
+      const hull = shipGroup('Hull');
+      // main tub: open between the windshield base and the cabin rear wall
+      const tubGeo = shipLoft(stations, segOf, hullCol, {
+        capNose: 'capNose', capTail: 'capTail',
+        skipSeg: (i, seg) => seg === 'top' && stations[i].z >= cz0 - 1e-6 && stations[i + 1].z <= cz1 + 1e-6,
+        refFor: (ref, seg) => { if (seg === 'top') ref.set(0, 1, 0); },
+      });
+      addPart(hull, 'hull_shell', tubGeo, mats.hull);
+      // panel seams: thin dark lines along the paint breaks and a few vertical joins
+      for (let i = 0; i < stations.length - 1; i++) {
+        const za = stations[i].z, zb = stations[i + 1].z;
+        const pa = profile(interp(za)), pb = profile(interp(zb)), wa = interp(za)[1] + 0.006, wb2 = interp(zb)[1] + 0.006;
+        for (const sx of [-1, 1]) for (const k of [2, 4]) shipBar(hull, `seam_h${k}_${sx < 0 ? 'l' : 'r'}_${i}`, [sx * wa, pa[k][1], za], [sx * wb2, pb[k][1], zb], 0.022, mats.frame, 0.012);
+      }
+      const seamZs = sport ? [-1.9, -0.6, 0.9, 2.0] : (S.name === 'transfer_small' ? [-1.7, -0.6, 0.95, 1.8] : [-3.1, -1.7, 0.1, 1.8, 3.2]);
+      for (const zz of seamZs) { const s0 = interp(zz), pr = profile(s0); for (const sx of [-1, 1]) shipBar(hull, `seam_v_${sx < 0 ? 'l' : 'r'}_${zz.toFixed(1)}`, [sx * (s0[1] + 0.006), pr[2][1], zz], [sx * (s0[1] + 0.006), pr[5][1], zz], 0.02, mats.frame, 0.012); }
+
+      // ---- interior ----
+      const inter = shipGroup('Interior');
+      const fy = S.floorY;
+      const iw = S.cab.cwS - 0.08;
+      addPart(inter, 'floor', new THREE.BoxGeometry(iw * 2, 0.05, cz1 - cz0 + 0.5), mats.floor, [0, fy, (cz0 + cz1) / 2 - 0.05]);
+      addPart(inter, 'rear_bulkhead', new THREE.BoxGeometry(iw * 2, S.aft.roofY[0] - 0.05 - fy, 0.08), mats.liner, [0, (S.aft.roofY[0] - 0.05 + fy) / 2, cz1 + 0.02]);
+      // dashboard and controls
+      const dashZ = cz0 + 0.38, dashY = S.cab.roof > 2.6 && !sport ? S.cab.roof - 1.0 : S.cab.roof - 1.05;
+      const dash = addPart(inter, 'dashboard', new THREE.BoxGeometry(iw * 2, 0.34, 0.62), mats.dark, [0, S.st[2][3] + 0.1, dashZ], [-0.22, 0, 0]);
+      const pilotX = S.seats[0][1];
+      addPart(inter, 'screen_main', new THREE.BoxGeometry(sport ? 0.34 : 0.5, 0.2, 0.03), mats.screen, [sport ? 0 : pilotX + 0.5 * Math.sign(-pilotX || 1) * -0.0 + (sport ? 0 : 0.4), S.st[2][3] + 0.31, dashZ + 0.02], [-0.35, 0, 0]);
+      addPart(inter, 'screen_pilot', new THREE.BoxGeometry(0.3, 0.16, 0.03), mats.screen, [pilotX, S.st[2][3] + 0.3, dashZ + 0.06], [-0.4, 0, 0]);
+      const col1 = addPart(inter, 'steering_column', new THREE.CylinderGeometry(0.025, 0.03, 0.34, 10), mats.dark, [pilotX, S.st[2][3] + 0.12, dashZ + 0.42], [0.9, 0, 0]);
+      addPart(inter, 'steering_yoke', new THREE.TorusGeometry(0.15, 0.022, 8, 24), mats.dark, [pilotX, S.st[2][3] + 0.26, dashZ + 0.55], [0.35, 0, 0]);
+      if (!sport) addPart(inter, 'centre_console', new THREE.BoxGeometry(0.22, 0.2, cz1 - cz0 - 1.8), mats.dark, [0, fy + 0.13, (cz0 + cz1) / 2 - 0.4]);
+      // seats
+      const seatHeight = 0.0;
+      const seatMark = shipGroup('Seats');
+      for (const [nm, sx, sz] of S.seats) {
+        const sg = new THREE.Group(); sg.name = 'Seat_' + nm.replace('Seat', ''); sg.position.set(sx, fy, sz); inter.add(sg);
+        const lp = (n2, geo, mat, pos, rot) => addPart(sg, sg.name + '_' + n2, geo, mat, pos, rot);
+        lp('base', new THREE.BoxGeometry(0.52, 0.30, 0.52), mats.seatDark, [0, 0.15, 0.02]);
+        lp('cushion', new THREE.BoxGeometry(0.50, 0.12, 0.50), mats.seat, [0, 0.36, 0.0]);
+        lp('back', new THREE.BoxGeometry(0.50, 0.68, 0.14), mats.seat, [0, 0.74, 0.26], [-0.2, 0, 0]);
+        lp('headrest', new THREE.BoxGeometry(0.30, 0.20, 0.10), mats.seat, [0, 1.2, 0.34], [-0.2, 0, 0]);
+        lp('bolster_l', new THREE.BoxGeometry(0.07, 0.34, 0.46), mats.seatDark, [-0.27, 0.58, 0.04]);
+        lp('bolster_r', new THREE.BoxGeometry(0.07, 0.34, 0.46), mats.seatDark, [0.27, 0.58, 0.04]);
+        shipMark(seatMark, nm, [sx, fy + 0.42, sz], { role: 'seat', facing: '-Z' });
+      }
+      // cargo: bags in the aft bay (visible through the hatch only), plus the anchor for the game container
+      const cargoZ = sport ? (S.aft.z[0] + S.aft.z[2]) / 2 + 0.1 : (S.aft.z[0] + S.aft.z[2]) / 2;
+      shipMark(assetGroup, 'CargoAnchor', [0, fy + 0.3, cargoZ], { role: 'cargo_container' });
+
+      // ---- cabin: roof, glass, frame (small and medium) or canopy (sport) ----
+      const glassTop = S.cab.roof;
+      const cabin = shipGroup(sport ? 'Canopy' : 'Cabin');
+      const cwS = S.cab.cwS, cwR = S.cab.cwR, ysill = S.st[2][3], z0 = cz0, z1 = cz1, run = S.cab.run;
+      if (!sport) {
+        // glass shell
+        const gr = [
+          { z: z0, pts: [[-cwS, ysill], [cwS, ysill], [cwS, ysill], [-cwS, ysill]] },
+          { z: z0 + run, pts: [[-cwS, ysill], [cwS, ysill], [cwR, glassTop - 0.14], [-cwR, glassTop - 0.14]] },
+          { z: z1, pts: [[-cwS, ysill], [cwS, ysill], [cwR, glassTop - 0.14], [-cwR, glassTop - 0.14]] },
+        ];
+        const gseg = (j) => (j === 1 ? 'gR' : j === 2 ? 'gT' : j === 3 ? 'gL' : null);
+        addPart(cabin, 'glass', shipLoft(gr, gseg, () => new THREE.Color(1, 1, 1), { refFor: (ref, seg) => { if (seg === 'gR') ref.set(1, 0, 0); else if (seg === 'gL') ref.set(-1, 0, 0); else ref.set(0, 1, -0.3); } }), mats.glass);
+        // roof slab
+        const rt = (zz, wsc, y) => ({ z: zz, pts: [[-cwR * wsc, y - 0.16], [cwR * wsc, y - 0.16], [cwR * wsc * 1.02, y - 0.05], [cwR * wsc * 0.7, y], [-cwR * wsc * 0.7, y], [-cwR * wsc * 1.02, y - 0.05]] });
+        const roofSt = [rt(z0 + run - 0.32, 0.9, glassTop - 0.08), rt(z0 + run, 1.0, glassTop), rt(z1 + 0.05, 1.0, glassTop)];
+        const rseg = (j) => (j === 0 ? 'rb' : j === 1 ? 'r1' : j === 2 ? 'r2' : j === 3 ? 'rtop' : j === 4 ? 'r2' : 'r1');
+        addPart(cabin, 'roof', shipLoft(roofSt, rseg, (seg, cen, n, i) => seg === 'rb' ? paint(C.lower.clone().multiplyScalar(1.3), cen, i, false) : paint(C.body, cen, i, false), { capNose: 'cn', capTail: 'ct', refFor: (ref, seg) => { if (seg === 'rb') ref.set(0, -1, 0); } }), mats.hull);
+        // frame: A pillars, B/C pillars, roof rails
+        const barY0 = ysill, barY1 = glassTop - 0.14;
+        for (const sx of [-1, 1]) {
+          shipBar(cabin, 'a_pillar_' + (sx < 0 ? 'l' : 'r'), [sx * cwS, barY0, z0], [sx * cwR, barY1, z0 + run], 0.07, mats.frame);
+          shipBar(cabin, 'rail_' + (sx < 0 ? 'l' : 'r'), [sx * cwR, barY1, z0 + run], [sx * cwR, barY1, z1], 0.07, mats.frame);
+          shipBar(cabin, 'sill_' + (sx < 0 ? 'l' : 'r'), [sx * cwS, barY0, z0], [sx * cwS, barY0, z1], 0.07, mats.frame);
+          shipBar(cabin, 'c_pillar_' + (sx < 0 ? 'l' : 'r'), [sx * cwS, barY0, z1], [sx * cwR, barY1, z1], 0.09, mats.frame);
+        }
+        shipBar(cabin, 'windshield_header', [-cwR, barY1, z0 + run], [cwR, barY1, z0 + run], 0.07, mats.frame);
+        shipBar(cabin, 'windshield_mid', [0, ysill, z0], [0, barY1, z0 + run], 0.05, mats.frame);
+        // intermediate pillars between side windows
+        const dz = S.door.z, dw = S.door.w;
+        const pil = [];
+        if (S.name === 'transfer_small') pil.push(-0.45, dz - dw / 2 - 0.04);
+        else pil.push(-2.15, -0.15, 1.45);
+        for (const zz of pil) for (const sx of [-1, 1]) shipBar(cabin, 'pillar_' + (sx < 0 ? 'l' : 'r') + '_' + zz.toFixed(2), [sx * (cwS + 0.005), barY0, zz], [sx * (cwR + 0.005), barY1, zz], 0.07, mats.frame);
+      } else {
+        // sport canopy: one glass shell over both seats, thin frame lines
+        const wsill = cwS, wup = (cwS + cwR) / 2 + 0.02, wtop = cwR, yUp = ysill + (glassTop - ysill) * 0.55;
+        const cr = (zz, k, yk) => ({ z: zz, pts: [[-wsill * k, ysill], [wsill * k, ysill], [wup * k, ysill + (yUp - ysill) * yk], [wtop * k, ysill + (glassTop - ysill) * yk], [-wtop * k, ysill + (glassTop - ysill) * yk], [-wup * k, ysill + (yUp - ysill) * yk]] });
+        const topFrontZ = z0 + run;
+        const cst = [{ z: z0, pts: [[-wsill, ysill], [wsill, ysill], [wsill, ysill], [wsill, ysill], [-wsill, ysill], [-wsill, ysill]] }, cr(z0 + run * 0.45, 0.96, 0.55), cr(topFrontZ, 1.0, 1.0), cr(z1 - 0.7, 1.0, 1.0), cr(z1, 0.92, 0.86)];
+        const gseg = (j) => (j === 1 ? 'gR1' : j === 2 ? 'gR2' : j === 3 ? 'gT' : j === 4 ? 'gL2' : j === 5 ? 'gL1' : null);
+        addPart(cabin, 'canopy_glass', shipLoft(cst, gseg, () => new THREE.Color(1, 1, 1), { refFor: (ref, seg) => { if (seg === 'gR1' || seg === 'gR2') ref.set(1, 0.4, 0); else if (seg === 'gL1' || seg === 'gL2') ref.set(-1, 0.4, 0); else ref.set(0, 1, 0); } }), mats.glass);
+        // frame lines along the canopy edges and a few cross bars
+        const P = (r, idx) => [r.pts[idx][0], r.pts[idx][1], r.z];
+        for (let i = 0; i < cst.length - 1; i++) {
+          for (const idx of [2, 3, 4, 5, 1, 0]) {
+            if (i === 0 && (idx === 3 || idx === 4)) continue;
+            const a = P(cst[i], idx), b = P(cst[i + 1], idx);
+            if (Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 0.05) continue;
+            shipBar(cabin, `canopy_edge_${i}_${idx}`, a, b, idx === 3 || idx === 4 ? 0.05 : 0.06, mats.frame);
+          }
+        }
+        for (const k of [3]) shipBar(cabin, 'canopy_cross_' + k, P(cst[k], 5), P(cst[k], 2), 0.05, mats.frame), shipBar(cabin, 'canopy_cross_top_' + k, P(cst[k], 4), P(cst[k], 3), 0.05, mats.frame);
+        shipBar(cabin, 'canopy_arch_' + 'mid', [0, glassTop - 0.02, z0 + run * 0.55], [0, glassTop - 0.02, z1 - 0.6], 0.05, mats.frame);
+        if (S.variant === 'patrol') {
+          const lb = shipGroup('Lightbar');
+          addPart(lb, 'lightbar_base', new THREE.BoxGeometry(0.9, 0.07, 0.2), mats.dark, [0, glassTop + 0.05, z0 + run + 0.12]);
+          addPart(lb, 'lightbar_blue', new THREE.BoxGeometry(0.42, 0.09, 0.17), mats.blue, [-0.22, glassTop + 0.12, z0 + run + 0.12]);
+          addPart(lb, 'lightbar_red', new THREE.BoxGeometry(0.42, 0.09, 0.17), mats.red, [0.22, glassTop + 0.12, z0 + run + 0.12]);
+          shipMark(lb, 'Light_Emergency_Blue', [-0.22, glassTop + 0.2, z0 + run + 0.12], { role: 'emergency_light' });
+          shipMark(lb, 'Light_Emergency_Red', [0.22, glassTop + 0.2, z0 + run + 0.12], { role: 'emergency_light' });
+        }
+        if (S.variant === 'response') {
+          const bc = shipGroup('Beacon');
+          addPart(bc, 'beacon_base', new THREE.CylinderGeometry(0.17, 0.2, 0.06, 14), mats.dark, [0, glassTop + 0.1, z0 + run + 0.2]);
+          addPart(bc, 'beacon_dome', new THREE.SphereGeometry(0.15, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), mats.amber, [0, glassTop + 0.13, z0 + run + 0.2]);
+          shipMark(bc, 'Light_Warning_Amber', [0, glassTop + 0.3, z0 + run + 0.2], { role: 'warning_light' });
+        }
+      }
+
+      // ---- aft upper body (closed): luggage bay and engine deck ----
+      const aftZ = S.aft.z, aftY = S.aft.roofY;
+      const aftRings = aftZ.map((zz, i) => {
+        const s = interp(zz), w = s[1] * 0.97, ysl = s[3], ry = aftY[i];
+        const m = (ry - ysl);
+        return { z: zz, pts: [[w, ysl], [w * 0.99, ysl + m * 0.55], [w * 0.84, ry - 0.08], [w * 0.55, ry], [-w * 0.55, ry], [-w * 0.84, ry - 0.08], [-w * 0.99, ysl + m * 0.55], [-w, ysl]] };
+      });
+      const aseg = (j) => (j < 3 ? 'a' + j : j === 3 ? 'atop' : j < 7 ? 'a' + (6 - j) : null);
+      addPart(hull, 'aft_body', shipLoft(aftRings, aseg, (seg, cen, n, i) => paint(seg === 'atop' || seg === 'a2' ? C.deck : C.body, cen, i, true), {
+        capNose: 'an', capTail: 'at', refFor: (ref, seg) => { if (seg === 'atop') ref.set(0, 1, 0); },
+      }), mats.hull);
+      // roof pod (small / medium) or spine intake (sport)
+      if (!sport) {
+        const rp = S.roofPod;
+        addPart(hull, 'roof_pod', new THREE.BoxGeometry(rp.w, rp.h, rp.d), mats.pod, [0, glassTop + rp.h / 2 - 0.02, z0 + run + 0.9 + rp.z]);
+        for (let q = 0; q < 4; q++) addPart(hull, 'roof_vent_' + q, new THREE.BoxGeometry(rp.w * 0.7, 0.015, 0.05), mats.frame, [0, glassTop + rp.h + 0.005, z0 + run + 0.9 + rp.z - 0.3 + q * 0.2]);
+      } else {
+        const sy = aftY[0] + 0.1;
+        addPart(hull, 'spine_intake', new THREE.BoxGeometry(0.62, 0.22, 0.95), mats.pod, [0, sy, z1 + 0.42]);
+        addPart(hull, 'spine_intake_grille', new THREE.BoxGeometry(0.5, 0.03, 0.55), mats.frame, [0, sy + 0.115, z1 + 0.42]);
+        if (S.fins) {
+          for (const sx of [-1, 1]) {
+            const sh2 = new THREE.Shape(); sh2.moveTo(0, 0); sh2.lineTo(0.62, 0.78); sh2.lineTo(0.62, 0.98); sh2.lineTo(0.0, 0.86); sh2.closePath();
+            const fg = new THREE.ExtrudeGeometry(sh2, { depth: 0.035, bevelEnabled: false }); fg.translate(0, 0, -0.0175); fg.rotateX(Math.PI / 2); if (sx < 0) { fg.scale(-1, 1, 1); }
+            const fm = addPart(hull, 'tail_blade_' + (sx < 0 ? 'l' : 'r'), fg, mats.dark, [sx * 0.40, aftY[1] + 0.02, 2.45]);
+            fm.material = mats.dark;
+          }
+        }
+        if (S.guards) {
+          for (const sx of [-1, 1]) {
+            addPart(hull, 'skid_plate_' + (sx < 0 ? 'l' : 'r'), new THREE.BoxGeometry(0.09, 0.22, 3.0), mats.steel, [sx * (S.st[3][1] + 0.01), S.st[3][2] + 0.19, 0.0]);
+            addPart(hull, 'nose_guard', new THREE.BoxGeometry(0.9, 0.18, 0.12), mats.steel, [0, S.st[0][2] + 0.14, S.st[0][0] - 0.02]);
+          }
+        }
+      }
+
+      // ---- side door (small / medium) and cargo hatch ----
+      if (!sport) {
+        const d = S.door, dz = d.z, dw = d.w;
+        const doorH = glassTop - 0.14 - ysill + 0.52;
+        const dg = shipGroup('Door_R', [cwS + 0.07, ysill - 0.5, dz - dw / 2]);
+        const bodyDoor = addPart(dg, 'door_panel', new THREE.BoxGeometry(0.06, doorH, dw), mats.hull, [0, doorH / 2, dw / 2]);
+        bodyDoor.geometry = (() => { const g = new THREE.BoxGeometry(0.06, doorH, dw); const cols = []; const cc = new THREE.Color(); for (let i = 0; i < g.attributes.position.count; i++) { cc.copy(C.body); cols.push(cc.r, cc.g, cc.b); } g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); return g; })();
+        addPart(dg, 'door_window', new THREE.BoxGeometry(0.075, doorH * 0.42, dw * 0.66), mats.glass, [0, doorH * 0.72, dw / 2]);
+        addPart(dg, 'door_frame_top', new THREE.BoxGeometry(0.08, 0.05, dw * 0.72), mats.frame, [0, doorH * 0.93, dw / 2]);
+        addPart(dg, 'door_frame_bottom', new THREE.BoxGeometry(0.08, 0.05, dw * 0.72), mats.frame, [0, doorH * 0.51, dw / 2]);
+        addPart(dg, 'door_handle', new THREE.BoxGeometry(0.07, 0.05, 0.2), mats.nickel, [0.05, doorH * 0.45, dw * 0.82]);
+        addPart(dg, 'door_stripe', new THREE.BoxGeometry(0.065, doorH * 0.3, dw * 0.98), mats.hull, [0, doorH * 0.2, dw / 2]).geometry = (() => { const g = new THREE.BoxGeometry(0.065, doorH * 0.3, dw * 0.98); const cc = new THREE.Color(C.stripe); const cols = []; for (let i = 0; i < g.attributes.position.count; i++) cols.push(cc.r, cc.g, cc.b); g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); return g; })();
+        addPart(dg, 'door_lamp', new THREE.BoxGeometry(0.06, 0.05, 0.16), mats.amber, [0.03, 0.12, dw / 2]);
+        // entry step under the door
+        addPart(hull, 'step', new THREE.BoxGeometry(0.26, 0.05, dw * 0.9), mats.dark, [cwS + 0.17, S.st[2][2] + 0.12, dz]);
+        shipMark(assetGroup, 'Entry_R', [cwS + 0.9, 0.0, dz], { role: 'entry', side: 'starboard' });
+        shipMark(assetGroup, 'Exit_R', [cwS + 0.9, 0.0, dz], { role: 'exit', side: 'starboard' });
+        dg.userData = { role: 'door', hinge: 'front_edge' };
+      } else {
+        shipMark(assetGroup, 'Entry_R', [S.cab.cwS + 0.9, 0.0, 0.4], { role: 'entry', side: 'starboard' });
+        shipMark(assetGroup, 'Exit_R', [S.cab.cwS + 0.9, 0.0, 0.4], { role: 'exit', side: 'starboard' });
+        cabin.userData = { role: 'canopy', hinge: 'rear_edge' };
+      }
+      // rear cargo hatch (tail face)
+      {
+        const tz = S.L / 2, hw = sport ? 0.62 : 0.9, hh = sport ? 0.44 : 0.8;
+        const hy = sport ? S.aft.roofY[2] - hh - 0.16 : 1.85;
+        const hg = shipGroup('CargoHatch', [0, hy + hh, tz - 0.07]);
+        const hp = addPart(hg, 'hatch_panel', new THREE.BoxGeometry(hw * 2, hh, 0.05), mats.hull, [0, -hh / 2, 0]);
+        const gc = new THREE.Color(sport ? C.body : C.body), cc = [];
+        for (let i = 0; i < hp.geometry.attributes.position.count; i++) cc.push(gc.r * 0.9, gc.g * 0.9, gc.b * 0.9);
+        hp.geometry.setAttribute('color', new THREE.Float32BufferAttribute(cc, 3));
+        addPart(hg, 'hatch_frame', new THREE.BoxGeometry(hw * 2 + 0.08, hh + 0.08, 0.03), mats.frame, [0, -hh / 2, -0.015]);
+        addPart(hg, 'hatch_handle', new THREE.BoxGeometry(0.28, 0.05, 0.05), mats.nickel, [0, -hh + 0.07, 0.04]);
+        hg.userData = { role: 'cargo_hatch', hinge: 'top_edge' };
+      }
+
+      // ---- engine pods ----
+      const pods = shipGroup('Pods');
+      const PD = S.pods;
+      const podCol = (seg, cen, n, i) => {
+        if (seg === 'capNose') return paint(new THREE.Color(0x34363a), cen, i, false);
+        if (seg === 'capTail') return paint(new THREE.Color(0x2a2c30), cen, i, false);
+        const f = (cen.z - PD.z0) / (PD.z1 - PD.z0);
+        const base = f < 0.78 ? new THREE.Color(sport && S.variant === 'response' ? 0x6a6f76 : 0x9a968c) : new THREE.Color(0x4c4e52);
+        return paint(base, cen, i, false);
+      };
+      const oct = (r) => Array.from({ length: 8 }, (_, k) => { const a = Math.PI / 8 + k * Math.PI / 4, rr = r / Math.cos(Math.PI / 8); return [Math.cos(a) * rr, Math.sin(a) * rr]; });
+      const podRing = (zz, sc) => ({ z: zz, pts: oct(PD.r * sc) });
+      const podRings = [podRing(PD.z0, 0.9), podRing(PD.z0 + 0.14, 1.0), podRing(PD.z0 + (PD.z1 - PD.z0) * 0.78, 1.0), podRing(PD.z0 + (PD.z1 - PD.z0) * 0.78 + 0.01, 0.84), podRing(PD.z1, 0.78)];
+      for (const sx of [-1, 1]) {
+        const pg = new THREE.Group(); pg.name = 'Pod_' + (sx < 0 ? 'L' : 'R'); pg.position.set(sx * PD.x, PD.y, 0); pods.add(pg);
+        const geo = shipLoft(podRings.map(r => ({ z: r.z, pts: r.pts.map(([x, y]) => [x, y]) })), (j) => 'p' + j, podCol, { capNose: 'capNose', capTail: 'capTail', refFor: (ref, seg, p0, p1, q0, q1) => { ref.set((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, 0); } });
+        addPart(pg, pg.name + '_shell', geo, mats.pod);
+        // side intake grille on the outside face
+        const gz = PD.z0 + (PD.z1 - PD.z0) * 0.34, gw = (PD.z1 - PD.z0) * 0.30;
+        addPart(pg, pg.name + '_grille_frame', new THREE.BoxGeometry(0.05, PD.r * 1.15, gw + 0.1), mats.frame, [sx * (PD.r + 0.015), 0, gz]);
+        for (let q = 0; q < 6; q++) addPart(pg, pg.name + '_slat_' + q, new THREE.BoxGeometry(0.05, PD.r * 0.9, 0.035), mats.dark, [sx * (PD.r + 0.045), 0, gz - gw / 2 + 0.04 + q * (gw - 0.08) / 5]);
+        // nozzle and glow
+        addPart(pg, pg.name + '_nozzle', new THREE.CylinderGeometry(PD.r * 0.62, PD.r * 0.7, 0.16, 16), mats.dark, [0, 0, PD.z1 + 0.04], [Math.PI / 2, 0, 0]);
+        const glow = addPart(pg, pg.name + '_glow', new THREE.CircleGeometry(PD.r * 0.5, 20), mats.amber, [0, 0, PD.z1 + 0.125]);
+        glow.material = mats.amber;
+        shipMark(pg, 'Exhaust_' + (sx < 0 ? 'L' : 'R'), [0, 0, PD.z1 + 0.14], { role: 'cruise_exhaust' });
+        shipMark(pg, 'Thrust_Lift_' + (sx < 0 ? 'L' : 'R'), [0, -PD.r - 0.02, (PD.z0 + PD.z1) / 2], { role: 'vtol_lift' });
+        // pylon to the hull
+        const ph = S.aft ? interp((PD.z0 + PD.z1) / 2) : null;
+        addPart(pods, pg.name + '_pylon', new THREE.BoxGeometry(Math.max(0.08, PD.x - ph[1] - PD.r * 0.2), 0.16, Math.min(1.1, (PD.z1 - PD.z0) * 0.45)), mats.dark, [sx * (ph[1] + (PD.x - ph[1]) * 0.5), PD.y - 0.05, PD.z0 + (PD.z1 - PD.z0) * 0.45]);
+      }
+      // forward lift thrusters (marker only on the small ships, small intakes on the underside)
+      shipMark(assetGroup, 'Thrust_Lift_FrontL', [-0.45, S.st[1][2] - 0.05, S.st[1][0] + 0.2], { role: 'vtol_lift' });
+      shipMark(assetGroup, 'Thrust_Lift_FrontR', [0.45, S.st[1][2] - 0.05, S.st[1][0] + 0.2], { role: 'vtol_lift' });
+
+      // ---- lights ----
+      const lights = shipGroup('Lights');
+      const nz = S.st[1][0] + 0.05, nzy = S.st[1][3] + (sport ? 0.04 : 0.0);
+      if (S.lamps === 'car') {
+        for (const sx of [-1, 1]) {
+          addPart(lights, 'headlamp_' + (sx < 0 ? 'l' : 'r'), new THREE.BoxGeometry(0.46, 0.09, 0.05), mats.amber, [sx * 0.46, S.st[0][3] - 0.12, S.st[0][0] - 0.005]);
+          addPart(lights, 'landing_lamp_' + (sx < 0 ? 'l' : 'r'), new THREE.BoxGeometry(0.34, 0.07, 0.05), mats.amber, [sx * 0.7, S.st[1][2] + 0.28, S.st[1][0] + 0.08]);
+        }
+        addPart(lights, 'nav_port_red', new THREE.SphereGeometry(0.07, 10, 8), mats.red, [-(S.st[1][1] + 0.02), S.st[1][3] + 0.1, S.st[1][0] + 0.18]);
+        addPart(lights, 'nav_starboard_green', new THREE.SphereGeometry(0.07, 10, 8), mats.green, [S.cab.cwR * 0.55, glassTop + 0.08, z0 + run + 0.1]);
+      } else {
+        const sc = S.lamps === 'rally' ? 1.6 : 1.0;
+        for (const sx of [-1, 1]) {
+          addPart(lights, 'headlamp_' + (sx < 0 ? 'l' : 'r'), new THREE.BoxGeometry(0.30 * sc, 0.075 * sc, 0.05), mats.amber, [sx * (S.lamps === 'rally' ? 0.28 : 0.2), S.st[0][3] - 0.08, S.st[0][0] + (S.lamps === 'rally' ? -0.03 : 0.2)]);
+        }
+        addPart(lights, 'nav_port_red', new THREE.SphereGeometry(0.06, 10, 8), mats.red, [-(S.st[3][1] - 0.04), S.st[3][3] + 0.0, S.st[1][0] + 0.45]);
+        addPart(lights, 'nav_starboard_green', new THREE.SphereGeometry(0.06, 10, 8), mats.green, [S.st[3][1] - 0.04, S.st[3][3] + 0.0, S.st[1][0] + 0.45]);
+        addPart(lights, 'nav_tail_white', new THREE.SphereGeometry(0.06, 10, 8), mats.white, [0, S.aft.roofY[2] + 0.04, S.L / 2 - 0.04]);
+      }
+      // underside amber strips (lift glow)
+      const stripZ = sport ? [-1.5, 0.2, 1.6] : [S.st[2][0] + 0.5, (z0 + z1) / 2, z1 - 0.2];
+      for (const zz of stripZ) for (const sx of [-1, 1]) addPart(lights, `underglow_${sx < 0 ? 'l' : 'r'}_${zz.toFixed(1)}`, new THREE.BoxGeometry(0.5, 0.04, 0.07), mats.amber, [sx * (sport ? 0.4 : 0.8), interp(zz)[2] - 0.015, zz]);
+      addPart(lights, 'belly_lamp', new THREE.BoxGeometry(0.3, 0.04, 0.12), mats.white, [0, interp(z0)[2] - 0.015, z0 - 0.35]);
+      shipMark(lights, 'Light_Nav_Port', [-(S.st[3][1]), S.st[3][3], S.st[1][0] + 0.4], { role: 'nav_red' });
+      shipMark(lights, 'Light_Nav_Starboard', [(S.st[3][1]), S.st[3][3], S.st[1][0] + 0.4], { role: 'nav_green' });
+      shipMark(lights, 'Light_Landing_L', [-0.4, S.st[1][2], S.st[1][0] + 0.1], { role: 'landing' });
+      shipMark(lights, 'Light_Landing_R', [0.4, S.st[1][2], S.st[1][0] + 0.1], { role: 'landing' });
+      shipMark(lights, 'Light_Cabin', [0, glassTop - 0.2, (z0 + z1) / 2], { role: 'cabin' });
+
+      // ---- decals: emblem and serial on the government ships ----
+      if (S.emblem || S.serial) {
+        const flankZ = 0.0, fs = interp(flankZ), yb = fs[2], H = fs[3] - fs[2];
+        const yMid = yb + H * (S.variant === 'response' ? 0.62 : 0.60);
+        const dec = shipGroup('Decals');
+        const mk = (nm, tex, w, h, side, z) => {
+          const mm = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mats.decal(tex)); mm.name = nm;
+          mm.position.set(side * (interp(z)[1] + 0.012), yMid, z);
+          mm.rotation.y = side > 0 ? Math.PI / 2 : -Math.PI / 2;
+          dec.add(mm); return mm;
+        };
+        if (S.emblem) mk('decal_emblem_r', shipDecalTex('emblem'), 0.46, 0.46, 1, -0.55);
+        if (S.serial) mk('decal_serial_l', shipDecalTex('serial_light:' + S.serial), 0.9, 0.45, -1, 0.1);
+        if (S.serial && S.variant === 'response') mk('decal_serial_r', shipDecalTex('serial_light:' + S.serial), 0.9, 0.45, 1, 0.75);
+        if (S.emblem && S.variant === 'response') mk('decal_emblem_l', shipDecalTex('emblem'), 0.4, 0.4, -1, -0.65);
+      }
+
+      // ---- landing gear: one forward ski on the centreline, two rear wheels ----
+      const G = S.gear;
+      {
+        const hb = (z) => interp(z)[2];
+        const mats2 = mats;
+        // front ski
+        const topZ = G.skiZ + 0.28, topY = hb(topZ) + 0.04;
+        const pivB = [0, 0.19, G.skiZ - 0.14];
+        const gf = shipGroup('GearFront', [0, topY, topZ]);
+        shipStrut(gf, 'ski_strut', [0, topY, topZ], pivB, 0.055, [0, topY, topZ]);
+        const sp = new THREE.Group(); sp.name = 'SkiPivot'; sp.position.set(pivB[0], pivB[1] - topY, pivB[2] - topZ); gf.add(sp);
+        const h = G.skiLen / 2;
+        const sh = new THREE.Shape();
+        sh.moveTo(-h, 0.20); sh.lineTo(-h + 0.34, -0.19); sh.lineTo(h - 0.32, -0.19); sh.lineTo(h, -0.12); sh.lineTo(h, -0.07); sh.lineTo(h - 0.32, -0.145); sh.lineTo(-h + 0.34, -0.145); sh.lineTo(-h + 0.02, 0.24); sh.closePath();
+        const sg = new THREE.ExtrudeGeometry(sh, { depth: G.skiW, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 1 });
+        sg.translate(0, 0, -G.skiW / 2); sg.rotateY(-Math.PI / 2);
+        addPart(sp, 'ski', sg, mats.steel, [0, 0, 0]);
+        addPart(sp, 'ski_bracket', new THREE.BoxGeometry(0.2, 0.07, 0.24), mats.dark, [0, -0.08, 0]);
+        addPart(sp, 'ski_pivot_pin', new THREE.CylinderGeometry(0.03, 0.03, 0.26, 10), mats.nickel, [0, -0.04, 0], [0, 0, Math.PI / 2]);
+        shipMark(sp, 'Contact_Ski', [0, -0.19, 0], { role: 'ground_contact', kind: 'ski' });
+        gf.userData = { role: 'gear', axis: 'x', stowed_rotation_deg: 100 };
+        // rear wheels
+        for (const sx of [-1, 1]) {
+          const nm = sx < 0 ? 'L' : 'R';
+          const topP = [sx * (interp(G.rearZ)[1] * 0.55), hb(G.rearZ) + 0.03, G.rearZ - 0.12];
+          const hub = [sx * G.rearX, G.R, G.rearZ];
+          const gr = shipGroup('GearRear_' + nm, topP);
+          shipStrut(gr, 'rear_strut_' + nm, topP, [hub[0] - sx * 0.06, hub[1] + 0.06, hub[2]], 0.05, topP);
+          // second brace from lower hull
+          shipBar(gr, 'rear_brace_' + nm, [0, 0.0, 0.5], [hub[0] - topP[0] - sx * 0.1, hub[1] - topP[1] + 0.12, hub[2] - topP[2]], 0.05, mats.dark);
+          const wg = new THREE.Group(); wg.name = 'Wheel_' + nm; wg.position.set(hub[0] - topP[0], hub[1] - topP[1], hub[2] - topP[2]); gr.add(wg);
+          const tire = addPart(wg, 'tire_' + nm, new THREE.LatheGeometry(shipTireProfile(G.R, G.W), 28), mats.rubber, [0, 0, 0], [0, 0, Math.PI / 2]);
+          // tread blocks
+          const blocks = [];
+          const NB = sport && S.variant === 'rally' ? 20 : 16;
+          for (let b = 0; b < NB; b++) {
+            const a = b / NB * Math.PI * 2;
+            const bg = new THREE.BoxGeometry(G.W * 0.9, G.R * 0.1, G.R * 0.16);
+            bg.rotateX(a); bg.translate(0, Math.sin(a) * G.R * 0.96, Math.cos(a) * G.R * 0.96);
+            blocks.push(bg);
+          }
+          const merged = shipMerge(blocks);
+          addPart(wg, 'tread_' + nm, merged, mats.rubber);
+          addPart(wg, 'rim_' + nm, new THREE.CylinderGeometry(G.R * 0.58, G.R * 0.58, G.W * 0.96, 20), mats.steel, [0, 0, 0], [0, 0, Math.PI / 2]);
+          addPart(wg, 'hub_' + nm, new THREE.CylinderGeometry(G.R * 0.26, G.R * 0.26, G.W * 1.08, 14), mats.dark, [0, 0, 0], [0, 0, Math.PI / 2]);
+          for (let b = 0; b < 6; b++) { const a = b / 6 * Math.PI * 2; addPart(wg, `lug_${nm}_${b}`, new THREE.CylinderGeometry(0.018, 0.018, 0.04, 6), mats.nickel, [sx * G.W * 0.55, Math.sin(a) * G.R * 0.4, Math.cos(a) * G.R * 0.4], [0, 0, Math.PI / 2]); }
+          shipMark(wg, 'Contact_Wheel_' + nm, [0, -G.R, 0], { role: 'ground_contact', kind: 'wheel', radius: G.R });
+          gr.userData = { role: 'gear', axis: 'z', stowed_rotation_deg: 100 };
+          wg.userData = { role: 'wheel_spin', axis: 'x' };
+        }
+      }
+      shipMark(assetGroup, 'Camera_Cockpit', [S.seats[0][1], S.floorY + 1.28, S.seats[0][2] + 0.05], { role: 'camera' });
+      shipMark(assetGroup, 'Dust_Anchor', [0, 0.05, 0], { role: 'downwash_dust' });
+      shipMark(assetGroup, 'Ship_Info', [0, 0, 0], { id: S.name, occupants: S.seats.length, length_m: S.L, gear: '1 forward ski + 2 rear wheels', nose: '-Z', up: '+Y' });
+      state.currentSockets = {};
+    }
+    // Merge plain geometries into one (positions and normals only).
+    function shipMerge(list) {
+      let n = 0; for (const g of list) n += g.attributes.position.count;
+      const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), idx = [];
+      let o = 0;
+      for (const g of list) {
+        pos.set(g.attributes.position.array, o * 3); nor.set(g.attributes.normal.array, o * 3);
+        const gi = g.index.array; for (let i = 0; i < gi.length; i++) idx.push(gi[i] + o);
+        o += g.attributes.position.count;
+      }
+      const m = new THREE.BufferGeometry();
+      m.setAttribute('position', new THREE.BufferAttribute(pos, 3)); m.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); m.setIndex(idx);
+      return m;
     }
 
     function buildCarbine(p) {
