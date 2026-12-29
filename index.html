@@ -227,7 +227,7 @@
           </optgroup>
           <optgroup label="VEHICLES">
             <option value="quad_bike">Quad Bike (drivable, 2 seats)</option>
-            <option value="vtol_ship">VTOL Transfer Ships (six models)</option>
+            <option value="vtol_ship">VTOL Transfer Ships (six models + civilian Patrol)</option>
           </optgroup>
           <optgroup label="GAME: OUTER WORLD ITEMS">
             <option value="aether_bore">Aether Bore (mining device)</option>
@@ -630,12 +630,12 @@
         defaults: { color: 'crimson', racks: 'both', seats: 'two', bumper: 'on' }
       },
       vtol_ship: {
-        name: 'VTOL Transfer Ships (six models)',
+        name: 'VTOL Transfer Ships (six models + civilian Patrol)',
         category: 'vehicle',
         pivot: 'base_center',
         tags: ['vehicle', 'vtol', 'godot_vehicle_body', 'ski_and_two_wheels'],
         controls: [
-          { key: 'model', label: 'Model', options: [['small','Small Transfer (2, side by side)'], ['medium','Medium Transfer (6)'], ['gt','Sport Civilian GT (2 tandem)'], ['rally','Sport Civilian Rally (2 tandem)'], ['patrol','Sport Aurelian Patrol (2 tandem)'], ['response','Sport Aurelian Rapid Response (2 tandem)']] },
+          { key: 'model', label: 'Model', options: [['small','Small Transfer (2, side by side)'], ['medium','Medium Transfer (6)'], ['gt','Sport Civilian GT (2 tandem)'], ['rally','Sport Civilian Rally (2 tandem)'], ['patrol','Sport Aurelian Patrol (2 tandem)'], ['response','Sport Aurelian Rapid Response (2 tandem)'], ['patrol_civ','Patrol, player-modified civilian (Dusk Plum)']] },
         ],
         defaults: { model: 'small' }
       },
@@ -1708,6 +1708,16 @@
 
     // Decal textures (canvas), cached.
     const _shipTex = {};
+    const SHIP_DECAL_DIR = 'library/vehicles/civ_decals/';
+    const SHIP_IMG_SIZE = { 'civ_decal_emblem_patch_starboard_v1': [768, 768], 'civ_decal_serial_patch_port_v1': [768, 461], 'civ_decal_lightbar_scar_roof_v1': [768, 326] };
+    function shipImageTex(name, w, h) {
+      const key = 'img:' + name; if (_shipTex[key]) return _shipTex[key];
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+      const im = new Image(); im.onload = () => { c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); t.needsUpdate = true; window.__shipTexLoaded = (window.__shipTexLoaded || 0) + 1; };
+      im.src = (window.__shipDecalData && window.__shipDecalData[name]) || (SHIP_DECAL_DIR + name + '.png');
+      _shipTex[key] = t; return t;
+    }
     function shipDecalTex(kind) {
       if (_shipTex[kind]) return _shipTex[kind];
       const c = document.createElement('canvas'); c.width = 512; c.height = kind === 'emblem' ? 512 : 256;
@@ -1787,6 +1797,13 @@
         gear: { skiZ: -2.55, rearZ: 2.25, rearX: 1.18, R: .38, W: .28, skiLen: 1.5, skiW: .26 },
         fins: true, lamps: 'sport', lightbar: true, emblem: true, serial: 'AP-114',
       },
+      patrol_civ: {
+        name: 'transfer_sport_patrol_civ', L: 6.1, cls: 'sport', variant: 'patrol_civ', civ: true,
+        st: null, cab: null, aft: null,
+        colors: { body: 0x706175, lower: 0x3c393f, stripe: 0x9c7d82, deck: 0xb0a5ad },
+        podColor: 0x6f696e,
+        seats: null, floorY: .95, pods: null, gear: null, fins: true, lamps: 'sport',
+      },
       response: {
         name: 'transfer_sport_response', L: 6.1, cls: 'sport', variant: 'response',
         st: [[-3.05, 0.40, 1.02, 1.30, .15, .25, .45], [-2.70, 0.56, 0.86, 1.40, .28, .40, .65], [-2.10, 0.76, 0.76, 1.56, .36, .50, .74], [-1.00, 0.84, 0.72, 1.62, .36, .52, .76], [1.65, 0.84, 0.72, 1.62, .36, .52, .76], [2.60, 0.76, 0.78, 1.56, .36, .52, .76], [3.05, 0.55, 0.90, 1.46, .36, .52, .76]],
@@ -1800,6 +1817,9 @@
       },
     };
 
+    SHIP_SPECS.patrol_civ = Object.assign({}, SHIP_SPECS.patrol, SHIP_SPECS.patrol_civ, {});
+    for (const k of ['st', 'cab', 'aft', 'seats', 'pods', 'gear']) SHIP_SPECS.patrol_civ[k] = SHIP_SPECS.patrol[k];
+    SHIP_SPECS.patrol_civ.lightbar = false; SHIP_SPECS.patrol_civ.emblem = false; SHIP_SPECS.patrol_civ.serial = null;
     function buildVtolShip(p) {
       assetGroup.rotation.set(0, 0, 0); assetGroup.position.set(0, 0, 0); assetGroup.scale.set(1, 1, 1);
       const S = SHIP_SPECS[p.model] || SHIP_SPECS.small;
@@ -2060,7 +2080,7 @@
         if (seg === 'capNose') return paint(new THREE.Color(0x34363a), cen, i, false);
         if (seg === 'capTail') return paint(new THREE.Color(0x2a2c30), cen, i, false);
         const f = (cen.z - PD.z0) / (PD.z1 - PD.z0);
-        const base = f < 0.78 ? new THREE.Color(sport && S.variant === 'response' ? 0x6a6f76 : 0x9a968c) : new THREE.Color(0x4c4e52);
+        const base = f < 0.78 ? new THREE.Color(S.podColor || (sport && S.variant === 'response' ? 0x6a6f76 : 0x9a968c)) : new THREE.Color(0x4c4e52);
         return paint(base, cen, i, false);
       };
       const oct = (r) => Array.from({ length: 8 }, (_, k) => { const a = Math.PI / 8 + k * Math.PI / 4, rr = r / Math.cos(Math.PI / 8); return [Math.cos(a) * rr, Math.sin(a) * rr]; });
@@ -2132,6 +2152,39 @@
         if (S.serial) mk('decal_serial_l', shipDecalTex('serial_light:' + S.serial), 0.9, 0.45, -1, 0.1);
         if (S.serial && S.variant === 'response') mk('decal_serial_r', shipDecalTex('serial_light:' + S.serial), 0.9, 0.45, 1, 0.75);
         if (S.emblem && S.variant === 'response') mk('decal_emblem_l', shipDecalTex('emblem'), 0.4, 0.4, -1, -0.65);
+      }
+
+      // ---- civilian (player-modified) Patrol: removal patches, roof cap plate, touch-ups ----
+      if (S.civ) {
+        const dec = shipGroup('Decals_Civilian');
+        const IN = 0.0254;
+        const flank = (nm, file, wIn, hIn, side, z, yFrac) => {
+          const sI = interp(z), yb = sI[2], H = sI[3] - sI[2];
+          const tex = shipImageTex(file, ...SHIP_IMG_SIZE[file]);
+          const mm = new THREE.Mesh(new THREE.PlaneGeometry(wIn * IN, hIn * IN), mats.decal(tex)); mm.name = nm;
+          mm.position.set(side * (sI[1] + 0.012), yb + H * yFrac, z);
+          mm.rotation.y = side > 0 ? Math.PI / 2 : -Math.PI / 2;
+          dec.add(mm); return mm;
+        };
+        flank('decal_emblem_patch_r', 'civ_decal_emblem_patch_starboard_v1', 24, 24, 1, -0.55, 0.60);
+        flank('decal_serial_patch_l', 'civ_decal_serial_patch_port_v1', 40, 24, -1, 0.1, 0.60);
+        // capped roof plate where the lightbar was (flat slab so the repaint does not hang over the glass)
+        const rz = z0 + run + 0.12;
+        const slab = addPart(dec, 'roof_cap_slab', new THREE.BoxGeometry(0.97, 0.03, 0.42), mats.dark, [0, glassTop + 0.012, rz]);
+        const rt2 = shipImageTex('civ_decal_lightbar_scar_roof_v1', 768, 326);
+        const rd = new THREE.Mesh(new THREE.PlaneGeometry(0.97, 0.97 * 326 / 768), mats.decal(rt2)); rd.name = 'decal_lightbar_scar_roof';
+        rd.rotation.x = -Math.PI / 2; rd.position.set(0, glassTop + 0.0285, rz); dec.add(rd);
+        // sparse touch-ups on the repaired panels (inches per source pixel: atlas is 12 in over 2048 px)
+        const TO = [[0, 722, 469, 1, -1.35, 0.35], [2, 435, 567, -1, 1.2, 0.30], [3, 470, 372, 1, 0.55, 0.30], [5, 375, 304, -1, -1.6, 0.55], [1, 616, 434, -1, -0.45, 0.28], [6, 327, 308, 1, 1.5, 0.5]];
+        for (const [idx, pw, ph, side, z, yf] of TO) {
+          const f = 'civ_touch_0' + idx + '_v1'; const k = 12 / 2048 * IN;
+          const sI = interp(z), yb = sI[2], H = sI[3] - sI[2];
+          const tex = shipImageTex(f, 256, 256);
+          const mm = new THREE.Mesh(new THREE.PlaneGeometry(pw * k, ph * k * 1.0), mats.decal(tex)); mm.name = 'decal_touch_' + idx;
+          mm.scale.set(1, 1, 1);
+          mm.position.set(side * (sI[1] + 0.013), yb + H * yf, z); mm.rotation.y = side > 0 ? Math.PI / 2 : -Math.PI / 2;
+          dec.add(mm);
+        }
       }
 
       // ---- landing gear: one forward ski on the centreline, two rear wheels ----
