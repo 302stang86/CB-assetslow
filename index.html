@@ -2288,7 +2288,7 @@
     // ------------------------------------------------------------------
     // 5b. MODEL LIBRARY (ready-made GLB files in the library/ folder)
     // ------------------------------------------------------------------
-    const PACK_TAGS = { city: 'city', medieval: 'medieval', weapons: 'weapon', ruins: 'ruins', fences: 'fences', wood: 'wood', atv: 'vehicle', grass: 'plant' };
+    const PACK_TAGS = { city: 'city', medieval: 'medieval', weapons: 'weapon', ruins: 'ruins', fences: 'fences', wood: 'wood', atv: 'vehicle', grass: 'plant', storage: 'storage' };
     const libItems = [];
     const libModels = new Map(); // id -> loaded scene
     const libTextures = new Map();
@@ -2395,7 +2395,9 @@
         if (!o.isMesh) return;
         const m = new THREE.Mesh(o.geometry.clone(), o.material);
         o.matrixWorld.decompose(m.position, m.quaternion, m.scale);
-        m.name = `part_${++n}`;
+        // storage pieces carry real part names (lid, drawer_1...), so keep them
+        ++n;
+        m.name = item.pack === 'storage' && o.name ? o.name.replace(/_{2,}/g, '_') : `part_${n}`;
         m.castShadow = true;
         m.receiveShadow = true;
         m.userData.lib = true;

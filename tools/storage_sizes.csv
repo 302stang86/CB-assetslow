@@ -1,0 +1,49 @@
+asset_key,name,width_in,depth_in,height_in
+oc_storage_rack_6,Six-bay modular timber rack,96,30,54
+oc_storage_case_small,Small modular case,17,14,8
+oc_storage_case_medium,Medium modular case,20,17,12
+oc_storage_case_large,Large modular case,23,20,15
+oc_storage_lockbox,Personal lockbox,14,9,8
+oc_storage_footlocker,Reinforced wood footlocker,36,20,20
+oc_storage_expedition_chest,Polymer field chest,28,18,16
+oc_storage_shipping_trunk,Industrial trunk,48,24,24
+oc_storage_hand_toolbox,Portable steel toolbox,18,9,10
+oc_storage_parts_organizer,Deep industrial parts chest,24,17,18
+oc_storage_rolling_tool_cabinet,Rolling mechanics cabinet,30,21,38
+oc_storage_tall_tool_chest,Tall workshop cabinet,30,20,49
+oc_storage_wall_safe,Recessed wall safe,17,8,17
+oc_storage_floor_safe,Floor-standing safe,22,22,32
+oc_storage_locker,Single metal locker,16,18,72
+oc_storage_medical_case,Medical supply chest,25,17,16
+oc_storage_military_supply_crate,Wide wooden supply crate,48,24,23
+oc_storage_rolling_cargo_case,Rolling cargo case,30,20,32
+oc_storage_jobsite_lockbox,Sloped-lid jobsite box,42,24,30
+oc_storage_hard_equipment_trunk,Wide hard equipment trunk,48,22,24
+oc_storage_expedition_cooler,Insulated expedition cooler,32,20,22
+oc_storage_double_workshop_cabinet,Double-door workshop cabinet,36,20,72
+oc_storage_workbench_drawer_cabinet,Eight-drawer workbench cabinet,60,24,36
+oc_storage_file_cabinet,Four-drawer filing cabinet,18,25,52
+oc_storage_six_drawer_dresser,Six-drawer wooden dresser,52,20,34
+oc_storage_blanket_chest,Wooden blanket chest,44,21,23
+oc_storage_supply_cupboard,Double-door supply cupboard,36,20,72
+oc_storage_double_locker,Wide double metal locker,44,20,47
+oc_storage_double_vault,Double-door floor vault,48,30,45
+oc_storage_mesh_parts_cage,Industrial mesh parts cage,40,32,46
+oc_storage_wall_medicine_cabinet,Double-door wall medicine cabinet,36,11,28
+oc_storage_salvage_drum,Lidded salvage drum,24,24,36
+oc_storage_bulk_pallet_bin,Bulk pallet bin,40,32,35
+oc_storage_rolling_laundry_hamper,Rolling laundry hamper,36,24,34
+oc_storage_medical_supply_cart,Medical supply cart,25,19,40
+oc_storage_server_transport_case,Server equipment transport case,44,24,27
+oc_storage_wall_gun_rack,Horizontal wall-mounted weapon rack,48,7,32
+oc_storage_wood_gun_rack,Freestanding wooden weapon rack,39,18,49
+oc_storage_tactical_pegboard,Tactical equipment pegboard,48,5,30
+oc_storage_industrial_gun_rack,Industrial vertical weapon rack,42,18,54
+oc_storage_glass_display_cabinet,Glass display cabinet,42,20,68
+oc_storage_armory_cabinet,Reinforced armory cabinet,40,22,66
+oc_storage_locking_drawer_cabinet,Locking equipment drawer cabinet,42,22,30
+oc_storage_foam_transport_case,Foam-lined equipment transport case,32,20,13
+oc_storage_armor_display_stand,Armor display stand,24,22,65
+oc_storage_tactical_clothing_locker,Tactical clothing locker,25,20,68
+oc_storage_helmet_cubby_rack,Helmet and equipment cubby rack,48,18,44
+oc_storage_utility_pegboard_workbench,Utility pegboard workbench,60,25,69
