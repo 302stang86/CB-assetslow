@@ -18,6 +18,14 @@ MATS.update({
     'Brushed': ((196, 192, 186), 'steel', .85, .28), 'Lens_Head': ((250, 240, 205), 'polymer', 0, .15),
     'Lens_Tail': ((170, 30, 28), 'polymer', 0, .2)})
 
+MATS['Fork_Gold'] = ((196, 146, 62), 'steel', .75, .34)
+# painted textures from the image AI (library/textures/ebike); anything not listed keeps the built-in painted look
+ART = {'Accent': 'accent', 'Frame_Black': 'frame_black', 'Gloss_Black': 'gloss_black', 'Rubber': 'rubber', 'Seat_Leather': 'seat_leather', 'Steel': 'steel', 'Brushed': 'brushed_metal'}
+_builtin_paint = paint_texture
+def paint_texture(name, rgb, kind):
+    if name in ART: return os.path.join(HERE, '..', 'library', 'textures', 'ebike', f'ebike_{ART[name]}.jpg')
+    return _builtin_paint(name, rgb, kind)
+
 ACCENTS = {'orange': (240, 108, 24), 'red': (204, 34, 38), 'blue': (30, 112, 226), 'yellow': (244, 190, 20), 'white': (232, 232, 236), 'purple': (126, 62, 204)}
 
 U = 909.0                                  # reference side-view units per metre (used only to lay out proportions)
@@ -188,7 +196,7 @@ def front():
     for s in (-1, 1):
         x = s * .088
         top, mid, axle = Q(1345, 648, x), Q(1478, 1030, x), Q(1575, 1310, x)
-        rod('steer', 'Accent', [top, mid], .026, 16)                       # accent-anodised upper tubes
+        rod('steer', 'Fork_Gold', [top, mid], .026, 16)                    # gold upper tubes on every design
         rod('steer', 'Frame_Black', [Q(1466, 995, x), axle], .036, 16)
         rod('steer', 'Gloss_Black', [Q(1462, 985, x), Q(1484, 1048, x)], .041, 16)
         drum('steer', 'Brushed', 1575, 1310, s * .116, .02, .014, 16, .003)
